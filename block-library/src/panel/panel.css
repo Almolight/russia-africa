@@ -1,0 +1,353 @@
+.panel {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #e8ecef;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+}
+
+.panel-bar {
+  flex: none;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  background: #112c3f;
+  color: #fff;
+}
+
+.panel-bar--home {
+  justify-content: flex-end;
+}
+
+.panel-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-link,
+.panel-langs button {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.panel-langs {
+  margin-left: auto;
+  display: flex;
+  gap: 4px;
+}
+
+.panel-bar--home .panel-langs {
+  margin-left: 0;
+}
+
+.panel-langs button.is-on {
+  background: #fff;
+  color: #112c3f;
+}
+
+.home {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.home-grid {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.home-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 16px;
+  border: 0;
+  background: #fff;
+  color: #112c3f;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.home-card:hover,
+.home-card:focus-visible {
+  background: #112c3f;
+  color: #fff;
+}
+
+.flag {
+  width: 40px;
+  height: 28px;
+  object-fit: cover;
+  flex: none;
+  box-shadow: 0 0 0 1px rgba(17, 44, 63, 0.15);
+}
+
+.home-name {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.stage-wrap {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.stage-sizer {
+  position: relative;
+  flex: none;
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+  background: #fff;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.stage-title {
+  position: absolute;
+  margin: 0;
+  font-weight: 700;
+  line-height: 1;
+  color: #112c3f;
+  letter-spacing: 0.02em;
+  z-index: 3;
+}
+
+/* Разделители: ромбы только на внешних концах, у разрыва — чисто. */
+.stage-rule {
+  --rule-diamond: 9px;
+  position: absolute;
+  height: 1.5px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: currentColor;
+  color: #112c3f;
+  z-index: 3;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.stage-rule::before,
+.stage-rule::after {
+  content: none;
+  position: absolute;
+  top: 50%;
+  width: var(--rule-diamond);
+  height: var(--rule-diamond);
+  background: currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Белая зона: ромб только слева (внешний край). */
+.stage-rule--main {
+  color: #112c3f;
+}
+
+.stage-rule--main::before {
+  content: '';
+  left: calc(var(--rule-diamond) * -0.35);
+}
+
+/* Синий сайдбар: ромб только справа (внешний край). */
+.stage-rule--side {
+  color: #ffffff;
+  z-index: 1;
+}
+
+.stage-rule--side::after {
+  content: '';
+  right: calc(var(--rule-diamond) * -0.35);
+}
+
+.stage-block {
+  position: absolute;
+  z-index: 1;
+  overflow: visible;
+}
+
+.stage-block > .block-shell {
+  width: 100%;
+  height: 100%;
+}
+
+.stage-side {
+  position: absolute;
+  z-index: 4;
+}
+
+.stage-dir {
+  position: absolute;
+  z-index: 5;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.stage-dir span {
+  position: absolute;
+  color: #c0daee;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  white-space: pre-line;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.stage-dir:hover,
+.stage-dir:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Тема: выезд справа поверх странового слайда */
+.theme-overlay {
+  position: absolute;
+  inset: 0 0 48px 0;
+  z-index: 20;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.theme-overlay.is-open {
+  pointer-events: auto;
+}
+
+.theme-overlay__scrim {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  position: absolute;
+  inset: 0;
+  background: rgba(17, 44, 63, 0.22);
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.theme-overlay.is-open .theme-overlay__scrim {
+  opacity: 1;
+}
+
+.theme-overlay__panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8ecef;
+  box-shadow: -16px 0 48px rgba(17, 44, 63, 0.28);
+  transform: translateX(100%);
+  transition: transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+  will-change: transform;
+}
+
+.theme-overlay.is-open .theme-overlay__panel {
+  transform: translateX(0);
+}
+
+.theme-sizer {
+  position: relative;
+  flex: none;
+}
+
+.theme-slide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.theme-fallback {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: top left;
+  box-sizing: border-box;
+  padding: 64px 72px;
+  background: #fff;
+  color: #112c3f;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-overlay__scrim,
+  .theme-overlay__panel {
+    transition: none !important;
+  }
+}
+
+.theme-fallback__kicker {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.theme-fallback__caption {
+  margin: 0 0 16px;
+  font-size: 16px;
+  color: #4d6977;
+}
+
+.theme-fallback__title {
+  margin: 0;
+  max-width: 18em;
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    overflow: auto;
+  }
+
+  .home-name {
+    font-size: 18px;
+  }
+}

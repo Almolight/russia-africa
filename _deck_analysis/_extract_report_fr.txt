@@ -1,0 +1,31 @@
+lang=fr file=Россия_Африка_карточки_19_стран_ПСР_фран.pptx
+01 south-africa AFRIQUE DU SUD: energy, top-com, rails, roads, ports, agro, food, water
+02 burundi BURUNDI: agro, food, water, energy, top-com, pop, edu, health
+   agro Manioc, Bananes, Pat. douce, Autres légumes, Autres
+   agro series Consommation, etc. | Transformation | Exportations
+   food totals 1755/2567 segs 6 africaLabel='Afrique'
+   energy 20% | 100% | 94%
+03 comoros COMORES: energy, import, pop, edu, health, str-econ, tourism, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell
+04 egypt ÉGYPTE: agro, food, water, energy, top-com, rails, roads, ports
+   rails 4 200 km 3/54
+05 eritrea ÉRYTHRÉE: energy, top-com, rails, roads, ports, pop, edu, health
+   ! edu: no gov spend
+06 eswatini ESWATINI: agro, food, water, energy, top-com-alt, pop, edu, health
+07 ethiopia ÉTHIOPIE: energy, top-com, agro, food, water, import, tourism
+   import Produits chimiques=3855 / Machines et équip.=3256 / Produits pétroliers, gaz=2651
+08 gabon GABON: energy, top-com, pop, edu, health, gdp, debt, investors
+   debt cols 3 caption Dette extérieure en 2024 – 27 % du PIB
+09 eq-guinea GUINÉE ÉQUATORIALE: energy, top-com, roads, ports, rails-alt, agro-alt, food-alt, water
+10 kenya KENYA: agro, food, water, rails, roads, ports, pop, edu, health
+11 malawi MALAWI: agro, food, water, energy, top-com, gdp, debt, investors
+12 morocco MAROC: energy, top-com, agro, food, water, health, pop, edu
+13 mauritius MAURICE: import, tourism, agro, food, water, pop, edu, health
+14 rwanda RWANDA: energy, top-com, pop, edu, health, digit
+15 seychelles SEYCHELLES: str-econ, tourism, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, agro, food, water, digit
+16 south-sudan SOUDAN DU SUD: energy, top-com-alt, agro, food, water, pop, edu, health
+17 sudan SOUDAN: agro, food, water, energy, top-com, pop, edu, health
+18 tanzania TANZANIE: energy, top-com, rails, roads, ports, agro, food, water
+19 zimbabwe ZIMBABWE: energy, top-com, gdp, debt, investors, agro, food, water
+
+countries 19 warnings 1
+wrote d:\Projects\Россия - Африка\_deck_analysis\deck_fr.json

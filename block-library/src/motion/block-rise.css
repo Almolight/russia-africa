@@ -1,0 +1,59 @@
+/* Всплытие блоков — только opacity + transform (без filter:blur — он давал mid-hitch). */
+
+:root {
+  --block-rise-dur: 420ms;
+  --block-rise-distance: 18px;
+  --block-rise-stagger: 55ms;
+  --block-rise-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-block.t-block-rise {
+  opacity: 0;
+  transform: translateY(var(--block-rise-distance));
+  pointer-events: none;
+  transition:
+    opacity var(--block-rise-dur) var(--block-rise-ease),
+    transform var(--block-rise-dur) var(--block-rise-ease);
+  transition-delay: calc(var(--block-rise-i, 0) * var(--block-rise-stagger));
+}
+
+.stage.is-revealed .stage-block.t-block-rise {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.stage-title.t-block-rise,
+.stage-side.t-block-rise,
+.stage-dir.t-block-rise,
+.stage-rule.t-block-rise {
+  opacity: 0;
+  transform: translateY(calc(var(--block-rise-distance) * 0.6));
+  pointer-events: none;
+  transition:
+    opacity var(--block-rise-dur) var(--block-rise-ease),
+    transform var(--block-rise-dur) var(--block-rise-ease);
+  transition-delay: calc(var(--block-rise-i, 0) * var(--block-rise-stagger));
+}
+
+.stage.is-revealed .stage-title.t-block-rise,
+.stage.is-revealed .stage-side.t-block-rise,
+.stage.is-revealed .stage-dir.t-block-rise,
+.stage.is-revealed .stage-rule.t-block-rise {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-block.t-block-rise,
+  .stage-title.t-block-rise,
+  .stage-side.t-block-rise,
+  .stage-dir.t-block-rise,
+  .stage-rule.t-block-rise {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    pointer-events: auto !important;
+  }
+}

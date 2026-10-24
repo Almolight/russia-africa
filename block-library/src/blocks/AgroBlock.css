@@ -1,0 +1,137 @@
+.agro-block {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.agro-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.agro-block .block-shell__body {
+  gap: 0;
+  overflow: visible;
+}
+
+.block-shell.agro-block {
+  overflow: visible;
+  padding: 0;
+}
+
+.agro {
+  display: flex;
+  flex-direction: column;
+  min-height: 360px;
+  padding: 4px 10px 10px;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.agro__title {
+  margin: 0;
+  height: 42px;
+  padding: 6px 2px 0;
+  box-sizing: border-box;
+  font-size: 24px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.05;
+}
+
+.agro__subtitle {
+  margin: 4px 0 10px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #111;
+  line-height: 1.15;
+}
+
+/* names ~1.22″ @2× ≈ 234px; legend узкая справа */
+.agro__body {
+  display: grid;
+  grid-template-columns: 234px minmax(0, 1fr) max-content;
+  column-gap: 0;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+}
+
+.agro__names {
+  list-style: none;
+  margin: 0;
+  /* top/bottom sync with BarChart margin + XAxis ticks */
+  padding: 6px 8px 30px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.agro__names li {
+  display: block;
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* PPTX: fill #F6F6F6, W 1.22″, text left + lIns ≈ 0.07″ */
+.agro__names span {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  min-height: 42px;
+  padding: 0 12px 0 14px;
+  background: #f6f6f6;
+  color: #111;
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: left;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.agro__chart {
+  min-height: 240px;
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+  padding-left: 0;
+}
+
+.agro__seg-label {
+  font-size: 12px;
+  font-weight: 700;
+  fill: #fff;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.agro__legend {
+  list-style: none;
+  margin: 8px 0 30px 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12px;
+  color: #111;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.agro__legend i {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 7px;
+  vertical-align: -1px;
+}
+
+.agro__source {
+  margin-top: 6px;
+  font-size: 13px;
+  font-style: italic;
+  color: #111;
+}

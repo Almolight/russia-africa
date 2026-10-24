@@ -1,0 +1,562 @@
+<!DOCTYPE html><html lang='ru'><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="pptx2html-turbo">
+<title>Presentation</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #f0f0f0; font-family: 'Calibri', 'Malgun Gothic', sans-serif; }
+.pptx-container { display: flex; flex-direction: column; align-items: safe center; gap: 20px; padding: 20px; }
+.slide-shell {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+.slide {
+  position: relative;
+  width: 1280.0px;
+  height: 720.0px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.shape {
+  position: absolute;
+  overflow: visible;
+  isolation: isolate;
+}
+.text-body {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.text-body.v-top { justify-content: flex-start; }
+.text-body.v-middle { justify-content: center; }
+.text-body.v-bottom { justify-content: flex-end; }
+.text-body.h-center { align-items: center; }
+.paragraph { margin: 0; }
+.run { white-space: pre-wrap; word-break: normal; overflow-wrap: normal; }
+.text-body.emergency-wrap .run { word-break: break-word; overflow-wrap: anywhere; }
+.text-body.nowrap .run { white-space: inherit; word-break: normal; overflow-wrap: normal; }
+img.shape-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shape-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; }
+.shape-svg + .text-body { position: relative; z-index: 1; }
+.chart-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #f8f8f8; border: 1px dashed #ccc; color: #888; font-size: 14px; }
+.chart-direct { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: stretch; gap: 8px; color: var(--chart-text-color, #333); }
+.chart-direct[data-chart-legend-position="r"] { flex-direction: row-reverse; }
+.chart-direct[data-chart-legend-position="l"] { flex-direction: row; }
+.chart-direct[data-chart-legend-position="r"] .chart-legend,
+.chart-direct[data-chart-legend-position="l"] .chart-legend { flex: 0 0 auto; flex-direction: column; flex-wrap: nowrap; justify-content: center; }
+.chart-direct-line[data-chart-legend-position="r"],
+.chart-direct-line[data-chart-legend-position="l"] { position: relative; flex-direction: column; gap: 0; }
+.chart-direct-line[data-chart-legend-position="r"] .chart-legend,
+.chart-direct-line[data-chart-legend-position="l"] .chart-legend { position: absolute; top: 50%; z-index: 1; transform: translateY(-50%); }
+.chart-direct-line[data-chart-legend-position="r"] .chart-legend { right: 0; }
+.chart-direct-line[data-chart-legend-position="l"] .chart-legend { left: 0; }
+.chart-direct-line[data-chart-legend-position="r"] .chart-plot-area,
+.chart-direct-line[data-chart-legend-position="l"] .chart-plot-area { width: 100%; height: 100%; }
+.chart-direct[data-chart-legend-position="b"] { flex-direction: column-reverse; }
+.chart-series-label { font-size: var(--chart-font-size, 12px); font-weight: 600; color: var(--chart-text-color, #555); }
+.chart-plot-area { display: flex; flex: 1 1 auto; align-items: stretch; gap: 8px; min-height: 0; }
+.chart-plot-main { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; }
+.chart-svg { width: 100%; height: 100%; }
+.chart-axis-labels { display: flex; justify-content: space-between; font-size: var(--chart-font-size, 11px); color: var(--chart-text-color, #666); gap: 8px; }
+.chart-axis-title { font-size: var(--chart-font-size, 11px); color: var(--chart-text-color, #666); }
+.chart-axis-title-y { writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: center; min-width: 18px; text-align: center; }
+.chart-axis-title-x { text-align: center; padding-top: 2px; }
+.chart-data-label { font-size: var(--chart-font-size, 10px); fill: var(--chart-text-color, #444); text-anchor: middle; dominant-baseline: middle; }
+.chart-grid-line { stroke: #D9D9D9; stroke-width: 1; }
+.chart-axis-line { stroke: var(--chart-text-color, #777); stroke-width: 1; }
+.chart-axis-tick { stroke: var(--chart-text-color, #777); stroke-width: 1; }
+.chart-y-tick { fill: var(--chart-text-color, #666); font-size: var(--chart-font-size, 10px); text-anchor: end; dominant-baseline: middle; }
+.chart-x-tick { fill: var(--chart-text-color, #666); font-size: var(--chart-font-size, 10px); text-anchor: middle; dominant-baseline: alphabetic; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: var(--chart-font-size, 11px); color: var(--chart-text-color, #555); }
+.chart-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.chart-legend-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.chart-line-legend-key { width: 24px; height: 12px; overflow: visible; flex: 0 0 auto; }
+.chart-legend-line { fill: none; stroke-width: 2; }
+.chart-bar { fill: #4472C4; }
+.chart-bar-horizontal { fill: #4472C4; }
+.chart-bar-stacked { fill: #4472C4; }
+.chart-line { fill: none; stroke-width: 2; }
+.chart-area { stroke: none; opacity: 0.35; }
+.chart-point { stroke: none; }
+.chart-pie-slice { stroke: #fff; stroke-width: 1; }
+.unresolved-element { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #f8f8f8; border: 1px dashed #ccc; color: #888; font-size: 14px; }
+</style>
+</head><body style="margin:0;background:#111;display:flex;justify-content:center;padding:12px;"><div class="slide" id="slide-8" data-slide="8" style="background-color: #FFFFFF">
+<div class="shape" style="left: 994.8px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 1040.6px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 903.1px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 857.3px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 811.5px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 948.9px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 39.4px; top: 315.8px; width: 583.7px; height: 154.7px; background-color: #F2F2F2">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt">
+<p class="paragraph" style="text-align: center; padding-left: 0.0pt">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 1022.7px; top: 670.2px; width: 202.9px; height: 1.5px">
+<svg viewBox="0 0 202.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-head-63" viewBox="0 0 2.0 2.0" refX="2.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L202.9,0.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-head-63)"/></g></svg>
+</div>
+<div class="shape" style="left: 1014.0px; top: -11.5px; width: 266.0px; height: 747.8px; background-color: #173A54">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt">
+<p class="paragraph" style="text-align: center; padding-left: 0.0pt">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 1033.9px; top: 163.6px; width: 204.1px; height: 60.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 10.5pt; color: #C1DBED"><span class="run-segment" style="font-family: 'Arial'">ПРОДОВОЛЬСТВЕННАЯ БЕЗОПАСНОСТЬ И ДОСТУП К ВОДЕ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1033.9px; top: 354.3px; width: 204.1px; height: 60.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 10.5pt; color: #C1DBED"><span class="run-segment" style="font-family: 'Arial'">ДОСТУПНАЯ ЭНЕРГИЯ И ЭНЕРГЕТИЧЕСКАЯ БЕЗОПАСНОСТЬ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1033.9px; top: 544.9px; width: 195.7px; height: 60.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 10.5pt; color: #C1DBED"><span class="run-segment" style="font-family: 'Arial'">ФИНАНСЫ ДЛЯ РАЗВИТИЯ И ИНВЕСТИЦИЙ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 27.1px; top: 28.2px; width: 705.5px; height: 47.5px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 26.0pt; color: #173A54"><span class="run-segment">МАЛАВИ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 410.2px; top: 98.3px; width: 815.4px; height: 0.0px">
+<div class="shape" style="left: -375.2px; top: -0.7px; width: 969.9px; height: 1.5px">
+<svg viewBox="0 0 969.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-tail-64" viewBox="0 0 2.0 2.0" refX="0.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#173A54" stroke="#173A54" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L969.9,0.8" fill="none" stroke="#173A54" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#marker-tail-64)"/></g></svg>
+</div>
+<div class="shape" style="left: 612.5px; top: -0.8px; width: 202.9px; height: 1.5px">
+<svg viewBox="0 0 202.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-head-65" viewBox="0 0 2.0 2.0" refX="2.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L202.9,0.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-head-65)"/></g></svg>
+</div>
+</div>
+<div class="shape" style="left: 410.2px; top: 670.2px; width: 815.4px; height: 0.0px">
+<div class="shape" style="left: -375.2px; top: -0.8px; width: 969.9px; height: 1.5px">
+<svg viewBox="0 0 969.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-tail-66" viewBox="0 0 2.0 2.0" refX="0.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#173A54" stroke="#173A54" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L969.9,0.8" fill="none" stroke="#173A54" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#marker-tail-66)"/></g></svg>
+</div>
+<div class="shape" style="left: 612.5px; top: -0.8px; width: 202.9px; height: 1.5px">
+<svg viewBox="0 0 202.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-head-67" viewBox="0 0 2.0 2.0" refX="2.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L202.9,0.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-head-67)"/></g></svg>
+</div>
+</div>
+<div class="shape" style="left: 410.2px; top: 479.6px; width: 815.4px; height: 0.0px">
+<div class="shape" style="left: -375.2px; top: 189.9px; width: 969.9px; height: 1.5px">
+<svg viewBox="0 0 969.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-tail-68" viewBox="0 0 2.0 2.0" refX="0.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#173A54" stroke="#173A54" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L969.9,0.8" fill="none" stroke="#173A54" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#marker-tail-68)"/></g></svg>
+</div>
+<div class="shape" style="left: 612.5px; top: 189.9px; width: 202.9px; height: 1.5px">
+<svg viewBox="0 0 202.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-head-69" viewBox="0 0 2.0 2.0" refX="2.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L202.9,0.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-head-69)"/></g></svg>
+</div>
+</div>
+<div class="shape" style="left: 410.2px; top: 289.0px; width: 815.4px; height: 0.0px">
+<div class="shape" style="left: -375.2px; top: 380.5px; width: 969.9px; height: 1.5px">
+<svg viewBox="0 0 969.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-tail-70" viewBox="0 0 2.0 2.0" refX="0.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#173A54" stroke="#173A54" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L969.9,0.8" fill="none" stroke="#173A54" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#marker-tail-70)"/></g></svg>
+</div>
+<div class="shape" style="left: 612.5px; top: 380.5px; width: 202.9px; height: 1.5px">
+<svg viewBox="0 0 202.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-head-71" viewBox="0 0 2.0 2.0" refX="2.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L202.9,0.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-head-71)"/></g></svg>
+</div>
+</div>
+<div class="shape" style="left: 35.0px; top: 295.9px; width: 555.7px; height: 175.1px">
+<div class="shape" style="left: 298.4px; top: 160.7px; width: 212.9px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник: </span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Ember</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">, </span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2024 </span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 301.0px; top: 23.7px; width: 240.0px; height: 16.0px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Основной источник энергии - гидроэнергетика</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 298.4px; top: 38.0px; width: 257.3px; height: 131.2px">
+<div class="chart-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg><span style="margin-left:8px">Chart</span></div>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 130.6px; height: 20.8px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Электроэнергия</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 9.7px; top: 118.6px; width: 178.0px; height: 28.8px">
+<div class="shape" style="left: 99.4px; top: 0.0px; width: 42.5px; height: 21.7px">
+<div class="text-body v-top" style="padding: 2.1pt 4.1pt 2.1pt 4.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">89%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 81.2px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Компании </span></span><br/><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">с перебоями в э/э, %</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 132.1px; top: 0.0px; width: 45.9px; height: 21.7px">
+<div class="text-body v-top" style="padding: 2.1pt 4.1pt 2.1pt 4.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">42</span></span><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">/54</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 99.4px; top: 16.8px; width: 42.5px; height: 12.0px">
+<div class="text-body v-top" style="padding: 2.1pt 4.1pt 2.1pt 4.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">202</span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">5 г.</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 9.7px; top: 31.2px; width: 181.1px; height: 30.6px">
+<div class="shape" style="left: 99.4px; top: 0.0px; width: 42.6px; height: 21.7px">
+<div class="text-body v-top" style="padding: 2.1pt 4.1pt 2.1pt 4.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">16%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 84.7px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Доступ к э/э, % населения</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 99.4px; top: 18.6px; width: 42.5px; height: 12.0px">
+<div class="text-body v-top" style="padding: 2.1pt 4.1pt 2.1pt 4.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">202</span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">4</span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> </span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 132.1px; top: 0.0px; width: 49.0px; height: 22.3px">
+<div class="text-body v-top" style="padding: 2.3pt 4.6pt 2.3pt 4.6pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">52/54</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 14.4px; top: 111.7px; width: 241.9px; height: 1.5px">
+<svg viewBox="0 0 241.9 1.5" class="shape-svg" preserveAspectRatio="none"><g><path d="M0,0.8 L241.9,0.8" fill="none" stroke="#A6A6A6" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="4.0 1.3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+</div>
+<div class="shape" style="left: 14.4px; top: 66.4px; width: 241.9px; height: 1.5px">
+<svg viewBox="0 0 241.9 1.5" class="shape-svg" preserveAspectRatio="none"><g><path d="M0,0.8 L241.9,0.8" fill="none" stroke="#A6A6A6" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="4.0 1.3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+</div>
+<div class="shape" style="left: 7.4px; top: 158.4px; width: 129.7px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источники:</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> </span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Всемирный банк, ВОЗ</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 362.0px; top: 131.3px; width: 261.1px; height: 155.9px">
+<div class="shape" style="left: 5.6px; top: 38.6px; width: 159.4px; height: 98.3px">
+<div class="chart-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg><span style="margin-left:8px">Chart</span></div>
+</div>
+</div>
+<div class="shape" style="left: 38.6px; top: 45.4px; width: 16.8px; height: 10.0px">
+<div class="text-body v-top nowrap" style="padding: 0.0pt 0.0pt 0.0pt 0.0pt; height: auto; min-height: 100%; white-space: nowrap">
+<p class="paragraph" style="text-align: center; padding-left: 0.0pt; text-indent: 0.0pt"><span class="run" style="font-size: 5.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2556</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 71.2px; top: 43.8px; width: 16.8px; height: 10.0px">
+<div class="text-body v-top nowrap" style="padding: 0.0pt 0.0pt 0.0pt 0.0pt; height: auto; min-height: 100%; white-space: nowrap">
+<p class="paragraph" style="text-align: center; padding-left: 0.0pt; text-indent: 0.0pt"><span class="run" style="font-size: 5.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2618</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 177.9px; top: 7.7px; width: 83.2px; height: 129.2px; background-color: #CEDEEF">
+<div class="text-body v-top" style="padding: 5.1pt 4.3pt 2.8pt 5.1pt">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">По прогнозу IPC, в октябре 2026 – марте 2027 г. 2,6 млн жителей Малави могут столкнуться с острой нехваткой продовольствия из-за высоких цен и низких доходов.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 141.5px; width: 68.5px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник:</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> FAO</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 11.9px; width: 165.0px; height: 21.9px">
+<div class="text-body v-top" style="padding: 2.1pt 4.2pt 2.1pt 4.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источники пищевой энергии, </span></span></p>
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">ккал на душу населения в день, 2023 г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 140.7px; height: 16.0px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt; font-weight: bold"><span class="run-segment" style="font-family: 'Arial'">Основа потребления – кукуруза</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 362.0px; top: 108.8px; width: 245.8px; height: 20.8px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Продовольствие и вода</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 360.0px; top: 484.6px; width: 295.7px; height: 175.1px">
+<div class="shape" style="left: 2.0px; top: 0.0px; width: 108.5px; height: 20.8px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Финансы</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 2.7px; top: 160.7px; width: 105.3px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic"><span class="run-segment" style="font-family: 'Arial'">Источник: МВФ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 212.2px; top: 96.9px; width: 72.9px; height: 54.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.9pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Прим: Кредиты от международных организаций, как правило, низкорисковые и предоставляются по льготным ставкам</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 3140.5px; top: -151.7px; width: 176.3px; height: 119.8px">
+</div>
+<div class="shape" style="left: 2.0px; top: 16.5px; width: 207.8px; height: 28.6px">
+<div class="text-body v-top" style="padding: 2.2pt 4.5pt 2.2pt 4.5pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt"><span class="run-segment" style="font-family: 'Arial'">Уровень внешнего долга в 2024 г. – 27% ВВП</span></span></p>
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt"><span class="run-segment" style="font-family: 'Arial'">Риск невыплаты </span></span><span class="run" style="font-size: 8.0pt"><span class="run-segment" style="font-family: 'Arial'">–</span></span><span class="run" style="font-size: 6.0pt"><span class="run-segment" style="font-family: 'Arial'"> </span></span><span class="run" style="font-size: 6.0pt"><span class="run-segment" style="font-family: 'Arial'">критический</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 217.5px; top: 47.6px; width: 78.2px; height: 22.2px">
+<div class="shape" style="left: 3.1px; top: 0.0px; width: 75.1px; height: 22.2px">
+<div class="text-body v-top" style="padding: 2.2pt 4.5pt 2.2pt 4.5pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Двусторонние кредиты</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 4.8px; width: 4.7px; height: 4.7px; background-color: #112C3F">
+<div class="text-body v-middle" style="padding: 2.2pt 4.5pt 2.2pt 4.5pt">
+<p class="paragraph" style="text-align: center">&nbsp;</p>
+</div>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 35.0px; top: 484.6px; width: 263.5px; height: 175.1px">
+<div class="shape" style="left: 180.3px; top: 19.9px; width: 83.2px; height: 135.7px; background-color: #CEDEEF">
+<div class="text-body v-top" style="padding: 5.1pt 4.3pt 2.8pt 5.1pt">
+<p class="paragraph" style="text-align: left; margin-bottom: 6.0pt"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Среднегодовой темп роста в 2021 -2025 гг. составил 2,1%.</span></span></p>
+<p class="paragraph" style="text-align: left; margin-bottom: 6.0pt"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">В 2025 г. рост </span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">ускорился</span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> с 1,8% г./г. до 2,7% г./г. Его поддержали услуги, сельское хозяйство, обрабатывающая промышленность, потребление, капитальные расходы и экспорт.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 58.0px; top: 32.2px; width: 50.4px; height: 102.8px; background-color: rgba(217, 217, 217, 0.30)">
+<div class="text-body v-top" style="padding: 2.2pt 4.3pt 2.2pt 4.3pt">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt; text-indent: 0.0pt">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 130.4px; height: 20.8px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Темпы роста ВВП</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 160.7px; width: 228.5px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источники: Африканский банк развития, МВФ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1.8px; top: 25.9px; width: 170.4px; height: 134.8px">
+<div class="chart-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg><span style="margin-left:8px">Chart</span></div>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 35.0px; top: 108.8px; width: 303.0px; height: 178.4px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 148.3px; height: 20.8px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Сельское хозяйство </span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 51.3px; top: 18.0px; width: 251.7px; height: 150.1px">
+<div class="chart-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg><span style="margin-left:8px">Chart</span></div>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 22.5px; width: 206.1px; height: 25.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Крупнейшие культуры по объему производства, 2023 г.</span></span><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">,</span></span><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> млн тонн</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 8.3px; top: 52.0px; width: 83.2px; height: 96.7px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 83.2px; height: 14.9px; background-color: #F6F6F6">
+<div class="text-body v-top" style="padding: 2.6pt 5.1pt 2.6pt 5.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Батат</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 20.4px; width: 83.2px; height: 15.0px; background-color: #F6F6F6">
+<div class="text-body v-top" style="padding: 2.6pt 5.1pt 2.6pt 5.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Маниока</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 40.9px; width: 83.2px; height: 14.9px; background-color: #F6F6F6">
+<div class="text-body v-top" style="padding: 2.6pt 5.1pt 2.6pt 5.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Кукуруза</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 61.4px; width: 83.2px; height: 14.9px; background-color: #F6F6F6">
+<div class="text-body v-top" style="padding: 2.6pt 5.1pt 2.6pt 5.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Сахарный тростник</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 81.8px; width: 83.2px; height: 14.9px; background-color: #F6F6F6">
+<div class="text-body v-top" style="padding: 2.6pt 5.1pt 2.6pt 5.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Остальные</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 164.0px; width: 79.2px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">: </span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">FAO</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 688.0px; top: 295.9px; width: 303.0px; height: 175.1px">
+<div class="shape" style="left: 0.0px; top: 40.7px; width: 303.0px; height: 125.0px">
+<div class="chart-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg><span style="margin-left:8px">Chart</span></div>
+</div>
+</div>
+<div class="shape" style="left: 259.7px; top: 59.8px; width: 32.1px; height: 78.8px">
+<div class="shape" style="left: 6.0px; top: 0.0px; width: 26.1px; height: 11.0px">
+<div class="text-body v-top nowrap" style="padding: 2.5pt 4.9pt 2.5pt 4.9pt; white-space: nowrap">
+<p class="paragraph" style="text-align: right; padding-left: 0.0pt; text-indent: 0.0pt">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 33.0px; width: 32.1px; height: 12.9px">
+<div class="text-body v-top nowrap" style="padding: 2.5pt 4.9pt 2.5pt 4.9pt; white-space: nowrap">
+<p class="paragraph" style="text-align: right; padding-left: 0.0pt; text-indent: 0.0pt">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 6.0px; top: 67.9px; width: 26.1px; height: 10.9px">
+<div class="text-body v-top nowrap" style="padding: 2.5pt 4.9pt 2.5pt 4.9pt; white-space: nowrap">
+<p class="paragraph" style="text-align: right; padding-left: 0.0pt; text-indent: 0.0pt">&nbsp;</p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 253.0px; top: 14.7px; width: 37.7px; height: 24.4px">
+<div class="text-body v-top" style="padding: 2.5pt 4.9pt 2.5pt 4.9pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: right"><span class="run" style="font-size: 5.4pt"><span class="run-segment" style="font-family: 'Arial'">место</span></span></p>
+<p class="paragraph" style="text-align: right"><span class="run" style="font-size: 5.4pt"><span class="run-segment" style="font-family: 'Arial'">в мире</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1.0px; top: 23.0px; width: 140.5px; height: 16.0px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Доля мировой добычи, 2024 г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1.0px; top: 0.0px; width: 143.3px; height: 20.8px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Добывающий сектор</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1.0px; top: 160.4px; width: 99.3px; height: 14.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник:</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> World Mining</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 689.0px; top: 131.3px; width: 263.5px; height: 155.9px">
+<div class="shape" style="left: 6.4px; top: 39.8px; width: 167.0px; height: 98.3px">
+<div class="chart-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg><span style="margin-left:8px">Chart</span></div>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 224.4px; height: 16.0px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Доступ к воде – средний</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1.7px; top: 11.9px; width: 146.6px; height: 28.9px">
+<div class="text-body v-top" style="padding: 1.7pt 3.4pt 1.7pt 3.4pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Доступ к улучшенным источникам воды (менее 30 мин. на </span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">дорогу туда и обратно </span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">а-обратно), доля населения, 2024 г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 180.3px; top: 7.7px; width: 83.2px; height: 129.2px; background-color: #CEDEEF">
+<div class="text-body v-top" style="padding: 5.1pt 4.3pt 2.8pt 5.1pt">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Работает лишь 77% водных точек, остальные выходят из строя из-за износа, нехватки запчастей и слабого обслуживания.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 141.5px; width: 176.7px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник:</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> </span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">ВОЗ</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 687.7px; top: 484.6px; width: 279.8px; height: 183.2px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 279.8px; height: 183.2px">
+<div class="shape" style="left: 12.4px; top: 44.9px; width: 251.9px; height: 123.9px">
+<div class="chart-direct" data-chart-legend-position="r" style="--chart-text-color: #000000">
+<div class="chart-legend">
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#173A54"></span>Маврикий</span>
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#3B5A4A"></span>США</span>
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#E8DDC8"></span>Люксембург</span>
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#C79A52"></span>ЮАР</span>
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#9A4937"></span>Китай</span>
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#7E2A34"></span>Другие страны</span>
+</div>
+<div class="chart-plot-area">
+<div class="chart-plot-main">
+<svg viewBox="0 0 251.9 71.9" class="chart-svg" preserveAspectRatio="none">
+<g data-chart-grouping="clustered" data-chart-gap-width="150" data-chart-overlap="0" data-chart-hole-size="60">
+<path class="chart-pie-slice" style="fill:#173A54" d="M 125.9 8.0 A 28.0 28.0 0 0 1 152.9 43.4 L 142.1 40.4 A 16.8 16.8 0 0 0 125.9 19.2 Z" />
+<path class="chart-pie-slice" style="fill:#3B5A4A" d="M 152.9 43.4 A 28.0 28.0 0 0 1 120.4 63.3 L 122.6 52.4 A 16.8 16.8 0 0 0 142.1 40.4 Z" />
+<path class="chart-pie-slice" style="fill:#E8DDC8" d="M 120.4 63.3 A 28.0 28.0 0 0 1 102.6 51.4 L 112.0 45.2 A 16.8 16.8 0 0 0 122.6 52.4 Z" />
+<path class="chart-pie-slice" style="fill:#C79A52" d="M 102.6 51.4 A 28.0 28.0 0 0 1 98.1 33.8 L 109.2 34.7 A 16.8 16.8 0 0 0 112.0 45.2 Z" />
+<path class="chart-pie-slice" style="fill:#9A4937" d="M 98.1 33.8 A 28.0 28.0 0 0 1 102.4 20.9 L 111.8 26.9 A 16.8 16.8 0 0 0 109.2 34.7 Z" />
+<path class="chart-pie-slice" style="fill:#7E2A34" d="M 102.4 20.9 A 28.0 28.0 0 0 1 125.9 8.0 L 125.9 19.2 A 16.8 16.8 0 0 0 111.8 26.9 Z" />
+</svg>
+<div class="chart-axis-labels"><span>Маврикий</span>
+<span>США</span>
+<span>Люксембург</span>
+<span>ЮАР</span>
+<span>Китай</span>
+<span>Другие страны</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 1.3px; top: 0.0px; width: 278.4px; height: 19.7px">
+<div class="text-body v-top" style="padding: 2.5pt 5.0pt 2.5pt 5.0pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 8.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Ключевые инвесторы </span></span><span class="run" style="font-size: 7.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">–</span></span><span class="run" style="font-size: 8.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> Маврикий и США</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 18.3px; width: 172.6px; height: 14.7px">
+<div class="text-body v-top" style="padding: 2.5pt 5.0pt 2.5pt 5.0pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.8pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Основные инвесторы в 2024 г., доля в %</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1.3px; top: 169.6px; width: 101.3px; height: 13.6px">
+<div class="text-body v-top nowrap" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%; white-space: nowrap">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic"><span class="run-segment" style="font-family: 'Arial'">Источник:</span></span><span class="run" style="font-size: 5.0pt; font-style: italic"><span class="run-segment" style="font-family: 'Arial'"> </span></span><span class="run" style="font-size: 5.0pt; font-style: italic"><span class="run-segment" style="font-family: 'Arial'">МВФ</span></span><span class="run" style="font-size: 5.0pt; font-style: italic"><span class="run-segment" style="font-family: 'Arial'"> </span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 44.7px; top: 371.2px; width: 249.1px; height: 30.5px">
+<div class="shape" style="left: 99.8px; top: 0.0px; width: 42.6px; height: 21.7px">
+<div class="text-body v-top" style="padding: 2.1pt 4.1pt 2.1pt 4.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">99%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 103.7px; height: 30.5px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Готовят на загрязняющем топливе*, % домохозяйств</span></span></p>
+<p class="paragraph" style="text-align: left">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 132.7px; top: 0.0px; width: 45.9px; height: 21.7px">
+<div class="text-body v-top" style="padding: 2.1pt 4.1pt 2.1pt 4.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">9</span></span><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">/54</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 99.8px; top: 17.8px; width: 37.7px; height: 12.0px">
+<div class="text-body v-top" style="padding: 2.1pt 4.1pt 2.1pt 4.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2023 </span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 176.0px; top: 1.7px; width: 73.1px; height: 18.5px">
+<div class="text-body v-top" style="padding: 2.1pt 4.1pt 2.1pt 4.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">*дрова, уголь, навоз, раст. отходы, керосин</span></span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="slide-shell" data-slide="9" style="width: 1280.0px; height: 720.0px;">
+</body></html>

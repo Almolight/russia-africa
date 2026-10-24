@@ -1,0 +1,163 @@
+/*
+  rails, Египет. 192 dpi (1″ = 192px), координаты от левого края группы.
+  Заголовок и статус 9 pt → 24 px, b. Километраж и ранг 12 pt → 32 px, b нет. Подпись 7 pt → 19 px.
+  Легенда 5 pt → 13 px. Подписи сегментов 6 pt → 16 px, b=0.
+  Ранг accent5 #9A4937. Источник 5 pt, italic из lstStyle.
+  Столбец: plot manualLayout + gapWidth 70, одна категория.
+*/
+
+.rails-block {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.rails-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.rails-block .block-shell__body {
+  gap: 0;
+  background: #fff;
+}
+
+.block-shell.rails-block {
+  overflow: visible;
+  padding: 0;
+  background: #fff;
+  border-color: #d5dce0;
+}
+
+.rails {
+  position: relative;
+  width: 614px;
+  height: 341px;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+}
+
+.rails__title,
+.rails__status,
+.rails__km,
+.rails__rank,
+.rails__legend,
+.rails__bar,
+.rails__source {
+  position: absolute;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.rails__title,
+.rails__status {
+  left: 7px;
+  width: 446px;
+  height: 42px;
+  padding: 6px 12px 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rails__title {
+  top: 0;
+}
+
+.rails__status {
+  top: 131px;
+  width: 393px;
+}
+
+.rails__km,
+.rails__rank {
+  top: 42px;
+  height: 81px;
+  padding: 10px 19px 0;
+}
+
+.rails__km {
+  left: 19px;
+  width: 200px;
+}
+
+.rails__rank {
+  left: 198px;
+  width: 228px;
+  color: #9a4937;
+}
+
+.rails__val {
+  display: block;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rails__cap {
+  display: block;
+  margin-top: 6px;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.rails__legend {
+  left: 27px;
+  top: 182px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.rails__legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 5px;
+  vertical-align: -1px;
+}
+
+.rails__bar {
+  left: 25px;
+  top: 207px;
+  width: 496px;
+  height: 50px;
+  display: flex;
+}
+
+.rails__seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.rails__seg span {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.rails__source {
+  left: 0;
+  top: 289px;
+  width: 613px;
+  height: 52px;
+  padding: 10px 19px 0;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+}

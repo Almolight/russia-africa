@@ -1,0 +1,215 @@
+/*
+  sheet_import_half @ 192 dpi ≈ 549×350.
+  Вёрстка под слот слайда (без transform scale), чтобы текст
+  читался как у соседнего energy.
+*/
+.import-block {
+  padding: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.import-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.import-block .block-shell__body {
+  gap: 0;
+  background: #fff;
+  min-height: 0;
+  height: 100%;
+}
+
+.block-shell.import-block {
+  overflow: hidden;
+  padding: 0;
+  background: #fff;
+  border-color: #d5dce0;
+}
+
+.import {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0 4px;
+  min-height: 0;
+}
+
+.import__title {
+  flex: none;
+  margin: 0 8px 0 10px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.import__mid {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 48px;
+  align-items: end;
+  column-gap: 8px;
+  margin: 4px 0 4px 10px;
+}
+
+.import__info {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.import__legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0 7px;
+  margin: 0;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1.15;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.import__legend li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.import__legend i {
+  width: 10px;
+  height: 8px;
+  margin-right: 3px;
+  flex: none;
+}
+
+.import__unit {
+  justify-self: end;
+  padding-right: 6px;
+  box-sizing: border-box;
+  text-align: right;
+  font-size: 9px;
+  line-height: 1.1;
+  white-space: pre-line;
+}
+
+.import__chart {
+  flex: 1 1 0;
+  display: grid;
+  min-height: 0;
+}
+
+.import__names,
+.import__bars,
+.import__ruler,
+.import__totals {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.import__name,
+.import__slot,
+.import__total,
+.import__ruler i {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.import__name {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 5px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.05;
+  text-align: right;
+}
+
+.import__name.is-bold {
+  font-weight: 700;
+}
+
+.import__bars {
+  position: relative;
+  border-left: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+
+.import__slot {
+  display: flex;
+  align-items: center;
+}
+
+/* gapWidth 50 → столбец ≈ 2/3 слота */
+.import__bar {
+  display: flex;
+  width: 100%;
+  height: 66.7%;
+}
+
+.import__seg {
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+}
+
+.import__ruler {
+  position: relative;
+  margin-left: 4px;
+  border-left: 1px solid #000;
+}
+
+.import__ruler i {
+  position: relative;
+  flex: 1 1 0;
+}
+
+.import__ruler i::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 8px;
+  height: 1px;
+  background: #000;
+}
+
+.import__total {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.import__axis {
+  flex: none;
+  position: relative;
+  height: 16px;
+  font-size: 12px;
+  line-height: 1.1;
+}
+
+.import__axis span {
+  position: absolute;
+  top: 2px;
+  transform: translateX(-50%);
+}
+
+.import__source {
+  flex: none;
+  margin-top: 4px;
+  padding: 0 10px;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.15;
+}

@@ -1,0 +1,166 @@
+/*
+  roads, Египет. Группа 2.56×1.76″ → 492×338 px @ 192 dpi.
+  Заголовок 9 pt → 24 px. Оси / легенда / примечание 5 pt → 13 px.
+  Подписи сегментов 6 pt → 16 px, белые (bg1).
+  Серии: #173A54 lumMod 75% = #112C3F, lumMod 60% lumOff 40% = #4190CB.
+  gapWidth 50 → столбец 30 px, зазор 15 px.
+*/
+.roads-block {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.roads-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.roads-block .block-shell__body {
+  gap: 0;
+  background: #fff;
+}
+
+.block-shell.roads-block {
+  overflow: visible;
+  padding: 0;
+  background: #fff;
+  border-color: #d5dce0;
+}
+
+.roads {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+  width: 492px;
+  height: 338px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.roads__title {
+  margin: 0;
+  height: 42px;
+  padding: 6px 0 0 12px;
+  box-sizing: border-box;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 0.97;
+}
+
+.roads__legend {
+  position: relative;
+  height: 34px;
+  /* те же боковые поля, что у графика: левая легенда упирается в ось */
+  margin: 4px 76px 8px 8px;
+  font-size: 13px;
+  line-height: 15px;
+}
+
+.roads__leg {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: pre-line;
+}
+
+.roads__leg--paved {
+  left: 168px;
+  transform: translateX(-100%);
+}
+
+.roads__leg--open {
+  left: 246px;
+}
+
+.roads__legend i {
+  width: 14px;
+  height: 10px;
+  flex: none;
+}
+
+.roads__plot {
+  display: flex;
+  flex-direction: column;
+  padding: 0 76px 0 8px;
+}
+
+.roads__rows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* ось категорий: 1px слева от столбцов, от легенды до оси X */
+.roads__axis-y {
+  position: absolute;
+  left: 167px;
+  top: -6px;
+  bottom: -7px;
+  width: 1px;
+  background: #000;
+}
+
+.roads__row {
+  display: grid;
+  grid-template-columns: 168px minmax(0, 1fr);
+  align-items: center;
+}
+
+.roads__name {
+  text-align: right;
+  font-size: 13px;
+  line-height: 1.15;
+  padding-right: 8px;
+}
+
+.roads__bar {
+  display: flex;
+  height: 30px;
+}
+
+.roads__seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  line-height: 1;
+  overflow: hidden;
+}
+
+.roads__axis {
+  position: relative;
+  height: 18px;
+  margin-top: 6px;
+  margin-left: 168px;
+  border-top: 1px solid #000;
+  font-size: 13px;
+  line-height: 1.1;
+}
+
+.roads__axis span {
+  position: absolute;
+  top: 2px;
+}
+
+.roads__axis span:first-child {
+  left: 0;
+  transform: translateX(-50%);
+}
+
+.roads__axis span:last-child {
+  right: 0;
+  transform: translateX(50%);
+}
+
+.roads__note {
+  margin-top: auto;
+  padding: 0 12px 10px;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.2;
+}

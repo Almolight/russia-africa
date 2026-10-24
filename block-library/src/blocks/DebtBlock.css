@@ -1,0 +1,155 @@
+/* Группа debt, 192 dpi. База Габон 530×350 — проценты, чтобы тянуться (Малави 591×350). */
+
+.debt-block {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.debt-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.debt-block .block-shell__body {
+  gap: 0;
+  overflow: visible;
+  flex: 1;
+  min-height: 0;
+}
+
+.block-shell.debt-block {
+  overflow: visible;
+  padding: 0;
+  background: #fff;
+  border-color: #d5dce0;
+}
+
+.debt {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  background: #fff;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.debt__title,
+.debt__caption,
+.debt__note,
+.debt__source,
+.debt__legend {
+  position: absolute;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* debt_title: 9pt bold → 24px @192 */
+.debt__title {
+  left: 3.02%;
+  top: 0;
+  width: 40.94%;
+  height: 12%;
+  padding: 6px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #000;
+}
+
+/* debt_caption: 6pt → 16px */
+.debt__caption {
+  left: 3.02%;
+  top: 9.43%;
+  width: 78.49%;
+  height: 14.57%;
+  padding: 6px 0 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #000;
+  white-space: pre-line;
+}
+
+/* debt_treemap: 337×240 в 530×350 */
+.debt__map {
+  position: absolute;
+  left: 3.02%;
+  top: 21.14%;
+  width: 63.58%;
+  height: 68.57%;
+  background: #fff;
+  border: 1px solid #b7b7b7;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.debt__cell {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  padding: 2px 4px 8px;
+  text-align: center;
+  white-space: pre-line;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.debt__legend {
+  left: 68.49%;
+  top: 27.14%;
+  width: 29.43%;
+  height: 12.57%;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #000;
+}
+
+.debt__legend i {
+  display: block;
+  width: 9px;
+  height: 9px;
+  margin-top: 3px;
+  flex: none;
+}
+
+.debt__legend span {
+  flex: 1;
+  min-width: 0;
+}
+
+.debt__note {
+  left: 66.6%;
+  top: 55.43%;
+  width: 33.58%;
+  height: 31.43%;
+  padding: 6px 12px 0;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #000;
+}
+
+.debt__source {
+  left: 3.02%;
+  top: 91.71%;
+  width: 39.81%;
+  height: 8.29%;
+  padding: 6px 0 0;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  color: #000;
+}

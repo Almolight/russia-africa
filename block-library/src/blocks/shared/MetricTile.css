@@ -1,0 +1,56 @@
+.metric-tile {
+  background: var(--bg-soft);
+  border-left: 3px solid var(--blue);
+  padding: 6px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.metric-tile__value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.05;
+}
+
+.metric-tile__label {
+  font-size: 9px;
+  color: #333;
+  line-height: 1.2;
+}
+
+.metric-tile__meta {
+  display: flex;
+  gap: 8px;
+  font-size: 9px;
+}
+
+.metric-tile__rank {
+  font-weight: 700;
+  color: var(--green);
+}
+
+.metric-tile__year {
+  color: var(--muted);
+}
+
+.metric-tile__bench {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 2px;
+}
+
+.metric-tile__bench-val {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--danger);
+}
+
+.metric-tile__bench-lbl {
+  font-size: 7px;
+  color: var(--muted);
+  line-height: 1.15;
+}

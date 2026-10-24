@@ -1,0 +1,35 @@
+/* Уход дашборда — один fade для всего слайда разом (не per-block). */
+
+:root {
+  --dash-exit-dur: 280ms;
+  --dash-exit-y: 12px;
+  --dash-exit-blur: 2px;
+  --dash-exit-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stage-sizer.t-dash-exit {
+  transition:
+    opacity var(--dash-exit-dur) var(--dash-exit-ease),
+    transform var(--dash-exit-dur) var(--dash-exit-ease),
+    filter var(--dash-exit-dur) var(--dash-exit-ease);
+  will-change: opacity, transform, filter;
+}
+
+.stage-wrap.is-exiting .stage-sizer.t-dash-exit {
+  opacity: 0;
+  transform: translateY(var(--dash-exit-y));
+  filter: blur(var(--dash-exit-blur));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage-sizer.t-dash-exit {
+    transition: none !important;
+  }
+
+  .stage-wrap.is-exiting .stage-sizer.t-dash-exit {
+    opacity: 0;
+    transform: none;
+    filter: none;
+  }
+}

@@ -1,0 +1,29 @@
+.app {
+  max-width: 640px;
+  margin: 48px auto;
+  padding: 0 20px;
+  font-family: var(--font);
+  color: var(--ink);
+}
+
+.app h1 {
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.app__cmd {
+  background: #1e2430;
+  color: #e8eef5;
+  padding: 12px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.app ul {
+  line-height: 1.6;
+}
+
+.app code {
+  background: var(--bg-soft);
+  padding: 1px 5px;
+}

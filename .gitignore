@@ -1,0 +1,33 @@
+# deps / build
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/storybook-static/
+*.local
+
+# env / secrets
+.env
+.env.*
+!.env.example
+**/credentials*.json
+**/*secret*
+
+# logs / caches
+*.log
+npm-debug.log*
+.turbo/
+.cache/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Cursor local (keep rules)
+.cursor/*
+!.cursor/rules/

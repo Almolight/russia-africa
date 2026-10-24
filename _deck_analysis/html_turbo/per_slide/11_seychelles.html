@@ -1,0 +1,766 @@
+<!DOCTYPE html><html lang='ru'><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="pptx2html-turbo">
+<title>Presentation</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #f0f0f0; font-family: 'Calibri', 'Malgun Gothic', sans-serif; }
+.pptx-container { display: flex; flex-direction: column; align-items: safe center; gap: 20px; padding: 20px; }
+.slide-shell {
+  position: relative;
+  flex: 0 0 auto;
+  overflow: hidden;
+}
+.slide {
+  position: relative;
+  width: 1280.0px;
+  height: 720.0px;
+  background: #fff;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+.shape {
+  position: absolute;
+  overflow: visible;
+  isolation: isolate;
+}
+.text-body {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+.text-body.v-top { justify-content: flex-start; }
+.text-body.v-middle { justify-content: center; }
+.text-body.v-bottom { justify-content: flex-end; }
+.text-body.h-center { align-items: center; }
+.paragraph { margin: 0; }
+.run { white-space: pre-wrap; word-break: normal; overflow-wrap: normal; }
+.text-body.emergency-wrap .run { word-break: break-word; overflow-wrap: anywhere; }
+.text-body.nowrap .run { white-space: inherit; word-break: normal; overflow-wrap: normal; }
+img.shape-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+.shape-svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; }
+.shape-svg + .text-body { position: relative; z-index: 1; }
+.chart-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #f8f8f8; border: 1px dashed #ccc; color: #888; font-size: 14px; }
+.chart-direct { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: stretch; gap: 8px; color: var(--chart-text-color, #333); }
+.chart-direct[data-chart-legend-position="r"] { flex-direction: row-reverse; }
+.chart-direct[data-chart-legend-position="l"] { flex-direction: row; }
+.chart-direct[data-chart-legend-position="r"] .chart-legend,
+.chart-direct[data-chart-legend-position="l"] .chart-legend { flex: 0 0 auto; flex-direction: column; flex-wrap: nowrap; justify-content: center; }
+.chart-direct-line[data-chart-legend-position="r"],
+.chart-direct-line[data-chart-legend-position="l"] { position: relative; flex-direction: column; gap: 0; }
+.chart-direct-line[data-chart-legend-position="r"] .chart-legend,
+.chart-direct-line[data-chart-legend-position="l"] .chart-legend { position: absolute; top: 50%; z-index: 1; transform: translateY(-50%); }
+.chart-direct-line[data-chart-legend-position="r"] .chart-legend { right: 0; }
+.chart-direct-line[data-chart-legend-position="l"] .chart-legend { left: 0; }
+.chart-direct-line[data-chart-legend-position="r"] .chart-plot-area,
+.chart-direct-line[data-chart-legend-position="l"] .chart-plot-area { width: 100%; height: 100%; }
+.chart-direct[data-chart-legend-position="b"] { flex-direction: column-reverse; }
+.chart-series-label { font-size: var(--chart-font-size, 12px); font-weight: 600; color: var(--chart-text-color, #555); }
+.chart-plot-area { display: flex; flex: 1 1 auto; align-items: stretch; gap: 8px; min-height: 0; }
+.chart-plot-main { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; }
+.chart-svg { width: 100%; height: 100%; }
+.chart-axis-labels { display: flex; justify-content: space-between; font-size: var(--chart-font-size, 11px); color: var(--chart-text-color, #666); gap: 8px; }
+.chart-axis-title { font-size: var(--chart-font-size, 11px); color: var(--chart-text-color, #666); }
+.chart-axis-title-y { writing-mode: vertical-rl; transform: rotate(180deg); display: flex; align-items: center; justify-content: center; min-width: 18px; text-align: center; }
+.chart-axis-title-x { text-align: center; padding-top: 2px; }
+.chart-data-label { font-size: var(--chart-font-size, 10px); fill: var(--chart-text-color, #444); text-anchor: middle; dominant-baseline: middle; }
+.chart-grid-line { stroke: #D9D9D9; stroke-width: 1; }
+.chart-axis-line { stroke: var(--chart-text-color, #777); stroke-width: 1; }
+.chart-axis-tick { stroke: var(--chart-text-color, #777); stroke-width: 1; }
+.chart-y-tick { fill: var(--chart-text-color, #666); font-size: var(--chart-font-size, 10px); text-anchor: end; dominant-baseline: middle; }
+.chart-x-tick { fill: var(--chart-text-color, #666); font-size: var(--chart-font-size, 10px); text-anchor: middle; dominant-baseline: alphabetic; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: var(--chart-font-size, 11px); color: var(--chart-text-color, #555); }
+.chart-legend-item { display: inline-flex; align-items: center; gap: 4px; }
+.chart-legend-swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.chart-line-legend-key { width: 24px; height: 12px; overflow: visible; flex: 0 0 auto; }
+.chart-legend-line { fill: none; stroke-width: 2; }
+.chart-bar { fill: #4472C4; }
+.chart-bar-horizontal { fill: #4472C4; }
+.chart-bar-stacked { fill: #4472C4; }
+.chart-line { fill: none; stroke-width: 2; }
+.chart-area { stroke: none; opacity: 0.35; }
+.chart-point { stroke: none; }
+.chart-pie-slice { stroke: #fff; stroke-width: 1; }
+.unresolved-element { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; background: #f8f8f8; border: 1px dashed #ccc; color: #888; font-size: 14px; }
+</style>
+</head><body style="margin:0;background:#111;display:flex;justify-content:center;padding:12px;"><div class="slide" id="slide-11" data-slide="11" style="background-color: #FFFFFF">
+<div class="shape" style="left: 994.8px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 1040.6px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 903.1px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 857.3px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 811.5px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 948.9px; top: -60.5px; width: 39.7px; height: 39.9px; transform: scale(1,-1)">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; transform: scale(1,-1)">
+</div>
+</div>
+<div class="shape" style="left: 1022.7px; top: 670.2px; width: 202.9px; height: 1.5px">
+<svg viewBox="0 0 202.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-head-90" viewBox="0 0 2.0 2.0" refX="2.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L202.9,0.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-head-90)"/></g></svg>
+</div>
+<div class="shape" style="left: 1014.0px; top: -11.5px; width: 266.0px; height: 747.8px; background-color: #173A54">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt">
+<p class="paragraph" style="text-align: center; padding-left: 0.0pt">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 1033.9px; top: 172.0px; width: 204.1px; height: 43.2px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 10.5pt; color: #C1DBED"><span class="run-segment" style="font-family: 'Arial'">ГОРОДСКИЕ СЕРВИСЫ, ТОРГОВЛЯ И ТУРИЗМ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1033.9px; top: 354.3px; width: 204.1px; height: 60.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 10.5pt; color: #C1DBED"><span class="run-segment" style="font-family: 'Arial'">ПРОДОВОЛЬСТВЕННАЯ БЕЗОПАСНОСТЬ И ДОСТУП К ВОДЕ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1033.9px; top: 544.9px; width: 195.7px; height: 60.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 10.5pt; color: #C1DBED"><span class="run-segment" style="font-family: 'Arial'">ИНФОРМАЦИЯ И ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 27.1px; top: 28.2px; width: 705.5px; height: 47.5px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 26.0pt; color: #173A54"><span class="run-segment">СЕЙШЕЛЫ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 410.2px; top: 98.3px; width: 815.4px; height: 0.0px">
+<div class="shape" style="left: -375.2px; top: -0.7px; width: 969.9px; height: 1.5px">
+<svg viewBox="0 0 969.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-tail-91" viewBox="0 0 2.0 2.0" refX="0.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#173A54" stroke="#173A54" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L969.9,0.8" fill="none" stroke="#173A54" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#marker-tail-91)"/></g></svg>
+</div>
+<div class="shape" style="left: 612.5px; top: -0.8px; width: 202.9px; height: 1.5px">
+<svg viewBox="0 0 202.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-head-92" viewBox="0 0 2.0 2.0" refX="2.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L202.9,0.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-head-92)"/></g></svg>
+</div>
+</div>
+<div class="shape" style="left: 410.2px; top: 670.2px; width: 815.4px; height: 0.0px">
+<div class="shape" style="left: -375.2px; top: -0.8px; width: 969.9px; height: 1.5px">
+<svg viewBox="0 0 969.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-tail-93" viewBox="0 0 2.0 2.0" refX="0.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#173A54" stroke="#173A54" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L969.9,0.8" fill="none" stroke="#173A54" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#marker-tail-93)"/></g></svg>
+</div>
+<div class="shape" style="left: 612.5px; top: -0.8px; width: 202.9px; height: 1.5px">
+<svg viewBox="0 0 202.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-head-94" viewBox="0 0 2.0 2.0" refX="2.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L202.9,0.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-head-94)"/></g></svg>
+</div>
+</div>
+<div class="shape" style="left: 410.2px; top: 479.6px; width: 815.4px; height: 0.0px">
+<div class="shape" style="left: -375.2px; top: 189.9px; width: 969.9px; height: 1.5px">
+<svg viewBox="0 0 969.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-tail-95" viewBox="0 0 2.0 2.0" refX="0.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#173A54" stroke="#173A54" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L969.9,0.8" fill="none" stroke="#173A54" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#marker-tail-95)"/></g></svg>
+</div>
+<div class="shape" style="left: 612.5px; top: 189.9px; width: 202.9px; height: 1.5px">
+<svg viewBox="0 0 202.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-head-96" viewBox="0 0 2.0 2.0" refX="2.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L202.9,0.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-head-96)"/></g></svg>
+</div>
+</div>
+<div class="shape" style="left: 410.2px; top: 289.0px; width: 815.4px; height: 0.0px">
+<div class="shape" style="left: -375.2px; top: 380.5px; width: 969.9px; height: 1.5px">
+<svg viewBox="0 0 969.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-tail-97" viewBox="0 0 2.0 2.0" refX="0.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#173A54" stroke="#173A54" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L969.9,0.8" fill="none" stroke="#173A54" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-start="url(#marker-tail-97)"/></g></svg>
+</div>
+<div class="shape" style="left: 612.5px; top: 380.5px; width: 202.9px; height: 1.5px">
+<svg viewBox="0 0 202.9 1.5" class="shape-svg" preserveAspectRatio="none"><defs><marker id="marker-head-98" viewBox="0 0 2.0 2.0" refX="2.0" refY="1.0" markerWidth="2.0" markerHeight="2.0" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,1.0 L1.0,0 L2.0,1.0 L1.0,2.0 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0.5"/></marker></defs><g><path d="M0,0.8 L202.9,0.8" fill="none" stroke="#FFFFFF" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#marker-head-98)"/></g></svg>
+</div>
+</div>
+<div class="shape" style="left: 362.0px; top: 318.4px; width: 261.1px; height: 155.9px">
+<div class="shape" style="left: 5.6px; top: 38.6px; width: 159.4px; height: 98.3px">
+<div class="chart-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg><span style="margin-left:8px">Chart</span></div>
+</div>
+</div>
+<div class="shape" style="left: 38.6px; top: 54.7px; width: 16.8px; height: 10.0px">
+<div class="text-body v-top nowrap" style="padding: 0.0pt 0.0pt 0.0pt 0.0pt; height: auto; min-height: 100%; white-space: nowrap">
+<p class="paragraph" style="text-align: center; padding-left: 0.0pt; text-indent: 0.0pt"><span class="run" style="font-size: 5.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2556</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 71.2px; top: 47.4px; width: 16.8px; height: 10.0px">
+<div class="text-body v-top nowrap" style="padding: 0.0pt 0.0pt 0.0pt 0.0pt; height: auto; min-height: 100%; white-space: nowrap">
+<p class="paragraph" style="text-align: center; padding-left: 0.0pt; text-indent: 0.0pt"><span class="run" style="font-size: 5.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2889</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 177.9px; top: 7.7px; width: 83.2px; height: 129.2px; background-color: #CEDEEF">
+<div class="text-body v-top" style="padding: 5.1pt 4.3pt 2.8pt 5.1pt">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Около 80% продовольствия Сейшелы получают из-за рубежа. Ограниченная сельхозбаза делает цены и наличие продуктов чувствительными к перевозкам и внешним шокам.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 141.5px; width: 68.5px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник:</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> FAO</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 11.9px; width: 165.0px; height: 21.9px">
+<div class="text-body v-top" style="padding: 2.1pt 4.2pt 2.1pt 4.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источники пищевой энергии, </span></span></p>
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">ккал на душу населения в день, 2023 г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 141.6px; height: 16.0px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt; font-weight: bold"><span class="run-segment" style="font-family: 'Arial'">Основа потребления – пшеница</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 362.0px; top: 295.9px; width: 245.8px; height: 20.8px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Продовольствие и вода</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 362.0px; top: 108.8px; width: 590.5px; height: 175.1px">
+<div class="shape" style="left: 319.5px; top: 20.4px; width: 270.9px; height: 154.7px; background-color: #F2F2F2">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt">
+<p class="paragraph" style="text-align: center; padding-left: 0.0pt">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 328.7px; top: 158.4px; width: 218.2px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник:</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> World Travel &amp; Tourism Council </span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 130.6px; height: 20.8px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Туризм</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 328.7px; top: 30.0px; width: 146.6px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Прямой вклад туризма в ВВП, % ВВП</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 3.5px; top: 49.0px; width: 272.6px; height: 109.2px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 272.6px; height: 109.2px">
+<div class="chart-direct" data-chart-legend-position="r" style="--chart-text-color: #000000">
+<div class="chart-legend">
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#173A54"></span>Германия</span>
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#3B5A4A"></span>Франция</span>
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#E8DDC8"></span>Россия</span>
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#C79A52"></span>Великобритания</span>
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#9A4937"></span>Италия</span>
+<span class="chart-legend-item"><span class="chart-legend-swatch" style="background:#7E2A34"></span>Прочие</span>
+</div>
+<div class="chart-plot-area">
+<div class="chart-plot-main">
+<svg viewBox="0 0 272.6 60.0" class="chart-svg" preserveAspectRatio="none">
+<g data-chart-grouping="clustered" data-chart-gap-width="150" data-chart-overlap="0" data-chart-hole-size="60">
+<path class="chart-pie-slice" style="fill:#173A54" d="M 136.3 8.0 A 22.0 22.0 0 0 1 154.0 16.9 L 146.9 22.1 A 13.2 13.2 0 0 0 136.3 16.8 Z" />
+<path class="chart-pie-slice" style="fill:#3B5A4A" d="M 154.0 16.9 A 22.0 22.0 0 0 1 157.7 35.1 L 149.1 33.1 A 13.2 13.2 0 0 0 146.9 22.1 Z" />
+<path class="chart-pie-slice" style="fill:#E8DDC8" d="M 157.7 35.1 A 22.0 22.0 0 0 1 152.7 44.7 L 146.1 38.8 A 13.2 13.2 0 0 0 149.1 33.1 Z" />
+<path class="chart-pie-slice" style="fill:#C79A52" d="M 152.7 44.7 A 22.0 22.0 0 0 1 146.2 49.6 L 142.2 41.8 A 13.2 13.2 0 0 0 146.1 38.8 Z" />
+<path class="chart-pie-slice" style="fill:#9A4937" d="M 146.2 49.6 A 22.0 22.0 0 0 1 138.4 51.9 L 137.5 43.1 A 13.2 13.2 0 0 0 142.2 41.8 Z" />
+<path class="chart-pie-slice" style="fill:#7E2A34" d="M 138.4 51.9 A 22.0 22.0 0 1 1 136.3 8.0 L 136.3 16.8 A 13.2 13.2 0 1 0 137.5 43.1 Z" />
+</svg>
+<div class="chart-axis-labels"><span>Германия</span>
+<span>Франция</span>
+<span>Россия</span>
+<span>Великобритания</span>
+<span>Италия</span>
+<span>Прочие</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 34.0px; top: 33.6px; width: 65.6px; height: 32.3px">
+<div class="text-body v-top" style="padding: 0.0pt 0.0pt 0.0pt 0.0pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: center"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Всего</span></span></p>
+<p class="paragraph" style="text-align: center"><span class="run" style="font-size: 10.0pt"><span class="run-segment" style="font-family: 'Arial'">396</span></span></p>
+<p class="paragraph" style="text-align: center"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">тыс. чел.</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 35.5px; width: 212.3px; height: 13.8px">
+<div class="text-body v-top" style="padding: 2.1pt 4.2pt 2.1pt 4.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Въездные туристические прибытия, доля в %</span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">, 2025 </span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 23.7px; width: 228.4px; height: 16.0px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Больше всего поездок </span></span><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">–</span></span><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #FF0000"><span class="run-segment" style="font-family: 'Arial'"> </span></span><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">из Германии и Франции</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 158.4px; width: 162.7px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник:</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> World Travel &amp; Tourism Council </span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 146.5px; top: 97.3px; width: 125.3px; height: 54.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Примечание: </span></span><br/><span class="run" style="font-size: 5.0pt; font-style: italic"><span class="run-segment" style="font-family: 'Arial'">Число въездных туристских поездок включает отдых, посещение родственников, шопинг и деловые поездки, но исключает трудовую миграцию.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 328.7px; top: 41.0px; width: 74.0px; height: 39.9px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 74.0px; height: 29.1px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 12.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">24,1%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 18.9px; width: 67.5px; height: 21.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 7.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">202</span></span><span class="run" style="font-size: 7.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">5</span></span><span class="run" style="font-size: 7.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> г.</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 388.5px; top: 41.0px; width: 122.5px; height: 39.9px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 74.0px; height: 29.1px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 12.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">3%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 18.9px; width: 122.5px; height: 21.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 7.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">среднее по Африке </span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 335.6px; top: 86.1px; width: 232.8px; height: 1.5px">
+<svg viewBox="0 0 232.8 1.5" class="shape-svg" preserveAspectRatio="none"><g><path d="M0,0.8 L232.8,0.8" fill="none" stroke="#A6A6A6" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-dasharray="4.0 1.3" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+</div>
+<div class="shape" style="left: 328.7px; top: 96.9px; width: 209.2px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Прямой вклад туризма в занятость, % общей занятости</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 328.7px; top: 107.9px; width: 74.0px; height: 39.9px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 74.0px; height: 29.1px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 12.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">26,3%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 18.9px; width: 67.5px; height: 21.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 7.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2025 г.</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 388.5px; top: 107.9px; width: 122.5px; height: 39.9px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 74.0px; height: 29.1px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 12.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">2,1%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 18.9px; width: 122.5px; height: 21.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 7.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">среднее по Африке </span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 35.0px; top: 295.9px; width: 303.0px; height: 178.4px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 148.3px; height: 20.8px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Сельское хозяйство </span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 51.3px; top: 18.0px; width: 251.7px; height: 150.1px">
+<div class="chart-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg><span style="margin-left:8px">Chart</span></div>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 22.5px; width: 206.1px; height: 25.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Крупнейшие культуры по объему производства, 2023 г.</span></span><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">,</span></span><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> тыс. тонн</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 8.3px; top: 52.0px; width: 83.2px; height: 96.7px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 83.2px; height: 14.9px; background-color: #F6F6F6">
+<div class="text-body v-top" style="padding: 2.6pt 5.1pt 2.6pt 5.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Кокосы</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 20.4px; width: 83.2px; height: 15.0px; background-color: #F6F6F6">
+<div class="text-body v-top" style="padding: 2.6pt 5.1pt 2.6pt 5.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Прочие овощи</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 40.9px; width: 83.2px; height: 14.9px; background-color: #F6F6F6">
+<div class="text-body v-top" style="padding: 2.6pt 5.1pt 2.6pt 5.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Бананы</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 61.4px; width: 83.2px; height: 14.9px; background-color: #F6F6F6">
+<div class="text-body v-top" style="padding: 2.6pt 5.1pt 2.6pt 5.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Прочие фрукты</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 81.8px; width: 83.2px; height: 14.9px; background-color: #F6F6F6">
+<div class="text-body v-top" style="padding: 2.6pt 5.1pt 2.6pt 5.1pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt"><span class="run-segment" style="font-family: 'Arial'">Остальные</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 164.0px; width: 79.2px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">: </span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">FAO</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 35.0px; top: 484.6px; width: 957.0px; height: 175.9px">
+<div class="shape" style="left: 327.0px; top: 4.5px; width: 630.0px; height: 171.4px; background-color: #F2F2F2">
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt">
+<p class="paragraph" style="text-align: center; padding-left: 0.0pt">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 336.1px; top: 124.9px; width: 40.8px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">94%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 336.1px; top: 107.7px; width: 106.2px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Моб</span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">. </span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">подключения 3</span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">G+</span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">, % моб. подключений</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 368.0px; top: 124.9px; width: 60.4px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">12/54</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 336.1px; top: 140.3px; width: 40.8px; height: 12.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2025 </span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 540.0px; top: 124.9px; width: 32.0px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">26</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 540.0px; top: 107.7px; width: 102.3px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Медианная скорость загрузки по ШПД, Мбит/с*</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 540.0px; top: 140.3px; width: 32.0px; height: 12.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">202</span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">6 г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 583.3px; top: 124.9px; width: 43.5px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">128</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 583.3px; top: 140.3px; width: 59.5px; height: 12.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">среднее по миру</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 540.0px; top: 74.6px; width: 47.5px; height: 22.4px">
+<div class="text-body v-top nowrap" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%; white-space: nowrap">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">167%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 540.0px; top: 58.0px; width: 79.4px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Моб</span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">. </span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">подключения, % населения</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 583.3px; top: 74.6px; width: 49.3px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">4/54</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 540.0px; top: 91.5px; width: 32.0px; height: 12.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2025 </span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 336.1px; top: 74.6px; width: 40.8px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">5,4</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 336.1px; top: 58.0px; width: 90.2px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Цена 1 ГБ моб. данных, долл. США</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 368.0px; top: 74.6px; width: 46.9px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">49</span></span><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">/54</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 336.1px; top: 91.5px; width: 35.2px; height: 12.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2025 г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 336.1px; top: 22.0px; width: 47.2px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">88%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 336.1px; top: 4.5px; width: 115.8px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Пользователи интернета, % населения</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 368.0px; top: 22.0px; width: 54.3px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">2/54</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 336.1px; top: 37.8px; width: 40.8px; height: 12.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">202</span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">4</span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> </span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 245.8px; height: 20.8px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Цифровая экономика</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 21.3px; width: 186.7px; height: 16.0px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Международные оптоволоконные кабели</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 6.1px; top: 41.1px; width: 178.2px; height: 128.9px">
+<img class="shape-image" src="data:image/png;base64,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" alt="" style="object-fit: fill">
+</div>
+<div class="shape" style="left: 192.3px; top: 41.1px; width: 119.2px; height: 22.4px">
+<div class="shape" style="left: 0.0px; top: 6.5px; width: 7.3px; height: 2.9px">
+<svg viewBox="0 0 7.3 2.9" class="shape-svg" preserveAspectRatio="none"><g><path d="M0,1.5 L7.3,1.5" fill="none" stroke="#D8A5A3" stroke-width="2.9" vector-effect="non-scaling-stroke" stroke-linecap="square"/></g></svg>
+</div>
+<div class="shape" style="left: 7.6px; top: 0.0px; width: 111.6px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">оптоволоконные </span></span></p>
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">кабели</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 199.7px; top: 67.4px; width: 81.2px; height: 22.4px">
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 81.2px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">столица</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 336.1px; top: 154.2px; width: 129.7px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник:</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> </span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">расчеты ТРИМ</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 752.5px; top: 57.0px; width: 102.5px; height: 47.0px">
+<div class="shape" style="left: 0.2px; top: 15.8px; width: 102.3px; height: 24.2px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 9.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Нет</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 86.5px; height: 25.8px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Система мгновенных платежей</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.4px; top: 30.8px; width: 51.7px; height: 16.2px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2026 г.</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 751.4px; top: 108.8px; width: 118.7px; height: 54.6px">
+<div class="shape" style="left: 0.4px; top: 16.1px; width: 118.3px; height: 21.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 7.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Введено</span></span></p>
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 0.5px; top: 0.0px; width: 94.5px; height: 17.8px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Цифровой </span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">ID</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 38.5px; width: 87.7px; height: 16.2px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">на 2024 г.</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 755.9px; top: 4.4px; width: 94.7px; height: 44.5px">
+<div class="shape" style="left: 0.0px; top: 18.7px; width: 94.7px; height: 25.8px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 10.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">1</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.1px; top: 0.0px; width: 94.5px; height: 25.8px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Количество</span></span></p>
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">ЦОДов</span></span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 689.0px; top: 318.4px; width: 263.5px; height: 155.9px">
+<div class="shape" style="left: 6.4px; top: 39.8px; width: 167.0px; height: 98.3px">
+<div class="chart-placeholder"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18"/></svg><span style="margin-left:8px">Chart</span></div>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 224.4px; height: 16.0px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 6.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Доступ к воде – высокий</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1.7px; top: 11.9px; width: 146.6px; height: 28.9px">
+<div class="text-body v-top" style="padding: 1.7pt 3.4pt 1.7pt 3.4pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Доступ к улучшенным источникам воды (менее 30 мин. на </span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">дорогу туда и обратно</span></span><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">), доля населения, 2024 г.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 180.3px; top: 7.7px; width: 83.2px; height: 129.2px; background-color: #CEDEEF">
+<div class="text-body v-top" style="padding: 5.1pt 4.3pt 2.8pt 5.1pt">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">В 2024 г. водопровод был у 96% жителей, но воду без фекального и химического загрязнения получали лишь 64,7%.</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 141.5px; width: 176.7px; height: 14.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник:</span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'"> </span></span><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">ВОЗ</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 43.3px; top: 155.6px; width: 77.5px; height: 113.3px; background-color: #80B5DC; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 43.3px; top: 155.6px; width: 77.5px; height: 113.3px">
+<div class="text-body v-bottom nowrap" style="padding: 0.0pt 0.0pt 3.0pt 0.0pt; white-space: nowrap">
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">Финансы,</span></span></p>
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">страхование, бизнес и</span></span></p>
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">недвижимость, 28%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 120.7px; top: 155.6px; width: 85.2px; height: 70.1px; background-color: #80B5DC; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 120.7px; top: 155.6px; width: 85.2px; height: 70.1px">
+<div class="text-body v-bottom nowrap" style="padding: 0.0pt 0.0pt 3.0pt 0.0pt; white-space: nowrap">
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">Торговля, гостиницы и</span></span></p>
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">рестораны, 19%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 120.7px; top: 225.7px; width: 85.2px; height: 43.2px; background-color: #80B5DC; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 120.7px; top: 225.7px; width: 85.2px; height: 43.2px">
+<div class="text-body v-bottom nowrap" style="padding: 0.0pt 0.0pt 3.0pt 0.0pt; white-space: nowrap">
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">Гос. услуги и</span></span></p>
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">безопасность, 12%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 205.9px; top: 155.6px; width: 39.6px; height: 84.8px; background-color: #80B5DC; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 205.9px; top: 155.6px; width: 39.6px; height: 84.8px">
+<div class="text-body v-bottom nowrap" style="padding: 0.0pt 0.0pt 3.0pt 0.0pt; white-space: nowrap">
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">Транспорт,</span></span></p>
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">11%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 205.9px; top: 240.4px; width: 39.6px; height: 28.5px; background-color: #80B5DC; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 205.9px; top: 240.4px; width: 39.6px; height: 28.5px">
+<div class="text-body v-bottom nowrap" style="padding: 0.0pt 0.0pt 3.0pt 0.0pt; white-space: nowrap">
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">Здрав., 4%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 245.6px; top: 155.6px; width: 14.6px; height: 69.7px; background-color: #80B5DC; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 245.6px; top: 155.6px; width: 14.6px; height: 69.7px">
+<div class="text-body v-middle nowrap" style="padding: 0.0pt 0.0pt 0.0pt 0.0pt; white-space: nowrap; writing-mode: vertical-lr; transform: rotate(180deg)">
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">Образование, 3%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 245.6px; top: 225.3px; width: 14.6px; height: 43.6px; background-color: #80B5DC; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 245.6px; top: 225.3px; width: 14.6px; height: 43.6px">
+<div class="text-body v-middle nowrap" style="padding: 0.0pt 0.0pt 0.0pt 0.0pt; white-space: nowrap; writing-mode: vertical-lr; transform: rotate(180deg)">
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">Досуг, 2%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 260.9px; top: 154.8px; width: 41.4px; height: 58.6px; background-color: #326F9F; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 260.9px; top: 154.8px; width: 41.4px; height: 58.6px">
+<div class="text-body v-bottom nowrap" style="padding: 0.0pt 0.0pt 3.0pt 0.0pt; white-space: nowrap">
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">Строит.,</span></span></p>
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">8%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 260.9px; top: 213.5px; width: 41.4px; height: 56.2px; background-color: #4190CB; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 260.9px; top: 213.5px; width: 41.4px; height: 56.2px">
+<div class="text-body v-bottom nowrap" style="padding: 0.0pt 0.0pt 3.0pt 0.0pt; white-space: nowrap">
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">Пром., 7%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 302.3px; top: 154.8px; width: 17.2px; height: 59.3px; background-color: #26587E; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 302.3px; top: 154.8px; width: 17.2px; height: 59.3px">
+<div class="text-body v-middle nowrap" style="padding: 0.0pt 0.0pt 0.0pt 0.0pt; white-space: nowrap; writing-mode: vertical-lr; transform: rotate(180deg)">
+<p class="paragraph" style="text-align: center; line-height: 5.9pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.9pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">ЖКХ, 3%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 302.3px; top: 214.1px; width: 17.2px; height: 55.5px; background-color: #173A54; outline: 0.6pt solid #FFFFFF; outline-offset: -0.3pt">
+</div>
+<div class="shape" style="left: 302.3px; top: 214.1px; width: 17.2px; height: 55.5px">
+<div class="text-body v-bottom nowrap" style="padding: 0.0pt 0.0pt 3.0pt 0.0pt; white-space: nowrap">
+<p class="paragraph" style="text-align: center; line-height: 5.0pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.2pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">С/х,</span></span></p>
+<p class="paragraph" style="text-align: center; line-height: 5.0pt; padding-left: 0.0pt"><span class="run" style="font-size: 4.2pt; color: #FFFFFF"><span class="run-segment" style="font-family: 'Arial'">3%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 33.5px; top: 108.8px; width: 293.6px; height: 172.8px">
+<div class="shape" style="left: 1.5px; top: 0.0px; width: 141.8px; height: 20.6px; background-color: #FFFFFF">
+<div class="text-body v-top nowrap" style="padding: 2.3pt 4.5pt 2.3pt 4.5pt; height: auto; min-height: 100%; white-space: nowrap">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 9.0pt; font-weight: bold; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Структура экономики</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 1.4px; top: 20.8px; width: 292.2px; height: 152.0px">
+<div class="shape" style="left: 0.0px; top: 139.8px; width: 250.5px; height: 12.2px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; font-style: italic; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Источник: Африканский банк развития</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 260.0px; height: 17.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.5pt 2.3pt 4.5pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 7.0pt"><span class="run-segment" style="font-family: 'Arial'">Структура ВВП по добавленной стоимости в 2022 г.</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 30.1px; width: 106.3px; height: 21.0px">
+<div class="text-body v-top" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left; padding-left: 0.0pt"><span class="run" style="font-size: 7.0pt; font-weight: bold; color: #80B5DC"><span class="run-segment" style="font-family: 'Arial'">Услуги</span></span></p>
+</div>
+</div>
+</div>
+<div class="shape" style="left: 228.2px; top: 556.4px; width: 4.9px; height: 4.9px">
+<svg viewBox="0 0 4.9 4.9" class="shape-svg" preserveAspectRatio="none"><g><path d="M2.5,0 A2.5,2.5 0 1,1 2.5,4.9 A2.5,2.5 0 1,1 2.5,0 Z" fill="#FF0000" stroke="#000000" stroke-width="0.7" stroke-linecap="square"/></g></svg>
+<div class="text-body v-middle" style="padding: 3.6pt 7.2pt 3.6pt 7.2pt">
+<p class="paragraph" style="text-align: center; padding-left: 0.0pt">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 575.0px; top: 489.1px; width: 105.6px; height: 46.1px">
+<div class="shape" style="left: 0.0px; top: 17.5px; width: 46.5px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">54%</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 0.0px; width: 105.6px; height: 30.5px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 5.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">Активные пользователи соц. сетей, % населения</span></span></p>
+<p class="paragraph" style="text-align: left">&nbsp;</p>
+</div>
+</div>
+<div class="shape" style="left: 43.2px; top: 17.5px; width: 43.6px; height: 22.4px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 10.0pt; color: #9A4937"><span class="run-segment" style="font-family: 'Arial'">7/54</span></span></p>
+</div>
+</div>
+<div class="shape" style="left: 0.0px; top: 33.3px; width: 35.8px; height: 12.7px">
+<div class="text-body v-top" style="padding: 2.3pt 4.7pt 2.3pt 4.7pt; height: auto; min-height: 100%">
+<p class="paragraph" style="text-align: left"><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">2025 </span></span><span class="run" style="font-size: 4.0pt; color: #000000"><span class="run-segment" style="font-family: 'Arial'">г.</span></span></p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="slide-shell" data-slide="12" style="width: 1280.0px; height: 720.0px;">
+</body></html>

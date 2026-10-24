@@ -1,0 +1,132 @@
+/* sheet_investors, 192 dpi. Группа на слайде 560×366. */
+
+.investors-block {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.investors-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.investors-block .block-shell__body {
+  gap: 0;
+  overflow: visible;
+}
+
+.block-shell.investors-block {
+  overflow: visible;
+  padding: 0;
+  background: #fff;
+  border-color: #d5dce0;
+}
+
+.inv {
+  position: relative;
+  width: 560px;
+  height: 366px;
+  background: #fff;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: visible;
+}
+
+.inv__title,
+.inv__sub,
+.inv__source {
+  position: absolute;
+  margin: 0;
+  box-sizing: border-box;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* investors_title: 8pt bold */
+.inv__title {
+  left: 3px;
+  top: 0;
+  width: 557px;
+  height: 39px;
+  padding: 7px 12px 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+/* investors_info: ~4.8pt */
+.inv__sub {
+  left: 0;
+  top: 37px;
+  width: 345px;
+  height: 29px;
+  padding: 6px 12px 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* investors_chart */
+.inv__chart {
+  position: absolute;
+  left: 25px;
+  top: 90px;
+  width: 504px;
+  height: 248px;
+  overflow: visible;
+}
+
+.inv__pct {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #000;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* легенда: текст #595959 (чёрный lumMod 65% + lumOff 35%), 5pt */
+.inv__legend {
+  position: absolute;
+  left: 362px;
+  top: 104px;
+  width: 190px;
+  height: 163px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #595959;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.inv__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.inv__legend i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+/* investors_source: 5pt italic */
+.inv__source {
+  left: 3px;
+  top: 339px;
+  width: 203px;
+  height: 27px;
+  padding: 6px 12px 0;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+}

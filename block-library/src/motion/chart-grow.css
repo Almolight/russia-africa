@@ -1,0 +1,53 @@
+/* Рост графиков (CSS-бары / treemap). Recharts — своими props. */
+
+:root {
+  --chart-grow-dur: 650ms;
+  --chart-grow-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --chart-grow-stagger: 50ms;
+}
+
+.t-chart-grow .energy__bar,
+.t-chart-grow .topcom__bar,
+.t-chart-grow .import__bar,
+.t-chart-grow .roads__bar,
+.t-chart-grow .rails__bar {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--chart-grow-dur) var(--chart-grow-ease);
+  transition-delay: calc(var(--chart-i, 0) * var(--chart-grow-stagger));
+}
+
+.t-chart-grow.is-chart-in .energy__bar,
+.t-chart-grow.is-chart-in .topcom__bar,
+.t-chart-grow.is-chart-in .import__bar,
+.t-chart-grow.is-chart-in .roads__bar,
+.t-chart-grow.is-chart-in .rails__bar {
+  transform: scaleX(1);
+}
+
+.t-chart-grow .debt__cell {
+  transform: scale(0.88);
+  opacity: 0;
+  transition:
+    transform var(--chart-grow-dur) var(--chart-grow-ease),
+    opacity calc(var(--chart-grow-dur) * 0.75) var(--chart-grow-ease);
+  transition-delay: calc(var(--chart-i, 0) * var(--chart-grow-stagger));
+}
+
+.t-chart-grow.is-chart-in .debt__cell {
+  transform: scale(1);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-chart-grow .energy__bar,
+  .t-chart-grow .topcom__bar,
+  .t-chart-grow .import__bar,
+  .t-chart-grow .roads__bar,
+  .t-chart-grow .rails__bar,
+  .t-chart-grow .debt__cell {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}

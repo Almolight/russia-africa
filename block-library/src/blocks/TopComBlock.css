@@ -1,0 +1,180 @@
+/* top_com_chart_half, 192 dpi. 3.16″ × 1.82″ */
+
+.topcom-block {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.topcom-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.topcom-block .block-shell__body {
+  gap: 0;
+  background: #fff;
+}
+
+.block-shell.topcom-block {
+  overflow: visible;
+  padding: 0;
+  background: #fff;
+  border-color: #d5dce0;
+}
+
+.topcom {
+  position: relative;
+  height: 350px;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+  overflow: visible;
+}
+
+.topcom__title,
+.topcom__info,
+.topcom__place,
+.topcom__source {
+  position: absolute;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.topcom__title {
+  left: 2px;
+  top: 0;
+  /* PPTX top_com_subtitle ~2.96″ — не 287px, иначе длинные EN/FR (Эритрея) лезут в info */
+  width: 500px;
+  min-height: 42px;
+  height: auto;
+  padding: 4px 12px 0;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.topcom__info {
+  left: 2px;
+  top: 52px;
+  width: 360px;
+  height: 32px;
+  padding: 4px 12px 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.topcom__place {
+  left: 506px;
+  top: 29px;
+  width: 76px;
+  padding: 6px 13px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.15;
+  text-align: right;
+}
+
+.topcom__chart {
+  position: absolute;
+  left: 0;
+  top: 88px;
+  width: 100%;
+  height: 244px;
+}
+
+.topcom__rows {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18px;
+  height: 202px;
+  display: flex;
+  flex-direction: column;
+}
+
+.topcom__row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 188px 322px minmax(0, 1fr);
+  align-items: center;
+  min-height: 0;
+}
+
+.topcom__name {
+  padding-right: 5px;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: right;
+}
+
+.topcom__track {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+  border-left: 1px solid #000;
+}
+
+.topcom__bar {
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.topcom__val {
+  margin-left: 10px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1;
+  color: #404040;
+  white-space: nowrap;
+}
+
+.topcom__rank {
+  padding-right: 36px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1;
+  text-align: right;
+}
+
+.topcom__axis {
+  position: absolute;
+  left: 188px;
+  top: 220px;
+  width: 322px;
+  height: 24px;
+  border-top: 1px solid #000;
+}
+
+.topcom__axis > span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding-top: 5px;
+  font-size: 12px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.topcom__axis > span > i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 4px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.topcom__source {
+  left: 2px;
+  top: 321px;
+  width: 220px;
+  padding: 6px 12px 0;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+}

@@ -1,0 +1,340 @@
+/* Group 37 + фон, 192 dpi (1″ = 192px). Координаты от левого-верхнего угла группы. */
+
+.energy-block {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.energy-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.energy-block .block-shell__body {
+  gap: 0;
+  background: #fff;
+}
+
+.block-shell.energy-block {
+  overflow: visible;
+  padding: 0;
+  background: #fff;
+  border-color: #d5dce0;
+}
+
+.energy {
+  position: relative;
+  height: 350px;
+  background: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+  overflow: visible;
+}
+
+.energy__bg {
+  position: absolute;
+  left: 9px;
+  top: 40px;
+  right: 0;
+  bottom: 0;
+  background: #f2f2f2;
+}
+
+.energy__title,
+.energy__gen-title,
+.energy__metric-label,
+.energy__pct,
+.energy__year,
+.energy__rank,
+.energy__note,
+.energy__legend,
+.energy__plot,
+.energy__axis,
+.energy__source,
+.energy__rule {
+  position: absolute;
+  margin: 0;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.energy__title {
+  left: 0;
+  top: 0;
+  width: 261px;
+  height: 42px;
+  padding: 6px 12px 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.energy__metrics {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.energy__metric-label {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.15;
+  padding: 6px 12px 0;
+}
+
+.energy__pct,
+.energy__rank {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 8px 0 11px;
+}
+
+.energy__rank {
+  color: #9a4937;
+}
+
+.energy__year {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+  padding: 5px 11px 0;
+  color: #000;
+}
+
+.energy__note {
+  font-size: 11px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.05;
+  padding: 4px 8px 0;
+  color: #000;
+}
+
+.energy__metric--0 .energy__metric-label {
+  left: 19px;
+  top: 62px;
+  width: 169px;
+  height: 45px;
+}
+.energy__metric--0 .energy__pct {
+  left: 218px;
+  top: 62px;
+  width: 85px;
+  height: 43px;
+}
+.energy__metric--0 .energy__year {
+  left: 218px;
+  top: 100px;
+  width: 85px;
+  height: 24px;
+}
+.energy__metric--0 .energy__rank {
+  left: 298px;
+  top: 62px;
+  width: 98px;
+  height: 45px;
+}
+
+.energy__metric--1 .energy__metric-label {
+  left: 19px;
+  top: 151px;
+  width: 207px;
+  height: 61px;
+}
+.energy__metric--1 .energy__pct {
+  left: 219px;
+  top: 151px;
+  width: 92px;
+  height: 43px;
+}
+.energy__metric--1 .energy__year {
+  left: 219px;
+  top: 186px;
+  width: 75px;
+  height: 24px;
+}
+.energy__metric--1 .energy__rank {
+  left: 300px;
+  top: 151px;
+  width: 92px;
+  height: 43px;
+}
+.energy__metric--0 .energy__note {
+  left: 386px;
+  top: 65px;
+  width: 146px;
+  height: 37px;
+}
+
+.energy__metric--1 .energy__note {
+  left: 386px;
+  top: 154px;
+  width: 146px;
+  height: 37px;
+}
+
+.energy__metric--2 .energy__metric-label {
+  left: 19px;
+  top: 237px;
+  width: 200px;
+  height: 45px;
+}
+.energy__metric--2 .energy__pct {
+  left: 218px;
+  top: 237px;
+  width: 85px;
+  height: 43px;
+}
+.energy__metric--2 .energy__year {
+  left: 218px;
+  top: 271px;
+  width: 85px;
+  height: 24px;
+}
+.energy__metric--2 .energy__rank {
+  left: 298px;
+  top: 237px;
+  width: 92px;
+  height: 43px;
+}
+.energy__metric--2 .energy__note {
+  left: 386px;
+  top: 240px;
+  width: 146px;
+  height: 37px;
+}
+
+.energy__rule {
+  left: 29px;
+  width: 484px;
+  height: 1px;
+  padding: 0;
+  background: repeating-linear-gradient(90deg, #a6a6a6 0 9px, transparent 9px 14px);
+}
+.energy__rule--1 {
+  top: 134px;
+}
+.energy__rule--2 {
+  top: 225px;
+}
+
+.energy__gen-title {
+  left: 632px;
+  top: 47px;
+  width: 480px;
+  height: 32px;
+  padding: 6px 12px 0;
+  overflow: visible;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.energy__legend {
+  left: 630px;
+  top: 105px;
+  width: 370px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 400;
+}
+
+.energy__legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+
+.energy__plot {
+  left: 654px;
+  top: 213px;
+  width: 475px;
+  height: 71px;
+  padding: 0;
+}
+
+.energy__bar {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.energy__seg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-width: 0;
+}
+
+.energy__seg-lbl {
+  font-size: 16px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1;
+}
+
+.energy__seg-lbl--light {
+  color: #fff;
+}
+
+.energy__axis {
+  left: 654px;
+  top: 284px;
+  width: 475px;
+  height: 28px;
+  border-top: 1px solid #000;
+  padding: 0;
+}
+
+.energy__axis > span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 13px;
+  line-height: 1;
+  padding-top: 6px;
+  white-space: nowrap;
+}
+
+.energy__axis > span > i {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 1px;
+  height: 4px;
+  background: #000;
+  transform: translateX(-50%);
+}
+
+.energy__source {
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  padding: 6px 12px 0;
+  color: #000;
+}
+
+.energy__source--left {
+  left: 15px;
+  top: 317px;
+  width: 260px;
+  height: 29px;
+}
+
+.energy__source--right {
+  left: 633px;
+  top: 322px;
+  width: 426px;
+  height: 29px;
+}

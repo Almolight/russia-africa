@@ -1,0 +1,149 @@
+/* gdp, Малави, 192 dpi. Группа 527×350. */
+
+.gdp-block {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.gdp-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.gdp-block .block-shell__body {
+  gap: 0;
+  overflow: visible;
+}
+
+.block-shell.gdp-block {
+  overflow: visible;
+  padding: 0;
+  background: #fff;
+  border-color: #d5dce0;
+}
+
+.gdp {
+  position: relative;
+  width: 527px;
+  height: 350px;
+  background: #fff;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: visible;
+}
+
+.gdp__title,
+.gdp__source {
+  position: absolute;
+  margin: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
+}
+
+/* gdp_title: 9pt bold */
+.gdp__title {
+  left: 0;
+  top: 0;
+  width: 261px;
+  height: 42px;
+  padding: 6px 12px 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.05;
+  z-index: 1;
+}
+
+.gdp__band {
+  position: absolute;
+  z-index: 0;
+}
+
+/* gdp_chart */
+.gdp__chart {
+  position: absolute;
+  left: 4px;
+  top: 52px;
+  width: 341px;
+  height: 270px;
+  overflow: visible;
+  z-index: 1;
+}
+
+.gdp__chart .recharts-surface {
+  overflow: visible;
+}
+
+/* легенда chart, 5pt, справа от плота */
+.gdp__legend {
+  position: absolute;
+  left: 208px;
+  top: 80px;
+  width: 148px;
+  height: 178px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  z-index: 2;
+  font-size: 13px;
+  line-height: 1.15;
+}
+
+.gdp__legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.gdp__legend i {
+  display: block;
+  width: 22px;
+  height: 3px;
+  margin-top: 6px;
+  flex: none;
+  border-radius: 1px;
+}
+
+.gdp__legend span {
+  white-space: pre-line;
+}
+
+/* gdp_note: tx2 lumMod 20% lumOff 80% = #CDDEEF, 5pt */
+.gdp__note {
+  position: absolute;
+  left: 361px;
+  top: 40px;
+  width: 166px;
+  height: 272px;
+  box-sizing: border-box;
+  padding: 14px 11px 8px 14px;
+  background: #cddeef;
+  z-index: 1;
+}
+
+.gdp__note p {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.gdp__note p + p {
+  margin-top: 10px;
+}
+
+/* gdp_source: 5pt italic */
+.gdp__source {
+  left: 0;
+  top: 321px;
+  width: 457px;
+  height: 29px;
+  padding: 6px 12px 0;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.1;
+  z-index: 1;
+}

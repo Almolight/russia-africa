@@ -1,0 +1,180 @@
+/* Группа pop, 192 dpi (1″ = 192px). Координаты от левого-верхнего угла группы 675×346. */
+
+.pop-block {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.pop-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.pop-block .block-shell__body {
+  gap: 0;
+  overflow: visible;
+}
+
+.block-shell.pop-block {
+  overflow: visible;
+  padding: 0;
+  background: #fff;
+  border-color: #d5dce0;
+}
+
+.pop {
+  position: relative;
+  width: 675px;
+  height: 346px;
+  background: #fff;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: visible;
+}
+
+.pop__title,
+.pop__sub,
+.pop__unit,
+.pop__source {
+  position: absolute;
+  margin: 0;
+  box-sizing: border-box;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* pop_title: 9pt bold, insets 12×6 */
+.pop__title {
+  left: 0;
+  top: 0;
+  width: 359px;
+  height: 42px;
+  padding: 6px 12px 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+/* pop_subtitle: 6pt bold */
+.pop__sub {
+  left: 0;
+  top: 47px;
+  width: 454px;
+  height: 32px;
+  padding: 6px 12px 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+/* TextBox «млн чел.» / «лет»: 4pt */
+.pop__unit {
+  top: 81px;
+  height: 23px;
+  padding: 5px 10px 0;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.pop__unit--mln {
+  left: 23px;
+  width: 103px;
+}
+
+.pop__unit--age {
+  left: 251px;
+  width: 64px;
+}
+
+/* pop_chart без легенды: plot ≈ x66 y20 206×176 внутри этого бокса */
+.pop__chart {
+  position: absolute;
+  left: 2px;
+  top: 88px;
+  width: 320px;
+  height: 220px;
+  overflow: visible;
+}
+
+.pop__seg-label {
+  font-size: 13px;
+  font-weight: 400;
+  fill: #fff;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.pop__legend {
+  position: absolute;
+  left: 317px;
+  top: 88px;
+  width: 348px;
+  height: 222px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.pop__legend li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.pop__swatch {
+  display: block;
+  width: 48px;
+  height: 12px;
+  flex: none;
+}
+
+.pop__line-key {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 12px;
+  flex: none;
+}
+
+.pop__line-key i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4px;
+  height: 3px;
+  background: currentColor;
+}
+
+.pop__line-key b {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* pop_source: 5pt italic */
+.pop__source {
+  left: 0;
+  top: 317px;
+  width: 675px;
+  height: 29px;
+  padding: 6px 12px 0;
+  font-size: 13px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.15;
+}

@@ -1,0 +1,30 @@
+:root {
+  --navy: #112c3f;
+  --navy-2: #173a54;
+  --blue: #2e6ea0;
+  --blue-soft: #4d6977;
+  --green: #3b5a4a;
+  --accent: #c79a52;
+  --danger: #9a4937;
+  --muted: #586c76;
+  --line: #d5dde3;
+  --paper: #ffffff;
+  --bg-soft: #f3f6f8;
+  --ink: #111111;
+  --font: Arial, "Helvetica Neue", Helvetica, sans-serif;
+  --block-w: 260px;
+  --block-h: 156px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: #e8ecef;
+}

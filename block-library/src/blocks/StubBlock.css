@@ -1,0 +1,28 @@
+.stub {
+  font-size: 11px;
+  line-height: 1.35;
+  color: #333;
+}
+
+.stub p {
+  margin: 0 0 4px;
+}
+
+.stub code {
+  font-size: 10px;
+  background: var(--bg-soft);
+  padding: 1px 4px;
+}
+
+.stub__wait {
+  margin-top: 8px !important;
+  padding: 6px 8px;
+  background: #f7efd8;
+  border-left: 3px solid #c9a84c;
+  font-size: 10px;
+}
+
+.stub__notes {
+  color: var(--muted);
+  font-size: 10px;
+}

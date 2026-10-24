@@ -1,0 +1,62 @@
+=== Россия_Африка_карточки_19_стран_ПСР_англ.pptx (19) ===
+01	BURUNDI
+02	COMOROS
+03	EGYPT
+04	EQUATORIAL GUINEA
+05	ERITREA
+06	ESWATINI
+07	ETHIOPIA
+08	GABON
+09	KENYA
+10	MALAWI
+11	MAURITIUS
+12	MOROCCO
+13	RWANDA
+14	SEYCHELLES
+15	SOUTH AFRICA
+16	SOUTH SUDAN
+17	SUDAN
+18	TANZANIA
+19	ZIMBABWE
+
+=== Россия_Африка_карточки_19_стран_ПСР_рус.pptx (19) ===
+01	БУРУНДИ
+02	ГАБОН
+03	ЕГИПЕТ
+04	ЗИМБАБВЕ
+05	КЕНИЯ
+06	КОМОРЫ
+07	МАВРИКИЙ
+08	МАЛАВИ
+09	МАРОККО
+10	РУАНДА
+11	СЕЙШЕЛЫ
+12	СУДАН
+13	ТАНЗАНИЯ
+14	ЭКВАТОРИАЛЬНАЯ ГВИНЕЯ
+15	ЭРИТРЕЯ
+16	ЭСВАТИНИ
+17	ЭФИОПИЯ
+18	ЮАР
+19	ЮЖНЫЙ СУДАН
+
+=== Россия_Африка_карточки_19_стран_ПСР_фран.pptx (19) ===
+01	AFRIQUE DU SUD
+02	BURUNDI
+03	COMORES
+04	ÉGYPTE
+05	ÉRYTHRÉE
+06	ESWATINI
+07	ÉTHIOPIE
+08	GABON
+09	GUINÉE ÉQUATORIALE
+10	KENYA
+11	MALAWI
+12	MAROC
+13	MAURICE
+14	RWANDA
+15	SEYCHELLES
+16	SOUDAN DU SUD
+17	SOUDAN
+18	TANZANIE
+19	ZIMBABWE

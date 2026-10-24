@@ -1,0 +1,31 @@
+lang=ru file=Россия_Африка_карточки_19_стран_ПСР_рус.pptx
+01 burundi БУРУНДИ: agro, food, water, energy, top-com, pop, edu, health
+   agro Маниока, Бананы, Батат, Прочие овощи, Остальные
+   agro series Потребление и др. | Переработка | Экспорт
+   food totals 1755/2567 segs 6 africaLabel='Африка'
+   energy 20% | 100% | 94%
+02 gabon ГАБОН: energy, top-com, pop, edu, health, gdp, debt, investors
+   debt cols 3 caption Уровень внешнего долга в 2024 г. – 27% В
+03 egypt ЕГИПЕТ: agro, food, water, energy, top-com, rails, roads, ports
+   rails 4,2 тыс. км 3/54
+04 zimbabwe ЗИМБАБВЕ: energy, top-com, gdp, debt, investors, agro, food, water
+05 kenya КЕНИЯ: agro, food, water, rails, roads, ports, pop, edu, health
+06 comoros КОМОРЫ: energy, import, pop, edu, health, str-econ, tourism, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell
+07 mauritius МАВРИКИЙ: import, tourism, agro, food, water, pop, edu, health
+08 malawi МАЛАВИ: agro, food, water, energy, top-com, gdp, debt, investors
+09 morocco МАРОККО: energy, top-com, agro, food, water, health, pop, edu
+10 rwanda РУАНДА: energy, top-com, pop, edu, health, digit
+11 seychelles СЕЙШЕЛЫ: str-econ, tourism, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, agro, food, water, digit
+12 sudan СУДАН: agro, food, water, energy, top-com, pop, edu, health
+13 tanzania ТАНЗАНИЯ: energy, top-com, rails, roads, ports, agro, food, water
+14 eq-guinea ЭКВАТОРИАЛЬНАЯ ГВИНЕЯ: energy, top-com, roads, ports, rails-alt, agro-alt, food-alt, water
+15 eritrea ЭРИТРЕЯ: energy, top-com, rails, roads, ports, pop, edu, health
+   ! edu: no gov spend
+16 eswatini ЭСВАТИНИ: agro, food, water, energy, top-com-alt, pop, edu, health
+17 ethiopia ЭФИОПИЯ: energy, top-com, agro, food, water, import, tourism
+   import Химпром=3855 / Машины и оборуд.=3256 / Нефтепродукты, газ=2651
+18 south-africa ЮАР: energy, top-com, rails, roads, ports, agro, food, water
+19 south-sudan ЮЖНЫЙ СУДАН: energy, top-com-alt, agro, food, water, pop, edu, health
+
+countries 19 warnings 1
+wrote d:\Projects\Россия - Африка\_deck_analysis\deck_ru_fresh.json

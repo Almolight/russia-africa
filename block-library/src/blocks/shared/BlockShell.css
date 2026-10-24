@@ -1,0 +1,104 @@
+.block-shell {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px 6px;
+  min-width: 0;
+  font-family: var(--font);
+  overflow: hidden;
+}
+
+/* food: ось Y и подписи столбцов не должны обрезаться */
+.block-shell.food-block {
+  overflow: visible;
+  padding: 0;
+}
+
+.block-shell__meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.block-shell__id {
+  font-size: 9px;
+  color: var(--muted);
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.block-shell__badge {
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding: 1px 6px;
+  border-radius: 2px;
+}
+
+.badge-draft {
+  background: #f0e6c8;
+  color: #6a5420;
+}
+
+.badge-review {
+  background: #f3d4c8;
+  color: #7a2e1a;
+}
+
+.badge-approved {
+  background: #d5e8da;
+  color: #1f4d2e;
+}
+
+.block-shell__title {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.2;
+}
+
+.block-shell__body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.block-shell__source {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 8px;
+  color: #555;
+  line-height: 1.2;
+}
+
+.block-shell.status-draft {
+  outline: 1px dashed #c9a84c;
+}
+
+.block-shell.status-review {
+  outline: 1px solid #c45a3a;
+}
+
+.block-shell.is-embed,
+.block-shell.is-embed.status-draft,
+.block-shell.is-embed.status-review,
+.block-shell.is-embed.status-approved {
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0;
+  overflow: visible;
+}
+
+.block-shell.is-embed .block-shell__body {
+  gap: 0;
+}

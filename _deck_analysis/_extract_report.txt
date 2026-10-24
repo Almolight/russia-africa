@@ -1,0 +1,29 @@
+01 БУРУНДИ: agro, food, water, energy, top-com, pop, edu, health
+   agro Маниока, Бананы, Батат, Прочие овощи, Остальные
+   food totals 1755/2567 segs 6
+   energy 20% | 100% | 94%
+02 ГАБОН: energy, top-com, pop, edu, health, gdp, debt, investors
+   debt cols 3 caption Уровень внешнего долга в 2024 г. – 27% В
+03 ЕГИПЕТ: agro, food, water, energy, top-com, rails, roads, ports
+   rails 4,2 тыс. км 3/54
+04 ЗИМБАБВЕ: energy, top-com, gdp, debt, investors, agro, food, water
+05 КЕНИЯ: agro, food, water, rails, roads, ports, pop, edu, health
+06 КОМОРЫ: energy, import, pop, edu, health, str-econ, tourism, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell
+07 МАВРИКИЙ: import, tourism, agro, food, water, pop, edu, health
+08 МАЛАВИ: agro, food, water, energy, top-com, gdp, debt, investors
+09 МАРОККО: energy, top-com, agro, food, water, health, pop, edu
+10 РУАНДА: energy, top-com, pop, edu, health, digit
+11 СЕЙШЕЛЫ: str-econ, tourism, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, treemap-cell, agro, food, water, digit
+12 СУДАН: agro, food, water, energy, top-com, pop, edu, health
+13 ТАНЗАНИЯ: energy, top-com, rails, roads, ports, agro, food, water
+14 ЭКВАТОРИАЛЬНАЯ ГВИНЕЯ: energy, top-com, roads, ports, rails-alt, agro-alt, food-alt, water
+15 ЭРИТРЕЯ: energy, top-com, rails, roads, ports, pop, edu, health
+   ! edu: no gov spend
+16 ЭСВАТИНИ: agro, food, water, energy, top-com-alt, pop, edu, health
+17 ЭФИОПИЯ: energy, top-com, agro, food, water, import, tourism
+   import Химпром=3855 / Машины и оборуд.=3256 / Нефтепродукты, газ=2651
+18 ЮАР: energy, top-com, rails, roads, ports, agro, food, water
+19 ЮЖНЫЙ СУДАН: energy, top-com-alt, agro, food, water, pop, edu, health
+
+warnings 1
+wrote d:\Projects\Россия - Африка\block-library\src\data\deck.json

@@ -1,0 +1,8 @@
+.chrome-country__name {
+  margin: 4px 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  line-height: 1;
+}

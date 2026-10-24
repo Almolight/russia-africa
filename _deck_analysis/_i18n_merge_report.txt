@@ -1,0 +1,23 @@
+Extracting EN…
+Extracting FR…
+merge burundi
+merge gabon
+merge egypt
+merge zimbabwe
+merge kenya
+merge comoros
+merge mauritius
+merge malawi
+merge morocco
+merge rwanda
+merge seychelles
+merge sudan
+merge tanzania
+merge eq-guinea
+merge eritrea
+merge eswatini
+merge ethiopia
+merge south-africa
+merge south-sudan
+wrote d:\Projects\Россия - Африка\block-library\src\data\deck.json
+localized strings: 1990, plain strings left: 1421

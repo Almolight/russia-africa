@@ -1,0 +1,173 @@
+/*
+  Кегль по HTML (pdf2htmlEX) и PPTX, шкала 9∶6∶5 pt.
+  В галерее 2× (192 dpi): 9pt→24px, 6pt→16px, 5pt→13px.
+*/
+.food-block {
+  padding: 0;
+  overflow: visible;
+  background: #fff;
+}
+
+.food-block .block-shell__meta {
+  margin: 6px 10px 4px;
+}
+
+.food-block .block-shell__body {
+  gap: 0;
+  overflow: visible;
+}
+
+/* PPTX: comment 0.866″×1.346″ → 166×258; sources y совпадает с water */
+.food-root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 166px;
+  grid-template-rows: 42px minmax(0, 1fr);
+  column-gap: 8px;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0 0 0 4px;
+  background: #fff;
+}
+
+.block-shell.food-block,
+.block-shell.food-block .block-shell__body {
+  height: 100%;
+}
+
+/* «Продовольствие и вода» — как pop/edu/health: 9pt bold → 24px */
+.food__section-title {
+  grid-column: 1;
+  grid-row: 1;
+  margin: 0;
+  height: 42px;
+  padding: 6px 0 0;
+  box-sizing: border-box;
+  border: none;
+  border-bottom: none;
+  text-decoration: none;
+  box-shadow: none;
+  font-size: 24px;
+  font-weight: 700;
+  color: #000;
+  line-height: 1.05;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.food__section-title--empty {
+  margin: 0;
+  min-height: 0;
+}
+
+.food__main {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* HTML fs4 / PPTX 6pt */
+.food__headline {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111;
+  line-height: 0.97;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* HTML fs3 / PPTX 5pt */
+.food__info {
+  margin: 4px 0 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #111;
+  line-height: 1.1;
+  white-space: pre-line;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.food__chart-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  flex: 1;
+  min-height: 0;
+  align-items: center;
+}
+
+.food__chart {
+  min-height: 210px;
+  height: 100%;
+  width: 100%;
+  overflow: visible;
+}
+
+.food__bar-label {
+  font-size: 13px;
+  font-weight: 700;
+  fill: #111;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.food__legend {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: #111;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+  white-space: nowrap;
+}
+
+.food__legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  vertical-align: -1px;
+  box-sizing: border-box;
+}
+
+.food__source {
+  margin-top: auto;
+  flex: none;
+  padding-top: 4px;
+  font-size: 13px;
+  font-style: italic;
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.15;
+}
+
+.food__comment {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: stretch;
+  align-self: start;
+  /* title row 42px + 19px ≈ comment y 1.448″ на слайде */
+  margin-top: 19px;
+  width: 166px;
+  height: 258px;
+  box-sizing: border-box;
+  white-space: pre-line;
+  background: #d9e9f5;
+  color: #111;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.1;
+  padding: 10px 11px;
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+}
