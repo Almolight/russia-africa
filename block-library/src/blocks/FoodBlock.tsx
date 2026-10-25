@@ -43,26 +43,39 @@ export type FoodBlockProps = {
 }
 
 type LabelProps = {
-  x?: number
-  y?: number
-  width?: number
-  value?: number
+  x?: unknown
+  y?: unknown
+  width?: unknown
+  value?: unknown
+}
+
+function num(v: unknown): number | undefined {
+  if (typeof v === 'number' && Number.isFinite(v)) return v
+  if (typeof v === 'string' && v.trim() !== '') {
+    const n = Number(v)
+    if (Number.isFinite(n)) return n
+  }
+  return undefined
 }
 
 function BarTotalLabel({
-  x = 0,
-  y = 0,
-  width: w = 0,
+  x,
+  y,
+  width: w,
   value,
   text,
   unit,
 }: LabelProps & { text: number; unit?: string }) {
-  if (value == null || value <= 0) return null
+  const px = num(x) ?? 0
+  const py = num(y) ?? 0
+  const pw = num(w) ?? 0
+  const n = num(value)
+  if (n == null || n <= 0) return null
   const label = unit ? `${text} ${unit}` : String(text)
   return (
     <ChartNumberSvg
-      x={x + w / 2}
-      y={y - 16}
+      x={px + pw / 2}
+      y={py - 16}
       value={label}
       className="food__bar-label"
       width={unit ? 96 : 56}

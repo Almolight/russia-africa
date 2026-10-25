@@ -41,19 +41,32 @@ export type WaterBlockProps = {
 }
 
 type LabelProps = {
-  x?: number
-  y?: number
-  width?: number
-  value?: number
+  x?: unknown
+  y?: unknown
+  width?: unknown
+  value?: unknown
 }
 
-function PctLabel({ x = 0, y = 0, width: w = 0, value }: LabelProps) {
-  if (value == null) return null
-  const pct = value <= 1 ? Math.round(value * 100) : Math.round(value)
+function num(v: unknown): number | undefined {
+  if (typeof v === 'number' && Number.isFinite(v)) return v
+  if (typeof v === 'string' && v.trim() !== '') {
+    const n = Number(v)
+    if (Number.isFinite(n)) return n
+  }
+  return undefined
+}
+
+function PctLabel({ x, y, width: w, value }: LabelProps) {
+  const n = num(value)
+  if (n == null) return null
+  const pct = n <= 1 ? Math.round(n * 100) : Math.round(n)
+  const px = num(x) ?? 0
+  const py = num(y) ?? 0
+  const pw = num(w) ?? 0
   return (
     <ChartNumberSvg
-      x={x + w / 2}
-      y={y - 20}
+      x={px + pw / 2}
+      y={py - 20}
       value={`${pct}%`}
       className="water__bar-label"
       width={48}

@@ -47,27 +47,33 @@ const DEFAULT_SERIES: AgroSeries[] = [
 ]
 
 type LabelProps = {
-  x?: number
-  y?: number
-  width?: number
-  height?: number
-  value?: number
+  x?: unknown
+  y?: unknown
+  width?: unknown
+  height?: unknown
+  value?: unknown
 }
 
-function SegmentLabel({
-  x = 0,
-  y = 0,
-  width: w = 0,
-  height: h = 0,
-  value,
-}: LabelProps) {
-  if (value == null || value < 0.5) return null
-  const shown = Math.round(value)
+function num(v: unknown): number | undefined {
+  if (typeof v === 'number' && Number.isFinite(v)) return v
+  if (typeof v === 'string' && v.trim() !== '') {
+    const n = Number(v)
+    if (Number.isFinite(n)) return n
+  }
+  return undefined
+}
+
+function SegmentLabel({ x, y, width, height, value }: LabelProps) {
+  const n = num(value)
+  const w = num(width) ?? 0
+  const h = num(height) ?? 0
+  if (n == null || n < 0.5) return null
+  const shown = Math.round(n)
   if (shown <= 0 || w < 14) return null
   return (
     <ChartNumberSvg
-      x={x + w / 2}
-      y={y + h / 2}
+      x={(num(x) ?? 0) + w / 2}
+      y={(num(y) ?? 0) + h / 2}
       value={String(shown)}
       className="agro__seg-label"
       width={Math.max(28, Math.min(w, 48))}
