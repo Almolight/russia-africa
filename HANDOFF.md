@@ -7,6 +7,8 @@
 
 ## Запуск
 
+Двойной клик из корня репозитория (как в `dashbords_2`): `install.bat` ставит Node ≥ 20, Chrome, зависимости и сборку; `start-kiosk.bat` поднимает `vite preview` на `127.0.0.1:5173` и открывает Chrome в киоске. `start-dev.bat` — dev-сервер. Логика в `scripts/windows/`, батники только ASCII.
+
 ```bash
 # кириллический path ломает Storybook — для SB только junction:
 cd d:\Projects\russia-africa\block-library
