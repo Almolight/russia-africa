@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { MOTION_CHART_NUMBERS, MOTION_NUMBER_POP } from './enabled'
 import { useSlideMotionPlay } from './SlideMotionContext'
-import {
-  afterRevealOffset,
-  blockRiseOffsetMs,
-  chartDoneOffsetMs,
-  stageRiseDoneMs,
-} from './timing'
+import { afterRevealOffset, blockRiseOffsetMs, chartNumberOffsetMs, stageRiseDoneMs } from './timing'
 
 export type NumberPopInProps = {
   value: string
@@ -64,11 +59,10 @@ export function NumberPopIn({
       })
     }
 
-    // chart-цифры — после общего rise + роста графика (не mid-flight)
-    const rise =
-      kind === 'chart' ? stageRiseDoneMs(el) + 56 : blockRiseOffsetMs(el)
     const offset =
-      kind === 'chart' ? rise + chartDoneOffsetMs() + delayMs : rise + 32 + delayMs
+      kind === 'chart'
+        ? stageRiseDoneMs(el) + chartNumberOffsetMs() + delayMs
+        : blockRiseOffsetMs(el) + 32 + delayMs
 
     return afterRevealOffset(el, offset, play)
   }, [value, delayMs, kind, enabled])

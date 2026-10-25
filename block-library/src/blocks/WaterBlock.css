@@ -37,6 +37,19 @@
   background: #fff;
 }
 
+.water.water--solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Высота .food__section-title, чтобы headline и плашка встали в ряд с food. */
+.water.water--under-section {
+  padding-top: 42px;
+}
+
+.water.water--under-section .water__comment {
+  margin-top: 19px;
+}
+
 .water__main {
   display: flex;
   flex-direction: column;
@@ -98,8 +111,8 @@
   justify-self: stretch;
   align-self: start;
   margin-top: 15px;
-  width: 166px;
-  height: 258px;
+  width: calc(166px * var(--comment-k, 1));
+  height: calc(258px * var(--comment-k, 1));
   box-sizing: border-box;
   white-space: pre-line;
   background: #d9e9f5;

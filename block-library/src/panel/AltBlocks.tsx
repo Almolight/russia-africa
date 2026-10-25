@@ -8,6 +8,21 @@ function pt(size: number | undefined, fallback: number) {
   return ((size ?? fallback) * PPI) / 72
 }
 
+/** Ширина подписи: не залезать в соседнюю колонку и за край холста. */
+function labelWidthPx(tile: DigitTile, tiles: DigitTile[], canvasW?: number) {
+  const x = (tile.labelX ?? tile.x) * PPI
+  const y = (tile.labelY ?? tile.y) * PPI
+  let limit = 220
+  if (canvasW && canvasW > x + 48) limit = Math.min(limit, canvasW - x - 2)
+  for (const other of tiles) {
+    if (other === tile) continue
+    const ox = (other.labelX ?? other.x) * PPI
+    const oy = (other.labelY ?? other.y) * PPI
+    if (ox > x + 16 && Math.abs(oy - y) < 28) limit = Math.min(limit, ox - x - 6)
+  }
+  return Math.max(80, limit)
+}
+
 type DigitTile = {
   value: string
   label?: string
@@ -114,6 +129,7 @@ export function DigitBlock({
               style={{
                 left: (t.labelX ?? t.x) * PPI,
                 top: (t.labelY ?? t.y) * PPI,
+                width: labelWidthPx(t, tiles, width),
                 fontSize: pt(t.labelSizePt, 8),
               }}
             >
@@ -129,7 +145,11 @@ export function DigitBlock({
           {t.rank ? (
             <div
               className="digit__rank"
-              style={{ left: (t.rankX ?? t.x + 0.35) * PPI, top: (t.rankY ?? t.y) * PPI }}
+              style={{
+                left: (t.rankX ?? t.x + 0.35) * PPI,
+                top: (t.rankY ?? t.y) * PPI,
+                fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16) : undefined,
+              }}
             >
               {t.rank}
             </div>
@@ -145,7 +165,11 @@ export function DigitBlock({
           {t.benchmark ? (
             <div
               className="digit__bench"
-              style={{ left: (t.benchX ?? t.x + 0.55) * PPI, top: (t.benchY ?? t.y) * PPI }}
+              style={{
+                left: (t.benchX ?? t.x + 0.55) * PPI,
+                top: (t.benchY ?? t.y) * PPI,
+                fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16) : undefined,
+              }}
             >
               {t.benchmark}
             </div>

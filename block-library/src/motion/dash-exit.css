@@ -7,6 +7,7 @@
   --dash-exit-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.stage-wrap.stage-sizer.t-dash-exit,
 .stage-sizer.t-dash-exit {
   transition:
     opacity var(--dash-exit-dur) var(--dash-exit-ease),
@@ -15,6 +16,7 @@
   will-change: opacity, transform, filter;
 }
 
+.stage-wrap.is-exiting.stage-sizer.t-dash-exit,
 .stage-wrap.is-exiting .stage-sizer.t-dash-exit {
   opacity: 0;
   transform: translateY(var(--dash-exit-y));
@@ -23,10 +25,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .stage-wrap.stage-sizer.t-dash-exit,
   .stage-sizer.t-dash-exit {
     transition: none !important;
   }
 
+  .stage-wrap.is-exiting.stage-sizer.t-dash-exit,
   .stage-wrap.is-exiting .stage-sizer.t-dash-exit {
     opacity: 0;
     transform: none;

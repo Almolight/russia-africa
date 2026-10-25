@@ -3,9 +3,12 @@ import { CHART_ANIM_MS, MOTION_CHARTS } from './enabled'
 import { useSlideMotionPlay } from './SlideMotionContext'
 import { afterRevealOffset, readMs, stageRiseDoneMs } from './timing'
 
-const CHART_ENTER_STAGGER_MS = 40
+const CHART_ENTER_STAGGER_MS = 28
 
-/** CSS-рост баров + Recharts только после всплытия всего слайда. */
+/**
+ * Recharts после всплытия всего слайда.
+ * Раньше часы смотрели на .stage и графики монтировались в середине rise — отсюда пролаг.
+ */
 export function useChartEnter(resetKey?: string | number) {
   const play = useSlideMotionPlay()
   const motion = MOTION_CHARTS && play
@@ -23,14 +26,10 @@ export function useChartEnter(resetKey?: string | number) {
       const id = requestAnimationFrame(() => setOn(true))
       return () => cancelAnimationFrame(id)
     }
-    const riseAll = stageRiseDoneMs(el)
     const block = el.closest('.stage-block') as HTMLElement | null
-    const riseI = block
-      ? readMs(getComputedStyle(block).getPropertyValue('--block-rise-i'), 0)
-      : 0
-    // лёгкий stagger mount'ов после общего rise — без удара в один кадр
+    const riseI = block ? readMs(getComputedStyle(block).getPropertyValue('--block-rise-i'), 0) : 0
     const stagger = Math.max(0, riseI - 2) * CHART_ENTER_STAGGER_MS
-    return afterRevealOffset(el, riseAll + 56 + stagger, () => {
+    return afterRevealOffset(el, stageRiseDoneMs(el) + stagger, () => {
       startTransition(() => setOn(true))
     })
   }, [resetKey, motion])

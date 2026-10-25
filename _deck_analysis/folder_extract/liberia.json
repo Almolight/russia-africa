@@ -1,0 +1,495 @@
+{
+  "id": "liberia",
+  "name": "Либерия",
+  "nameEn": "Liberia",
+  "nameFr": "Libéria",
+  "flag": "🇱🇷",
+  "slideName": "ЛИБЕРИЯ",
+  "chrome": {
+    "title": {
+      "text": {
+        "ru": "ЛИБЕРИЯ",
+        "en": "LIBERIA",
+        "fr": "LIBERIA"
+      },
+      "x": 0.5155,
+      "y": 0.4737,
+      "w": 8.0401,
+      "h": 0.6485,
+      "sizePt": 32.0
+    },
+    "sidebar": {
+      "x": 9.453,
+      "y": 0.0,
+      "w": 3.88,
+      "h": 7.5,
+      "fill": "#112C3F"
+    },
+    "directions": [
+      {
+        "text": {
+          "ru": "Доступная энергия и энергетическая безопасность",
+          "en": "Affordable energy and energy security",
+          "fr": "Énergie abordable et sécurité énergétique"
+        },
+        "theme": "energy",
+        "x": 9.825,
+        "y": 1.9229,
+        "w": 2.5198,
+        "h": 0.8001,
+        "sizePt": 14.0
+      },
+      {
+        "text": {
+          "ru": "Связанность и логистика",
+          "en": "Connectivity and logistics",
+          "fr": "Connectivité et logistique"
+        },
+        "theme": "logistics",
+        "x": 9.825,
+        "y": 3.8677,
+        "w": 2.5198,
+        "h": 0.5667,
+        "sizePt": 14.0
+      },
+      {
+        "text": {
+          "ru": "Человек",
+          "en": "Human capital",
+          "fr": "Capital humain"
+        },
+        "theme": "human",
+        "x": 9.825,
+        "y": 5.8281,
+        "w": 2.8163,
+        "h": 0.3334,
+        "sizePt": 14.0
+      }
+    ],
+    "rules": []
+  },
+  "blocks": [
+    {
+      "type": "energy",
+      "x": 5.0312,
+      "y": 1.4896,
+      "w": 3.7135,
+      "h": 1.2446,
+      "props": {
+        "title": "Электроэнергия",
+        "generationTitle": {
+          "ru": "Основные источники энергии - гидроэнергетика и нефтепродукты",
+          "en": "Main energy sources – hydropower and petroleum products",
+          "fr": "Principales sources d'énergie – hydroélectricité et produits pétroliers"
+        },
+        "generation": [
+          {
+            "name": {
+              "ru": "Нефтепродукты и прочее ископаемое топливо",
+              "en": "Oil products and other fossil fuels",
+              "fr": "Produits pétroliers et autres combustibles fossiles"
+            },
+            "value": 0.45614,
+            "color": "#0C1D2A"
+          },
+          {
+            "name": {
+              "ru": "Солнечная энергетика",
+              "en": "Solar power",
+              "fr": "Énergie solaire"
+            },
+            "value": 0.01754,
+            "color": "#4190CB"
+          },
+          {
+            "name": {
+              "ru": "Гидроэнергетика",
+              "en": "Hydropower",
+              "fr": "Hydroélectricité"
+            },
+            "value": 0.52632,
+            "color": "#C0DAEE"
+          }
+        ],
+        "metrics": [
+          {
+            "label": {
+              "ru": "Доступ к э/э, \n% населения",
+              "en": "Power access,\n% of population",
+              "fr": "Доступ к э/э, % населения"
+            },
+            "value": "35%",
+            "year": {
+              "ru": "2024 г.",
+              "en": "2024",
+              "fr": "2024"
+            },
+            "rank": "46/54"
+          },
+          {
+            "label": {
+              "ru": "Компании с перебоями в э/э, %",
+              "en": "Firms facing power outages, %",
+              "fr": "Entreprises sujettes aux coupures, %"
+            },
+            "value": "64%",
+            "year": {
+              "ru": "2025 г.",
+              "en": "2025",
+              "fr": "2025"
+            },
+            "rank": "21/54"
+          }
+        ],
+        "sourceLeft": {
+          "ru": "Источник: Всемирный банк, ВОЗ",
+          "en": "Source: World Bank, WHO",
+          "fr": "Source : Banque mondiale, OMS"
+        },
+        "sourceRight": {
+          "ru": "Источник: Ember",
+          "en": "Source: Ember",
+          "fr": "Source : Ember"
+        }
+      }
+    },
+    {
+      "type": "roads",
+      "x": 5.0312,
+      "y": 3.2917,
+      "w": 1.768,
+      "h": 1.5991,
+      "props": {
+        "title": {
+          "ru": "Автодороги",
+          "en": "Roads",
+          "fr": "Routes"
+        },
+        "rows": [
+          {
+            "name": {
+              "ru": "Магистрали",
+              "en": "Highways",
+              "fr": "Grands axes"
+            },
+            "paved": 0.534878,
+            "unpaved": 0.465122
+          },
+          {
+            "name": {
+              "ru": "Национальные дороги",
+              "en": "National roads",
+              "fr": "Routes nationales"
+            },
+            "paved": 0.302777,
+            "unpaved": 0.697223
+          },
+          {
+            "name": {
+              "ru": "Региональные дороги",
+              "en": "Regional roads",
+              "fr": "Routes régionales"
+            },
+            "paved": 0.109433,
+            "unpaved": 0.890567
+          },
+          {
+            "name": {
+              "ru": "Прочие дороги",
+              "en": "Other roads",
+              "fr": "Autres routes"
+            },
+            "paved": 0.08046,
+            "unpaved": 0.91954
+          }
+        ],
+        "pavedName": {
+          "ru": "c твердым\nпокрытием",
+          "en": "paved",
+          "fr": "revêtues"
+        },
+        "unpavedName": {
+          "ru": "без твердого\nпокрытия",
+          "en": "unpaved",
+          "fr": "non revêtues"
+        },
+        "pavedColor": "#112C3F",
+        "unpavedColor": "#4190CB",
+        "note": {
+          "ru": "Прим.: Как правило, магистрали и национальные дороги представлены дорогами с асфальтовым покрытием, остальные - с гравийным",
+          "en": "Note: Highways and national roads are generally asphalt; the rest are gravel",
+          "fr": "Note : En règle générale, les grands axes et les routes nationales sont bitumés, les autres en gravier"
+        }
+      }
+    },
+    {
+      "type": "rails",
+      "x": 6.9583,
+      "y": 3.2917,
+      "w": 2.0997,
+      "h": 1.5977,
+      "props": {
+        "title": {
+          "ru": "Железные дороги",
+          "en": "Railways",
+          "fr": "Chemins de fer"
+        },
+        "length": {
+          "ru": "247 км",
+          "en": "247 km",
+          "fr": "247 km"
+        },
+        "lengthLabel": {
+          "ru": "действующих ж/д",
+          "en": "operating railways",
+          "fr": "de voies en service"
+        },
+        "statusTitle": "Все ж/д по текущему статусу",
+        "slices": [
+          {
+            "name": {
+              "ru": "активно",
+              "en": "active",
+              "fr": "en service"
+            },
+            "value": 0.76328,
+            "color": "#C0DAEE",
+            "showLabel": true,
+            "labelColor": "#000000"
+          },
+          {
+            "name": {
+              "ru": "не используется",
+              "en": "disused",
+              "fr": "désaffectée"
+            },
+            "value": 0.23672,
+            "color": "#112C3F",
+            "showLabel": true,
+            "labelColor": "#FFFFFF"
+          }
+        ],
+        "rank": "30/54",
+        "rankLabel": {
+          "ru": "в Африке",
+          "en": "in Africa",
+          "fr": "en Afrique"
+        }
+      }
+    },
+    {
+      "type": "edu",
+      "x": 5.0355,
+      "y": 5.1524,
+      "w": 2.0385,
+      "h": 1.6867,
+      "props": {
+        "title": {
+          "ru": "Образование",
+          "en": "Education",
+          "fr": "Éducation"
+        },
+        "enrollmentTitle": {
+          "ru": "Валовой коэффициент охвата, начальным образованием",
+          "en": "Валовой коэффициент охвата:",
+          "fr": "Валовой коэффициент охвата:"
+        },
+        "enrollment": [
+          {
+            "label": {
+              "ru": "Валовой коэффициент охвата, начальным образованием",
+              "en": "Gross enrollment ratio, primary education",
+              "fr": "Taux brut de scolarisation dans le primaire"
+            },
+            "value": "67 %",
+            "year": {
+              "ru": "2022 г.",
+              "en": "2022",
+              "fr": "2022"
+            },
+            "benchmark": "96%",
+            "benchmarkLabel": {
+              "ru": "среднее по Африке ниже Сахары",
+              "en": "Sub-Saharan Africa average",
+              "fr": "moyenne de l'Afrique subsaharienne"
+            }
+          },
+          {
+            "label": {
+              "ru": "средним образованием",
+              "en": "secondary education",
+              "fr": "dans le secondaire"
+            },
+            "value": "38 %",
+            "year": {
+              "ru": "2020 г.",
+              "en": "2020",
+              "fr": "2020"
+            },
+            "benchmark": "45%",
+            "benchmarkLabel": {
+              "ru": "среднее по Африке ниже Сахары",
+              "en": "Sub-Saharan Africa average",
+              "fr": "moyenne de l'Afrique subsaharienne"
+            }
+          },
+          {
+            "label": {
+              "ru": "высшим образованием",
+              "en": "tertiary education",
+              "fr": "dans le supérieur"
+            },
+            "value": "11 %",
+            "year": {
+              "ru": "2012 г.",
+              "en": "2012",
+              "fr": "2012"
+            },
+            "benchmark": "8,2%",
+            "benchmarkLabel": {
+              "ru": "среднее по Африке ниже Сахары в 2012 г.",
+              "en": "Sub-Saharan Africa average, 2012",
+              "fr": "moyenne de l'Afrique subsaharienne en 2012"
+            }
+          }
+        ],
+        "source": "",
+        "govSpend": {
+          "value": {
+            "ru": "2 % ВВП",
+            "en": "2% GDP",
+            "fr": "2 % PIB"
+          },
+          "label": {
+            "ru": "Гос. расходы на образование",
+            "en": "Public spending on education",
+            "fr": "Dépenses publiques d'éducation"
+          },
+          "year": {
+            "ru": "2023 г.",
+            "en": "2023",
+            "fr": "2023"
+          },
+          "benchmark": "3,3%",
+          "benchmarkLabel": {
+            "ru": "среднее по Африке ниже Сахары в 2012 г.",
+            "en": "Sub-Saharan Africa average, 2012",
+            "fr": "moyenne de l'Afrique subsaharienne en 2012"
+          }
+        }
+      }
+    },
+    {
+      "type": "pop",
+      "x": 7.0516,
+      "y": 5.1524,
+      "w": 2.0033,
+      "h": 1.6291,
+      "props": {
+        "title": {
+          "ru": "Население",
+          "en": "Population",
+          "fr": "Population"
+        },
+        "subtitle": {
+          "ru": "Население продолжит расти",
+          "en": "Population will keep growing",
+          "fr": "La population va encore croître"
+        },
+        "series": [
+          {
+            "key": "under15",
+            "name": {
+              "ru": "Люди до 15 лет",
+              "en": "Under 15",
+              "fr": "Moins de 15 ans"
+            },
+            "color": "#4190CB",
+            "showLabel": true
+          },
+          {
+            "key": "mid",
+            "name": {
+              "ru": "Люди в возрасте 15-59 лет",
+              "en": "Aged 15–59",
+              "fr": "15–59 ans"
+            },
+            "color": "#80B5DC",
+            "showLabel": true
+          },
+          {
+            "key": "over60",
+            "name": {
+              "ru": "Люди старше 60 лет",
+              "en": "Over 60",
+              "fr": "60 ans et plus"
+            },
+            "color": "#C0DAEE",
+            "showLabel": false
+          }
+        ],
+        "years": [
+          {
+            "year": "2000",
+            "under15": 1.26035,
+            "mid": 1.51888,
+            "over60": 0.14888,
+            "medianAge": 17.17
+          },
+          {
+            "year": "2025",
+            "under15": 2.23978,
+            "mid": 3.18479,
+            "over60": 0.30664,
+            "medianAge": 18.76
+          },
+          {
+            "year": "2050",
+            "under15": 2.70576,
+            "mid": 5.51826,
+            "over60": 0.68651,
+            "medianAge": 24.69
+          }
+        ],
+        "medianName": {
+          "ru": "Медианный возраст, лет (пр. ось)",
+          "en": "Median age, years (rhs)",
+          "fr": "Âge médian, ans (axe de droite)"
+        },
+        "medianColor": "#000000",
+        "yMax": 10,
+        "yTicks": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "ageMax": 45,
+        "ageTicks": [
+          0,
+          10,
+          20,
+          30,
+          40
+        ],
+        "yUnit": {
+          "ru": "млн чел.",
+          "en": "mn",
+          "fr": "M hab."
+        },
+        "ageUnit": {
+          "ru": "лет",
+          "en": "years",
+          "fr": "ans"
+        },
+        "source": {
+          "ru": "Источник: ООН. World Population Prospects, 2024",
+          "en": "Source: UN, World Population Prospects 2024",
+          "fr": "Source : ONU, World Population Prospects 2024"
+        }
+      }
+    }
+  ]
+}

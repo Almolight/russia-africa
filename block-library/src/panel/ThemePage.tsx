@@ -6,49 +6,70 @@ import {
   useState,
   type TransitionEvent,
 } from 'react'
-import { flagSrc } from './flags'
-import { countryName, deck, themeTitle, type Country, type Lang } from './types'
-import { THEME_PAGE_SRC, THEME_SLIDE } from './themePages'
+import { TextSwap } from '../motion/TextSwap'
+import { catalogName, type CatalogCountry } from './countryCatalog'
+import { deck, themeTitle, type Lang } from './types'
+import {
+  THEME_KIND_CLASS,
+  THEME_LAYOUTS,
+  type ThemeCropBlock,
+} from './themeLayouts'
 import { UI } from './ui'
-
-const SW = THEME_SLIDE.wIn * THEME_SLIDE.ppi
-const SH = THEME_SLIDE.hIn * THEME_SLIDE.ppi
 
 export type ThemePageHandle = {
   /** Уехать за край, затем onClose(href) */
   close: (href: string) => void
 }
 
+function ThemeCrop({
+  block,
+  src,
+  imgW,
+}: {
+  block: ThemeCropBlock
+  src: string
+  imgW: number
+}) {
+  return (
+    <div
+      className={THEME_KIND_CLASS[block.kind] ?? 'ra-blk rise'}
+      style={{
+        left: block.x,
+        top: block.y,
+        width: block.w,
+        height: block.h,
+        animationDelay: `${block.delay}ms`,
+      }}
+    >
+      <img
+        src={src}
+        alt=""
+        style={{
+          left: -block.ix,
+          top: -block.iy,
+          width: imgW,
+        }}
+        draggable={false}
+      />
+    </div>
+  )
+}
+
 export const ThemePage = forwardRef<
   ThemePageHandle,
   {
-    country: Country
+    catalog: CatalogCountry
     themeId: string
     lang: Lang
     onClose: (href: string) => void
   }
->(function ThemePage({ country, themeId, lang, onClose }, ref) {
-  const wrapRef = useRef<HTMLDivElement>(null)
+>(function ThemePage({ catalog, themeId, lang, onClose }, ref) {
+  const panelRef = useRef<HTMLElement>(null)
   const pendingHref = useRef<string | null>(null)
-  const [scale, setScale] = useState(0.35)
   const [open, setOpen] = useState(false)
   const theme = deck.themes.find((item) => item.id === themeId)
-  const src = THEME_PAGE_SRC[themeId]
+  const layout = THEME_LAYOUTS[themeId]
   const title = theme ? themeTitle(theme, lang) : themeId
-
-  useEffect(() => {
-    const el = wrapRef.current
-    if (!el) return
-    const fit = () => {
-      const rect = el.getBoundingClientRect()
-      const next = Math.min((rect.width - 12) / SW, (rect.height - 12) / SH)
-      setScale(next > 0 ? next : 0.35)
-    }
-    fit()
-    const observer = new ResizeObserver(fit)
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
 
   useEffect(() => {
     pendingHref.current = null
@@ -69,7 +90,7 @@ export const ThemePage = forwardRef<
 
   function onPanelTransitionEnd(e: TransitionEvent<HTMLElement>) {
     if (e.target !== e.currentTarget) return
-    if (e.propertyName !== 'transform') return
+    if (e.propertyName !== 'transform' && e.propertyName !== 'opacity') return
     if (pendingHref.current) {
       const href = pendingHref.current
       pendingHref.current = null
@@ -79,7 +100,7 @@ export const ThemePage = forwardRef<
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') requestClose(`#/c/${country.id}`)
+      if (e.key === 'Escape') requestClose(`#/c/${catalog.id}`)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -90,40 +111,58 @@ export const ThemePage = forwardRef<
       <button
         type="button"
         className="theme-overlay__scrim"
-        aria-label="Закрыть"
-        onClick={() => requestClose(`#/c/${country.id}`)}
+        aria-label={UI[lang].close}
+        onClick={() => requestClose(`#/c/${catalog.id}`)}
       />
-      <div
-        className="theme-overlay__panel"
-        ref={wrapRef}
+      <main
+        className="theme-overlay__panel ra-tbody"
+        ref={panelRef}
         onTransitionEnd={onPanelTransitionEnd}
       >
-        <div className="theme-sizer" style={{ width: SW * scale, height: SH * scale }}>
-          {src ? (
-            <img
-              className="theme-slide"
-              src={src}
-              alt={title}
-              width={SW}
-              height={SH}
-              style={{ width: SW, height: SH, transform: `scale(${scale})` }}
-              draggable={false}
-            />
-          ) : (
-            <div
-              className="theme-fallback"
-              style={{ width: SW, height: SH, transform: `scale(${scale})` }}
-            >
-              <p className="theme-fallback__kicker">
-                <img className="flag" src={flagSrc(country.id)} alt="" />
-                {countryName(country, lang)}
-              </p>
-              <p className="theme-fallback__caption">{UI[lang].themeCaption}</p>
-              <h1 className="theme-fallback__title">{title}</h1>
+        <h1 className="ra-sr">
+          <TextSwap text={title} />
+        </h1>
+        {layout ? (
+          <>
+            <div className="ra-tl" style={{ width: layout.lw, background: layout.bg }}>
+              {layout.L.map((block, i) => (
+                <ThemeCrop
+                  key={`L-${i}-${block.x}-${block.y}`}
+                  block={block}
+                  src={layout.img}
+                  imgW={layout.iwL}
+                />
+              ))}
             </div>
-          )}
-        </div>
-      </div>
+            <img
+              className="ra-strip"
+              src="/brand/strip_vertical.png"
+              alt=""
+              aria-hidden="true"
+              style={{ left: layout.lw }}
+            />
+            {layout.R.map((block, i) => (
+              <ThemeCrop
+                key={`R-${i}-${block.x}-${block.y}`}
+                block={block}
+                src={layout.img}
+                imgW={layout.iwR}
+              />
+            ))}
+          </>
+        ) : (
+          <div className="theme-fallback theme-fallback--fill">
+            <p className="theme-fallback__kicker">
+              <img className="flag" src={catalog.flag} alt="" />
+              <TextSwap text={catalogName(catalog, lang)} />
+            </p>
+            <p className="theme-fallback__caption">{UI[lang].themeCaption}</p>
+            <h2 className="theme-fallback__title">
+              <TextSwap text={title} />
+            </h2>
+          </div>
+        )}
+      </main>
     </div>
   )
 })

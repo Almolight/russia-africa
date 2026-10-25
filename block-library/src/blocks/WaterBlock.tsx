@@ -36,6 +36,8 @@ export type WaterBlockProps = {
   highlightColor?: string
   width?: number | string
   height?: number | string
+  /** Ряд с food.sectionTitle: заголовок на линии food.headline, не sectionTitle. */
+  underSection?: boolean
 }
 
 type LabelProps = {
@@ -51,7 +53,7 @@ function PctLabel({ x = 0, y = 0, width: w = 0, value }: LabelProps) {
   return (
     <ChartNumberSvg
       x={x + w / 2}
-      y={y - 4}
+      y={y - 20}
       value={`${pct}%`}
       className="water__bar-label"
       width={48}
@@ -102,6 +104,7 @@ export function WaterBlock({
   highlightColor = '#4190CB',
   width = 560,
   height,
+  underSection = false,
 }: WaterBlockProps) {
   const data = bars.map((b) => ({
     name: b.label,
@@ -111,10 +114,11 @@ export function WaterBlock({
   const { ref: chartRef, chartOn, charts, anim } = useChartEnter(
     bars.map((b) => b.value).join('|'),
   )
+  const hasComment = Boolean(comment?.trim())
 
   return (
     <BlockShell id="water" status={status} width={width} height={height} className="water-block">
-      <div className="water">
+      <div className={`water${hasComment ? '' : ' water--solo'}${underSection ? ' water--under-section' : ''}`}>
         <div className="water__main">
           <h3 className="water__headline"><TextSwap text={headline} /></h3>
           <p className="water__caption"><TextSwap text={caption} /></p>
@@ -123,7 +127,7 @@ export function WaterBlock({
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={data}
-                margin={{ top: 20, right: 8, left: 0, bottom: 32 }}
+                margin={{ top: 32, right: 8, left: 0, bottom: 32 }}
                 barCategoryGap="14%"
                 barGap={4}
               >
@@ -164,9 +168,11 @@ export function WaterBlock({
           <footer className="water__source"><TextSwap text={source} /></footer>
         </div>
 
-        <aside className="water__comment" style={{ background: commentColor }}>
-          <TextSwap text={comment} />
-        </aside>
+        {hasComment ? (
+          <aside className="water__comment" style={{ background: commentColor }}>
+            <TextSwap text={comment} />
+          </aside>
+        ) : null}
       </div>
     </BlockShell>
   )

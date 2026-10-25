@@ -1,0 +1,565 @@
+{
+  "id": "ghana",
+  "name": "Гана",
+  "nameEn": "Ghana",
+  "nameFr": "Ghana",
+  "flag": "🇬🇭",
+  "slideName": "ГАНА",
+  "chrome": {
+    "title": {
+      "text": {
+        "ru": "ГАНА",
+        "en": "GHANA",
+        "fr": "GHANA"
+      },
+      "x": 0.5155,
+      "y": 0.4737,
+      "w": 8.0401,
+      "h": 0.6485,
+      "sizePt": 32.0
+    },
+    "sidebar": {
+      "x": 9.453,
+      "y": 0.0,
+      "w": 3.88,
+      "h": 7.5,
+      "fill": "#112C3F"
+    },
+    "directions": [
+      {
+        "text": {
+          "ru": "Доступная энергия и энергетическая безопасность",
+          "en": "Affordable energy and energy security",
+          "fr": "Énergie abordable et sécurité énergétique"
+        },
+        "theme": "energy",
+        "x": 9.825,
+        "y": 1.9229,
+        "w": 2.5198,
+        "h": 0.8001,
+        "sizePt": 14.0
+      },
+      {
+        "text": {
+          "ru": "Продовольственная безопасность и доступ к воде",
+          "en": "Food security and access to water",
+          "fr": "Sécurité alimentaire et accès à l'eau"
+        },
+        "theme": "food",
+        "x": 9.825,
+        "y": 3.751,
+        "w": 2.5198,
+        "h": 0.8001,
+        "sizePt": 14.0
+      },
+      {
+        "text": {
+          "ru": "Человек",
+          "en": "Human capital",
+          "fr": "Capital humain"
+        },
+        "theme": "human",
+        "x": 9.825,
+        "y": 5.8281,
+        "w": 2.8163,
+        "h": 0.3334,
+        "sizePt": 14.0
+      }
+    ],
+    "rules": []
+  },
+  "blocks": [
+    {
+      "type": "energy",
+      "x": 5.0312,
+      "y": 1.4896,
+      "w": 3.7135,
+      "h": 1.2446,
+      "props": {
+        "title": "Электроэнергия",
+        "generationTitle": {
+          "ru": "Основные источники энергии - газ и гидроэнергетика",
+          "en": "Main energy sources – gas and hydropower",
+          "fr": "Principales sources d'énergie – gaz et hydroélectricité"
+        },
+        "generation": [
+          {
+            "name": {
+              "ru": "Газ",
+              "en": "Gas",
+              "fr": "Gaz"
+            },
+            "value": 0.61434,
+            "color": "#0C1D2A"
+          },
+          {
+            "name": {
+              "ru": "Нефтепродукты и прочее ископаемое топливо",
+              "en": "Oil products and other fossil fuels",
+              "fr": "Produits pétroliers et autres combustibles fossiles"
+            },
+            "value": 0.02349,
+            "color": "#112C3F"
+          },
+          {
+            "name": {
+              "ru": "Биоэнергетика",
+              "en": "Bioenergy",
+              "fr": "Bioénergie"
+            },
+            "value": 0.00082,
+            "color": "#4190CB"
+          },
+          {
+            "name": {
+              "ru": "Солнечная энергетика",
+              "en": "Solar power",
+              "fr": "Énergie solaire"
+            },
+            "value": 0.007,
+            "color": "#80B5DC"
+          },
+          {
+            "name": {
+              "ru": "Гидроэнергетика",
+              "en": "Hydropower",
+              "fr": "Hydroélectricité"
+            },
+            "value": 0.35435,
+            "color": "#C0DAEE"
+          }
+        ],
+        "metrics": [
+          {
+            "label": {
+              "ru": "Доступ к э/э, \n% населения",
+              "en": "Power access,\n% of population",
+              "fr": "Доступ к э/э, % населения"
+            },
+            "value": "92%",
+            "year": {
+              "ru": "2024 г.",
+              "en": "2024",
+              "fr": "2024"
+            },
+            "rank": "9/54"
+          },
+          {
+            "label": {
+              "ru": "Потери в электросетях, % выработки",
+              "en": "Grid losses, % of generation",
+              "fr": "Pertes en ligne, % de la production"
+            },
+            "value": "11%",
+            "year": {
+              "ru": "2023 г.",
+              "en": "2023",
+              "fr": "2023"
+            },
+            "rank": "4/54"
+          },
+          {
+            "label": {
+              "ru": "Компании с перебоями в э/э, %",
+              "en": "Firms facing power outages, %",
+              "fr": "Entreprises sujettes aux coupures, %"
+            },
+            "value": "74%",
+            "year": {
+              "ru": "2023 г.",
+              "en": "2023",
+              "fr": "2023"
+            },
+            "rank": "26/54"
+          }
+        ],
+        "sourceLeft": {
+          "ru": "Источник: Всемирный банк, ВОЗ",
+          "en": "Source: World Bank, WHO",
+          "fr": "Source : Banque mondiale, OMS"
+        },
+        "sourceRight": {
+          "ru": "Источник: Ember",
+          "en": "Source: Ember",
+          "fr": "Source : Ember"
+        }
+      }
+    },
+    {
+      "type": "food",
+      "x": 5.0316,
+      "y": 3.2961,
+      "w": 1.9209,
+      "h": 1.6668,
+      "props": {
+        "sectionTitle": {
+          "ru": "Продовольствие и вода",
+          "en": "Food and water",
+          "fr": "Alimentation et eau"
+        },
+        "headline": {
+          "ru": "Основная культура – маниок",
+          "en": "Main crop – cassava",
+          "fr": "Culture principale – manioc"
+        },
+        "info": {
+          "ru": "Источники пищевой энергии, \nккал на душу населения в день, 2023 г.",
+          "en": "Dietary energy sources,\nkcal per capita per day, 2023",
+          "fr": "Sources d'énergie alimentaire,\nkcal par habitant et par jour, 2023"
+        },
+        "countryTotal": 3125,
+        "africaTotal": 2556,
+        "countryLabel": {
+          "ru": "Гана",
+          "en": "Ghana",
+          "fr": "Ghana"
+        },
+        "africaLabel": {
+          "ru": "Африка",
+          "en": "Africa",
+          "fr": "Afrique"
+        },
+        "segments": [
+          {
+            "name": {
+              "ru": "Прочее",
+              "en": "Other",
+              "fr": "Autres"
+            },
+            "value": 1049,
+            "color": "#ECECEC"
+          },
+          {
+            "name": {
+              "ru": "Плантаны",
+              "en": "Plantains",
+              "fr": "Plantains"
+            },
+            "value": 246,
+            "color": "#B3C5CE"
+          },
+          {
+            "name": {
+              "ru": "Кукуруза",
+              "en": "Maize",
+              "fr": "Maïs"
+            },
+            "value": 280,
+            "color": "#C0DAEE"
+          },
+          {
+            "name": {
+              "ru": "Рис",
+              "en": "Rice",
+              "fr": "Riz"
+            },
+            "value": 343,
+            "color": "#80B5DC"
+          },
+          {
+            "name": {
+              "ru": "Ямс",
+              "en": "Yams",
+              "fr": "Igname"
+            },
+            "value": 384,
+            "color": "#4190CB"
+          },
+          {
+            "name": {
+              "ru": "Маниок",
+              "en": "Cassava",
+              "fr": "Manioc"
+            },
+            "value": 823,
+            "color": "#112C3F"
+          }
+        ],
+        "comment": "",
+        "source": {
+          "ru": "Источник: FAO",
+          "en": "Source: FAO",
+          "fr": "Source : FAO"
+        },
+        "africaColor": "#C0D8EC",
+        "commentColor": "#D9E9F5",
+        "yMax": 3500,
+        "yTicks": [
+          0,
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500
+        ]
+      }
+    },
+    {
+      "type": "water",
+      "x": 6.9873,
+      "y": 3.4931,
+      "w": 2.0013,
+      "h": 1.4623,
+      "props": {
+        "headline": {
+          "ru": "Доступ к воде – средний",
+          "en": "Access to water – moderate",
+          "fr": "Accès à l'eau – moyen"
+        },
+        "caption": {
+          "ru": "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г.",
+          "en": "Access to improved water sources (under 30 min round trip), share of population, 2024",
+          "fr": "Accès à une source d'eau améliorée (moins de 30 min aller-retour), part de la population, 2024"
+        },
+        "bars": [
+          {
+            "label": {
+              "ru": "Африка\nюжнее Сахары",
+              "en": "Sub-Saharan\nAfrica",
+              "fr": "Afrique\nsubsah."
+            },
+            "value": 0.675358,
+            "highlight": false
+          },
+          {
+            "label": {
+              "ru": "Гана",
+              "en": "Ghana",
+              "fr": "Ghana"
+            },
+            "value": 0.89922,
+            "highlight": true
+          },
+          {
+            "label": {
+              "ru": "Мир",
+              "en": "World",
+              "fr": "Monde"
+            },
+            "value": 0.914529,
+            "highlight": false
+          }
+        ],
+        "comment": "",
+        "source": {
+          "ru": "Источник: ВОЗ",
+          "en": "Source: WHO",
+          "fr": "Source : OMS"
+        },
+        "barColor": "#8CBCE0",
+        "highlightColor": "#4190CB",
+        "commentColor": "#D9E9F5"
+      }
+    },
+    {
+      "type": "edu",
+      "x": 5.0355,
+      "y": 5.1524,
+      "w": 2.0385,
+      "h": 1.6867,
+      "props": {
+        "title": {
+          "ru": "Образование",
+          "en": "Education",
+          "fr": "Éducation"
+        },
+        "enrollmentTitle": {
+          "ru": "Валовой коэффициент охвата, начальным образованием",
+          "en": "Валовой коэффициент охвата:",
+          "fr": "Валовой коэффициент охвата:"
+        },
+        "enrollment": [
+          {
+            "label": {
+              "ru": "Валовой коэффициент охвата, начальным образованием",
+              "en": "Gross enrollment ratio, primary education",
+              "fr": "Taux brut de scolarisation dans le primaire"
+            },
+            "value": "101 %",
+            "year": {
+              "ru": "2024 г.",
+              "en": "2024",
+              "fr": "2024"
+            },
+            "benchmark": "97%",
+            "benchmarkLabel": {
+              "ru": "среднее по Африке ниже Сахары",
+              "en": "Sub-Saharan Africa average",
+              "fr": "moyenne de l'Afrique subsaharienne"
+            }
+          },
+          {
+            "label": {
+              "ru": "средним образованием",
+              "en": "secondary education",
+              "fr": "dans le secondaire"
+            },
+            "value": "76 %",
+            "year": {
+              "ru": "2024 г.",
+              "en": "2024",
+              "fr": "2024"
+            },
+            "benchmark": "46%",
+            "benchmarkLabel": {
+              "ru": "среднее по Африке ниже Сахары",
+              "en": "Sub-Saharan Africa average",
+              "fr": "moyenne de l'Afrique subsaharienne"
+            }
+          },
+          {
+            "label": {
+              "ru": "высшим образованием",
+              "en": "tertiary education",
+              "fr": "dans le supérieur"
+            },
+            "value": "21 %",
+            "year": {
+              "ru": "2024 г.",
+              "en": "2024",
+              "fr": "2024"
+            },
+            "benchmark": "9,3%",
+            "benchmarkLabel": {
+              "ru": "среднее по Африке ниже Сахары в 2021 г.",
+              "en": "Sub-Saharan Africa average, 2021",
+              "fr": "moyenne de l'Afrique subsaharienne en 2021"
+            }
+          }
+        ],
+        "source": "",
+        "govSpend": {
+          "value": "3 % ВВП",
+          "label": {
+            "ru": "Гос. расходы на образование",
+            "en": "Public spending on education",
+            "fr": "Dépenses publiques d'éducation"
+          },
+          "year": {
+            "ru": "2022 г.",
+            "en": "2022",
+            "fr": "2022"
+          },
+          "benchmark": "3,1%",
+          "benchmarkLabel": {
+            "ru": "среднее по Африке ниже Сахары в 2021 г.",
+            "en": "Sub-Saharan Africa average, 2021",
+            "fr": "moyenne de l'Afrique subsaharienne en 2021"
+          }
+        }
+      }
+    },
+    {
+      "type": "pop",
+      "x": 7.0516,
+      "y": 5.1524,
+      "w": 2.0033,
+      "h": 1.6291,
+      "props": {
+        "title": {
+          "ru": "Население",
+          "en": "Population",
+          "fr": "Population"
+        },
+        "subtitle": {
+          "ru": "Население продолжит расти",
+          "en": "Population will keep growing",
+          "fr": "La population va encore croître"
+        },
+        "series": [
+          {
+            "key": "under15",
+            "name": {
+              "ru": "Люди до 15 лет",
+              "en": "Under 15",
+              "fr": "Moins de 15 ans"
+            },
+            "color": "#4190CB",
+            "showLabel": true
+          },
+          {
+            "key": "mid",
+            "name": {
+              "ru": "Люди в возрасте 15-59 лет",
+              "en": "Aged 15–59",
+              "fr": "15–59 ans"
+            },
+            "color": "#80B5DC",
+            "showLabel": true
+          },
+          {
+            "key": "over60",
+            "name": {
+              "ru": "Люди старше 60 лет",
+              "en": "Over 60",
+              "fr": "60 ans et plus"
+            },
+            "color": "#C0DAEE",
+            "showLabel": false
+          }
+        ],
+        "years": [
+          {
+            "year": "2000",
+            "under15": 8.30022,
+            "mid": 10.35062,
+            "over60": 0.98625,
+            "medianAge": 17.31
+          },
+          {
+            "year": "2025",
+            "under15": 12.42316,
+            "mid": 20.45039,
+            "over60": 2.19073,
+            "medianAge": 21.35
+          },
+          {
+            "year": "2050",
+            "under15": 14.29938,
+            "mid": 30.64482,
+            "over60": 5.60885,
+            "medianAge": 26.97
+          }
+        ],
+        "medianName": {
+          "ru": "Медианный возраст, лет (пр. ось)",
+          "en": "Median age, years (rhs)",
+          "fr": "Âge médian, ans (axe de droite)"
+        },
+        "medianColor": "#000000",
+        "yMax": 60,
+        "yTicks": [
+          0,
+          20,
+          40,
+          60
+        ],
+        "ageMax": 45,
+        "ageTicks": [
+          0,
+          10,
+          20,
+          30,
+          40
+        ],
+        "yUnit": {
+          "ru": "млн чел.",
+          "en": "mn",
+          "fr": "M hab."
+        },
+        "ageUnit": {
+          "ru": "лет",
+          "en": "years",
+          "fr": "ans"
+        },
+        "source": {
+          "ru": "Источник: ООН. World Population Prospects, 2024",
+          "en": "Source: UN, World Population Prospects 2024",
+          "fr": "Source : ONU, World Population Prospects 2024"
+        }
+      }
+    }
+  ]
+}

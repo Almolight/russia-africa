@@ -1,3 +1,6 @@
+import { findCatalog } from './countryCatalog'
+
+/** ISO fallback for legacy /flags/{iso}.png (gallery / deck-only). */
 export const ISO: Record<string, string> = {
   burundi: 'bi',
   gabon: 'ga',
@@ -21,6 +24,8 @@ export const ISO: Record<string, string> = {
 }
 
 export function flagSrc(id: string) {
+  const cat = findCatalog(id)
+  if (cat?.flag) return cat.flag
   const iso = ISO[id]
   return iso ? `/flags/${iso}.png` : ''
 }

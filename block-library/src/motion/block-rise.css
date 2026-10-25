@@ -17,7 +17,8 @@
   transition-delay: calc(var(--block-rise-i, 0) * var(--block-rise-stagger));
 }
 
-.stage.is-revealed .stage-block.t-block-rise {
+.stage.is-revealed .stage-block.t-block-rise,
+.ra-lanes.is-revealed .stage-block.t-block-rise {
   opacity: 1;
   transform: translateY(0);
   pointer-events: auto;

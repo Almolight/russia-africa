@@ -43,16 +43,16 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* pop_title: 9pt bold, insets 12×6 */
+/* Как .edu__title — общий ряд заголовков Образование | Население */
 .pop__title {
   left: 0;
   top: 0;
-  width: 359px;
+  width: 100%;
   height: 42px;
-  padding: 6px 12px 0;
+  padding: 6px 0 0 12px;
   font-size: 24px;
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 0.97;
 }
 
 /* pop_subtitle: 6pt bold */
@@ -164,6 +164,53 @@
   margin: -3.5px 0 0 -3.5px;
   border-radius: 50%;
   background: currentColor;
+}
+
+/* Узкая группа (~385×313, страны с картой): график на всю ширину, легенда внутри справа. */
+.pop--narrow {
+  width: 100%;
+  height: 100%;
+}
+
+.pop--narrow .pop__title {
+  height: 36px;
+}
+
+.pop--narrow .pop__sub {
+  top: 32px;
+  width: 70%;
+  height: 30px;
+}
+
+.pop--narrow .pop__unit {
+  top: 62px;
+}
+
+.pop--narrow .pop__unit--mln {
+  left: 8px;
+}
+
+.pop--narrow .pop__legend {
+  padding: 2px 0 2px 8px;
+  font-size: 13px;
+}
+
+.pop--narrow .pop__legend li {
+  white-space: normal;
+  align-items: flex-start;
+}
+
+.pop--narrow .pop__swatch,
+.pop--narrow .pop__line-key {
+  width: 36px;
+  margin-top: 2px;
+}
+
+.pop--narrow .pop__source {
+  top: auto;
+  bottom: 0;
+  width: 100%;
+  height: 28px;
 }
 
 /* pop_source: 5pt italic */

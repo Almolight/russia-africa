@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Россия–Африка 2026 — тач-панель</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#06162A;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+#app{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;transform-origin:50% 50%;font-family:'Montserrat',Arial,sans-serif;background:#EEF2F7;color:#0E2A47}
+.ra-noanim,.ra-noanim *{animation:none !important}
+#ov,#toast{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none}
+#ov>*,#toast>*{pointer-events:auto}
+</style>
+</head>
+<body>
+<div id="app" class="ra">
+  <div id="scr"></div>
+  <div id="ov"></div>
+  <div id="toast"></div>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

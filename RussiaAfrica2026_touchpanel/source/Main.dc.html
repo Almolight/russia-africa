@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Россия–Африка 2026 — тач-панель</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#1560BD}a:hover{color:#0E3F7A}
+.ra *{box-sizing:border-box}
+.ra button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ra-screen{position:absolute;left:0;top:0;width:1920px;height:1080px;animation:raFade .3s ease-out}
+@keyframes raFade{from{opacity:0}to{opacity:1}}
+@keyframes raRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes raUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes raWipe{0%{opacity:0;clip-path:inset(0 100% 0 0)}15%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes raGrow{0%{opacity:0;clip-path:inset(100% 0 0 0)}20%{opacity:1}100%{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes raLine{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes raKen{from{transform:scale(1.09)}to{transform:scale(1)}}
+@keyframes raSlideL{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes raPop{0%{opacity:0;transform:translate(-50%,16px)}100%{opacity:1;transform:translate(-50%,0)}}
+.ra-blue{background:linear-gradient(105deg,#1560BD 0%,#0C86D3 100%)}
+.ra-shardtop{position:absolute;right:0;top:0;width:300px;height:auto;display:block;transform:scaleY(-1);pointer-events:none}
+.ra-shardbot{position:absolute;right:0;bottom:0;width:820px;height:auto;display:block;pointer-events:none}
+.ra-langs.solid{background:#0E3F7A;border-color:rgba(255,255,255,.4)}
+.ra-grid{position:absolute;z-index:1;left:64px;right:64px;top:150px;height:818px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));gap:6px}
+.ra-plq{background:#fff;border:0;border-radius:10px;padding:0 16px 0 14px;display:flex;flex-direction:row;align-items:center;gap:14px;text-align:left;box-shadow:0 2px 0 rgba(6,38,84,.22);transition:transform .08s,background .12s;animation:raUp .45s cubic-bezier(.2,.7,.2,1) both;min-width:0}
+.ra-plq:active{transform:scale(.97);background:#DCEBFA}
+.ra-fl{width:54px;height:38px;flex:none;display:flex;align-items:center;justify-content:center}
+.ra-fl img{max-width:54px;max-height:36px;width:auto;height:auto;display:block;box-shadow:0 0 0 1px rgba(14,42,71,.16)}
+.ra-plq span.nm{font-size:19px;line-height:1.16;font-weight:700;color:#0E2A47;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ra-langs{display:flex;background:rgba(255,255,255,.12);border-radius:34px;padding:4px;border:1px solid rgba(255,255,255,.3);flex:none}
+.ra-lang{height:56px;min-width:64px;padding:0 14px;border:0;border-radius:28px;background:transparent;color:#fff;font-size:19px;font-weight:700;letter-spacing:.04em}
+.ra-lang:active{background:rgba(255,255,255,.2)}
+.ra-lang.on{background:#fff;color:#0E3F7A}
+.ra-bar{position:absolute;left:0;top:984px;width:1920px;height:96px;display:flex;align-items:center;gap:16px;padding:8px 32px 0;z-index:8}
+.ra-band{position:absolute;left:0;top:0;width:1920px;height:8px;object-fit:cover;object-position:50% 50%;display:block;pointer-events:none}
+.ra-barlogo{height:26px;width:auto;display:block}
+.ra-vdiv{width:1px;height:48px;background:rgba(255,255,255,.35);margin:0 14px}
+.ra-hint{font-size:19px;font-weight:600;color:rgba(255,255,255,.9)}
+.ra-sel{height:72px;display:flex;align-items:center;gap:16px;padding:0 14px 0 16px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;min-width:420px}
+.ra-sel:active,.ra-sel[aria-expanded="true"]{background:rgba(255,255,255,.26)}
+.ra-selflag{height:40px;width:auto;display:block;box-shadow:0 0 0 1px rgba(255,255,255,.55)}
+.ra-selname{font-size:28px;font-weight:800;text-transform:uppercase;flex:1;text-align:left;white-space:nowrap}
+.ra-chev{width:40px;height:40px;border-radius:20px;background:#fff;color:#0E3F7A;display:flex;align-items:center;justify-content:center;flex:none}
+.ra-search{position:relative;width:360px;height:64px;flex:none}
+.ra-search input{width:100%;height:64px;border-radius:32px;border:0;padding:0 60px 0 60px;font:500 20px 'Montserrat',Arial,sans-serif;color:#0E2A47;background:#fff;outline:none}
+.ra-search input:focus{box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.ra-search input::placeholder{color:#5B6B7F}
+.ra-sicon{position:absolute;left:22px;top:20px;color:#0E3F7A;pointer-events:none;display:block}
+.ra-sclr{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:22px;border:0;background:#EEF2F7;color:#0E2A47;display:flex;align-items:center;justify-content:center}
+.ra-home{height:64px;display:flex;align-items:center;gap:10px;padding:0 22px 0 18px;border-radius:32px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:19px;font-weight:700;flex:none}
+.ra-home:active{background:rgba(255,255,255,.26)}
+.ra-cbody{position:absolute;left:0;top:0;width:1920px;height:984px;display:flex}
+.ra-stage{position:relative;width:1500px;height:984px;background:#FFFFFF;overflow:hidden}
+.ra-ctitle{position:absolute;left:40px;top:38px;display:flex;align-items:center;gap:20px;animation:raRise .5s cubic-bezier(.2,.7,.2,1) both}
+.ra-ctitle img{height:52px;width:auto;display:block;box-shadow:0 0 0 1px rgba(14,42,71,.16)}
+.ra-ctitle h1{margin:0;font-size:46px;line-height:1;font-weight:800;text-transform:uppercase;color:#173A56;letter-spacing:.01em}
+.ra-sep{position:absolute;height:2px;background:#173A56;transform-origin:0 50%;animation:raLine .7s cubic-bezier(.4,0,.2,1) both}
+.ra-sep::before,.ra-sep::after{content:"";position:absolute;top:-3px;width:8px;height:8px;background:#173A56;transform:rotate(45deg)}
+.ra-sep::before{left:-4px}
+.ra-sep::after{right:-4px}
+.ra-blk{position:absolute;overflow:hidden}
+.ra-blk img{position:absolute;display:block;max-width:none;height:auto}
+.ra-blk.wipe{animation:raWipe 1s cubic-bezier(.33,.7,.2,1) both}
+.ra-blk.grow{animation:raGrow .95s cubic-bezier(.33,.7,.2,1) both}
+.ra-blk.rise{animation:raRise .6s cubic-bezier(.2,.7,.2,1) both}
+.ra-blk.line{animation:raWipe .7s ease-out both}
+.ra-blk.photo{animation:raFade .9s ease-out both}
+.ra-blk.photo img{transform-origin:40% 40%;animation:raKen 7s cubic-bezier(.2,.6,.2,1) both}
+.ra-nodata{position:absolute;left:0;top:0;width:1500px;height:984px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;background:#EEF2F7}
+.ra-nodata img{height:140px;width:auto;display:block;box-shadow:0 0 0 1px rgba(14,42,71,.14)}
+.ra-nodata h2{margin:0;font-size:56px;font-weight:800;text-transform:uppercase;color:#0E2A47}
+.ra-nodata p{margin:0;font-size:24px;color:#4A5B70}
+.ra-dirs{position:relative;width:420px;height:984px;background:#0E2A47;padding:32px 28px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.ra-dirlabel{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8FC1F0}
+.ra-dirhint{font-size:18px;color:#C9DAEC;margin-top:6px}
+.ra-dir{position:relative;z-index:1;display:flex;flex-direction:column;border:0;padding:0;border-radius:12px;overflow:hidden;background:#173E66;color:#fff;text-align:left;box-shadow:0 0 0 1px rgba(143,193,240,.2);transition:transform .08s,background .12s;animation:raSlideL .55s cubic-bezier(.2,.7,.2,1) both}
+.ra-dir:active{transform:scale(.98);background:#1E5590}
+.ra-dimg{display:block;height:124px;width:100%;overflow:hidden}
+.ra-dimg img{width:100%;height:100%;object-fit:cover;display:block}
+.ra-dtxt{display:flex;align-items:center;gap:14px;padding:16px 16px 16px 18px;min-height:100px}
+.ra-dlab{flex:1;display:flex;align-items:baseline;gap:12px;min-width:0}
+.ra-dnum{font-size:15px;font-weight:800;color:#8FC1F0;flex:none}
+.ra-dtitle{flex:1;font-size:19px;line-height:1.22;font-weight:700;text-transform:uppercase}
+.ra-darr{width:44px;height:44px;flex:none;border-radius:22px;background:#fff;color:#0E3F7A;display:flex;align-items:center;justify-content:center}
+.ra-dirnone{font-size:20px;line-height:1.4;color:#C9DAEC;margin:0}
+.ra-dirshard{position:absolute;right:0;bottom:0;width:240px;height:auto;display:block;pointer-events:none;z-index:0}
+.ra-scrim{position:absolute;left:0;top:0;width:1920px;height:984px;border:0;padding:0;background:rgba(6,22,42,.5);z-index:6;animation:raFade .2s ease-out}
+.ra-dd{position:absolute;bottom:108px;left:32px;width:1260px;background:#fff;border-radius:16px;box-shadow:0 -12px 60px rgba(6,22,42,.35);padding:20px 20px 24px;z-index:7;animation:raUp .22s ease-out}
+.ra-ddhead{display:flex;align-items:baseline;gap:12px;padding:4px 10px 14px;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#1560BD}
+.ra-ddgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(14,52px);gap:2px 8px}
+.ra-ddi{display:flex;align-items:center;gap:12px;height:52px;padding:0 12px;border:0;border-radius:8px;background:transparent;color:#0E2A47;font-size:18px;font-weight:600;text-align:left;min-width:0}
+.ra-ddi .ra-fl{width:40px;height:28px}
+.ra-ddi .ra-fl img{max-width:40px;max-height:26px}
+.ra-ddi span.nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ra-ddi:active{background:#DCEBFA}
+.ra-ddi.on{background:#1560BD;color:#fff;font-weight:700}
+.ra-kbp{position:absolute;bottom:108px;right:32px;width:900px;background:#fff;border-radius:16px;box-shadow:0 -12px 60px rgba(6,22,42,.35);padding:20px;z-index:7;display:flex;flex-direction:column;gap:16px;animation:raUp .22s ease-out}
+.ra-res{min-height:248px}
+.ra-reshint{margin:0;padding:8px 6px;font-size:19px;color:#4A5B70}
+.ra-resgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ra-resi{height:56px;display:flex;align-items:center;gap:12px;padding:0 14px;border:0;border-radius:10px;background:#EEF2F7;color:#0E2A47;font-size:19px;font-weight:700;text-align:left}
+.ra-resi .ra-fl{width:44px;height:30px}
+.ra-resi .ra-fl img{max-width:44px;max-height:28px}
+.ra-resi span.nm{flex:1}
+.ra-resi:active{background:#DCEBFA}
+.ra-kb{display:flex;flex-direction:column;gap:8px;background:#E4EAF1;border-radius:12px;padding:12px}
+.ra-kbrow{display:flex;gap:8px;justify-content:center}
+.ra-key{height:64px;flex:0 0 66px;border:0;border-radius:10px;background:#fff;color:#0E2A47;font-size:24px;font-weight:600;box-shadow:0 2px 0 rgba(14,42,71,.18);display:flex;align-items:center;justify-content:center}
+.ra-key:active{background:#CFE2F7;transform:translateY(1px)}
+.ra-key.fn{flex:0 0 150px;font-size:17px;font-weight:700}
+.ra-key.space{flex:1 1 auto;font-size:17px;font-weight:600;color:#4A5B70}
+.ra-key.done{flex:0 0 150px;background:#1560BD;color:#fff;font-size:17px;font-weight:700}
+.ra-tbody{position:absolute;left:0;top:0;width:1920px;height:984px;background:#FFFFFF;overflow:hidden}
+.ra-tl{position:absolute;left:0;top:0;height:984px;overflow:hidden}
+.ra-strip{position:absolute;top:0;width:14px;height:984px;object-fit:cover;display:block;animation:raGrow 1s cubic-bezier(.4,0,.2,1) both;animation-direction:normal}
+.ra-back{height:68px;display:flex;align-items:center;gap:14px;padding:0 9px 0 20px;border:0;border-radius:34px;background:#fff;color:#0E3F7A;font-size:21px;font-weight:800}
+.ra-back:active{background:#DCEBFA}
+.ra-backchip{display:flex;align-items:center;gap:10px;height:50px;padding:0 18px 0 12px;border-radius:25px;background:#EEF2F7;color:#0E2A47;font-size:19px;font-weight:700;text-transform:uppercase}
+.ra-backchip img{height:26px;width:auto;display:block;box-shadow:0 0 0 1px rgba(14,42,71,.14)}
+.ra-toast{position:absolute;left:960px;bottom:120px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:20px;padding:12px 12px 12px 28px;border-radius:40px;background:#0E2A47;color:#fff;font-size:20px;font-weight:600;box-shadow:0 12px 40px rgba(6,22,42,.4);animation:raPop .3s ease-out both}
+.ra-stay{height:56px;padding:0 26px;border:0;border-radius:28px;background:#fff;color:#0E3F7A;font-size:19px;font-weight:800}
+.ra-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){.ra *{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div class="ra" onPointerDown="{{touch}}" style="width: 1920px; height: 1080px; position: relative; overflow: hidden; font-family: 'Montserrat', Arial, sans-serif; background: #EEF2F7; color: #0E2A47">
+
+<sc-if value="{{isStart}}" hint-placeholder-val="{{true}}">
+<div class="ra-screen ra-blue">
+  <sc-if value="{{cornerTop}}" hint-placeholder-val="{{false}}"><img class="ra-shardtop" src="/_blob/268e4e7e02d53d3f0f5f82f1da73be0f" alt="" aria-hidden="true"></sc-if>
+  <sc-if value="{{cornerBottom}}" hint-placeholder-val="{{true}}"><img class="ra-shardbot" src="/_blob/268e4e7e02d53d3f0f5f82f1da73be0f" alt="" aria-hidden="true"></sc-if>
+  <img src="/_blob/4dd783663a72456cea180029f40b4297" alt="Россия — Африка. Москва 2026, 28–29 октября" style="position: absolute; left: 64px; top: 52px; height: 52px; width: auto; display: block">
+  <h1 class="ra-sr">{{t.choose}}</h1>
+  <div class="ra-grid">
+    <sc-for list="{{countries}}" as="c" hint-placeholder-count="54"><button class="ra-plq" style="animation-delay: {{c.d}}ms" onClick="{{c.pick}}"><span class="ra-fl"><img src="{{c.flag}}" alt=""></span><span class="nm">{{c.name}}</span></button></sc-for>
+  </div>
+  <footer class="ra-bar" style="top: 968px; height: 112px; padding: 0 64px">
+    <span class="ra-hint">{{t.startHint}}</span>
+    <span style="flex: 1"></span>
+    <div class="{{startLangsCls}}" role="group" aria-label="Язык / Language / Langue">
+      <sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button class="{{l.cls}}" aria-pressed="{{l.pressed}}" onClick="{{l.pick}}">{{l.label}}</button></sc-for>
+    </div>
+  </footer>
+</div>
+</sc-if>
+
+<sc-if value="{{isCountry}}" hint-placeholder-val="{{false}}">
+<div class="ra-screen" style="background: #FFFFFF">
+  <sc-if value="{{stageA}}" hint-placeholder-val="{{true}}">
+  <main class="ra-cbody">
+    <div class="ra-stage">
+      <sc-if value="{{hasSlide}}" hint-placeholder-val="{{true}}">
+        <div class="ra-ctitle"><img src="{{cur.flag}}" alt=""><h1>{{cur.name}}</h1></div>
+        <sc-for list="{{seps}}" as="sp" hint-placeholder-count="4"><div class="ra-sep" style="left: 40px; top: {{sp.y}}px; width: 1410px; animation-delay: {{sp.d}}ms"></div></sc-for>
+        <sc-for list="{{cBlocks}}" as="b" hint-placeholder-count="9"><div class="ra-blk wipe" style="left: {{b.x}}px; top: {{b.y}}px; width: {{b.w}}px; height: {{b.h}}px; animation-delay: {{b.d}}ms"><img src="{{b.src}}" alt="" style="left: -{{b.ix}}px; top: -{{b.iy}}px; width: 1410px"></div></sc-for>
+      </sc-if>
+      <sc-if value="{{noSlide}}" hint-placeholder-val="{{false}}">
+        <div class="ra-nodata"><img src="{{cur.flag}}" alt=""><h2>{{cur.name}}</h2><p>{{t.soon}}</p></div>
+      </sc-if>
+    </div>
+    <aside class="ra-dirs">
+      <div>
+        <div class="ra-dirlabel">{{t.dirs}}</div>
+        <div class="ra-dirhint">{{t.dirsHint}}</div>
+      </div>
+      <sc-for list="{{dirs}}" as="d" hint-placeholder-count="3">
+        <button class="ra-dir" style="animation-delay: {{d.d}}ms" onClick="{{d.open}}">
+          <span class="ra-dimg"><img src="{{d.thumb}}" alt=""></span>
+          <span class="ra-dtxt">
+            <span class="ra-dlab"><span class="ra-dnum">{{d.n}}</span><span class="ra-dtitle">{{d.title}}</span></span>
+            <span class="ra-darr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          </span>
+        </button>
+      </sc-for>
+      <sc-if value="{{noSlide}}" hint-placeholder-val="{{false}}"><p class="ra-dirnone">{{t.soonDirs}}</p></sc-if>
+      <img class="ra-dirshard" src="/_blob/268e4e7e02d53d3f0f5f82f1da73be0f" alt="" aria-hidden="true">
+    </aside>
+  </main>
+  </sc-if>
+  <sc-if value="{{stageB}}" hint-placeholder-val="{{false}}">
+  <main class="ra-cbody">
+    <div class="ra-stage">
+      <sc-if value="{{hasSlide}}" hint-placeholder-val="{{true}}">
+        <div class="ra-ctitle"><img src="{{cur.flag}}" alt=""><h1>{{cur.name}}</h1></div>
+        <sc-for list="{{seps}}" as="sp" hint-placeholder-count="4"><div class="ra-sep" style="left: 40px; top: {{sp.y}}px; width: 1410px; animation-delay: {{sp.d}}ms"></div></sc-for>
+        <sc-for list="{{cBlocks}}" as="b" hint-placeholder-count="9"><div class="ra-blk wipe" style="left: {{b.x}}px; top: {{b.y}}px; width: {{b.w}}px; height: {{b.h}}px; animation-delay: {{b.d}}ms"><img src="{{b.src}}" alt="" style="left: -{{b.ix}}px; top: -{{b.iy}}px; width: 1410px"></div></sc-for>
+      </sc-if>
+      <sc-if value="{{noSlide}}" hint-placeholder-val="{{false}}">
+        <div class="ra-nodata"><img src="{{cur.flag}}" alt=""><h2>{{cur.name}}</h2><p>{{t.soon}}</p></div>
+      </sc-if>
+    </div>
+    <aside class="ra-dirs">
+      <div>
+        <div class="ra-dirlabel">{{t.dirs}}</div>
+        <div class="ra-dirhint">{{t.dirsHint}}</div>
+      </div>
+      <sc-for list="{{dirs}}" as="d" hint-placeholder-count="3">
+        <button class="ra-dir" style="animation-delay: {{d.d}}ms" onClick="{{d.open}}">
+          <span class="ra-dimg"><img src="{{d.thumb}}" alt=""></span>
+          <span class="ra-dtxt">
+            <span class="ra-dlab"><span class="ra-dnum">{{d.n}}</span><span class="ra-dtitle">{{d.title}}</span></span>
+            <span class="ra-darr"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></span>
+          </span>
+        </button>
+      </sc-for>
+      <sc-if value="{{noSlide}}" hint-placeholder-val="{{false}}"><p class="ra-dirnone">{{t.soonDirs}}</p></sc-if>
+      <img class="ra-dirshard" src="/_blob/268e4e7e02d53d3f0f5f82f1da73be0f" alt="" aria-hidden="true">
+    </aside>
+  </main>
+  </sc-if>
+
+  <sc-if value="{{ddOpen}}" hint-placeholder-val="{{false}}">
+    <button class="ra-scrim" aria-label="{{t.close}}" onClick="{{closeAll}}"></button>
+    <div class="ra-dd" role="dialog" aria-label="{{t.all}}">
+      <div class="ra-ddhead"><span>{{t.all}}</span><span style="color: #4A5B70">{{total}}</span></div>
+      <div class="ra-ddgrid">
+        <sc-for list="{{countries}}" as="c" hint-placeholder-count="54"><button class="{{c.cls}}" onClick="{{c.pick}}"><span class="ra-fl"><img src="{{c.flag}}" alt=""></span><span class="nm">{{c.name}}</span></button></sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{kbOpen}}" hint-placeholder-val="{{false}}">
+    <button class="ra-scrim" aria-label="{{t.close}}" onClick="{{closeAll}}"></button>
+    <div class="ra-kbp" role="dialog" aria-label="{{t.search}}">
+      <div class="ra-res">
+        <sc-if value="{{emptyQ}}" hint-placeholder-val="{{true}}"><p class="ra-reshint">{{t.typeHint}}</p></sc-if>
+        <sc-if value="{{noResults}}" hint-placeholder-val="{{false}}"><p class="ra-reshint">{{t.notFound}}</p></sc-if>
+        <div class="ra-resgrid">
+          <sc-for list="{{results}}" as="r" hint-placeholder-count="4"><button class="ra-resi" onClick="{{r.pick}}"><span class="ra-fl"><img src="{{r.flag}}" alt=""></span><span class="nm">{{r.name}}</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m13 6 6 6-6 6"></path></svg></button></sc-for>
+        </div>
+      </div>
+      <div class="ra-kb">
+        <sc-for list="{{keyRows}}" as="row" hint-placeholder-count="3"><div class="ra-kbrow"><sc-for list="{{row.keys}}" as="k" hint-placeholder-count="10"><button class="ra-key" onClick="{{k.press}}">{{k.ch}}</button></sc-for></div></sc-for>
+        <div class="ra-kbrow">
+          <button class="ra-key fn" onClick="{{clearQ}}">{{t.clear}}</button>
+          <button class="ra-key space" onClick="{{space}}">{{t.space}}</button>
+          <button class="ra-key fn" aria-label="Backspace" onClick="{{bksp}}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H8l-6 7 6 7h13z"></path><path d="m11 9 6 6m0-6-6 6"></path></svg></button>
+          <button class="ra-key done" onClick="{{closeAll}}">{{t.close}}</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <footer class="ra-bar ra-blue">
+    <img class="ra-band" src="/_blob/23bfe14fd01e5b2014f6393957147408" alt="" aria-hidden="true">
+    <button class="ra-home" onClick="{{goHome}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M10 21v-6h4v6"></path></svg>{{t.home}}</button>
+    <button class="ra-sel" aria-expanded="{{ddExp}}" aria-haspopup="dialog" onClick="{{toggleDd}}">
+      <img class="ra-selflag" src="{{cur.flag}}" alt="">
+      <span class="ra-selname">{{cur.name}}</span>
+      <span class="ra-chev"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"></path></svg></span>
+    </button>
+    <span style="flex: 1"></span>
+    <div class="ra-langs" role="group" aria-label="Язык / Language / Langue">
+      <sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button class="{{l.cls}}" aria-pressed="{{l.pressed}}" onClick="{{l.pick}}">{{l.label}}</button></sc-for>
+    </div>
+    <span class="ra-vdiv" aria-hidden="true"></span>
+    <img class="ra-barlogo" src="/_blob/4dd783663a72456cea180029f40b4297" alt="Россия — Африка. Москва 2026">
+  </footer>
+</div>
+</sc-if>
+
+<sc-if value="{{isTheme}}" hint-placeholder-val="{{false}}">
+<div class="ra-screen" style="background: #FFFFFF">
+  <main class="ra-tbody">
+    <h1 class="ra-sr">{{themeTitle}}</h1>
+    <div class="ra-tl" style="width: {{tLw}}px; background: {{tBg}}">
+      <sc-for list="{{tL}}" as="b" hint-placeholder-count="6"><div class="{{b.cls}}" style="left: {{b.x}}px; top: {{b.y}}px; width: {{b.w}}px; height: {{b.h}}px; animation-delay: {{b.d}}ms"><img src="{{b.src}}" alt="" style="left: -{{b.ix}}px; top: -{{b.iy}}px; width: {{b.iw}}px"></div></sc-for>
+    </div>
+    <img class="ra-strip" src="/_blob/216339c5243574ea08b95c5dd2c28570" alt="" aria-hidden="true" style="left: {{tLw}}px">
+    <sc-for list="{{tR}}" as="b" hint-placeholder-count="12"><div class="{{b.cls}}" style="left: {{b.x}}px; top: {{b.y}}px; width: {{b.w}}px; height: {{b.h}}px; animation-delay: {{b.d}}ms"><img src="{{b.src}}" alt="" style="left: -{{b.ix}}px; top: -{{b.iy}}px; width: {{b.iw}}px"></div></sc-for>
+  </main>
+  <footer class="ra-bar ra-blue">
+    <img class="ra-band" src="/_blob/23bfe14fd01e5b2014f6393957147408" alt="" aria-hidden="true">
+    <button class="ra-home" onClick="{{goHome}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V21h14V9.5"></path><path d="M10 21v-6h4v6"></path></svg>{{t.home}}</button>
+    <button class="ra-back" onClick="{{backToCountry}}">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="m11 18-6-6 6-6"></path></svg>
+      <span>{{t.back}}</span>
+      <span class="ra-backchip"><img src="{{cur.flag}}" alt=""><span>{{cur.name}}</span></span>
+    </button>
+    <span style="flex: 1"></span>
+    <div class="ra-langs" role="group" aria-label="Язык / Language / Langue">
+      <sc-for list="{{langs}}" as="l" hint-placeholder-count="3"><button class="{{l.cls}}" aria-pressed="{{l.pressed}}" onClick="{{l.pick}}">{{l.label}}</button></sc-for>
+    </div>
+    <span class="ra-vdiv" aria-hidden="true"></span>
+    <img class="ra-barlogo" src="/_blob/4dd783663a72456cea180029f40b4297" alt="Россия — Африка. Москва 2026">
+  </footer>
+</div>
+</sc-if>
+
+<sc-if value="{{showWarn}}" hint-placeholder-val="{{false}}">
+  <div class="ra-toast" role="status"><span>{{t.idle}} {{warn}} {{t.sec}}</span><button class="ra-stay" onClick="{{stay}}">{{t.stay}}</button></div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startScreen":{"editor":"enum","options":["start","country","theme"],"default":"start","section":"Состояние"},"startLang":{"editor":"enum","options":["ru","en","fr"],"default":"ru","section":"Состояние"},"startCountry":{"editor":"int","min":0,"max":53,"default":5,"section":"Состояние"},"startTheme":{"editor":"int","min":1,"max":7,"default":1,"section":"Состояние"},"startPanel":{"editor":"enum","options":["none","dropdown"],"default":"none","section":"Состояние"},"startQuery":{"editor":"text","default":"","section":"Состояние"},"corner":{"editor":"enum","options":["top","bottom"],"default":"bottom","section":"Оформление"},"idleSeconds":{"editor":"int","min":0,"max":600,"default":60,"section":"Поведение"},"$preview":{"width":1920,"height":1080}}'>
+const B = '/_blob/';
+const C = [
+{"ru":"Алжир","en":"Algeria","fr":"Algérie","f":"063df8da1c350068693e52930e10b209"},
+{"ru":"Ангола","en":"Angola","fr":"Angola","f":"b7873c04c142e031a49bd8ab74b2fb6c"},
+{"ru":"Бенин","en":"Benin","fr":"Bénin","f":"b1d249905d688c10d3ced0a0da9b6383"},
+{"ru":"Ботсвана","en":"Botswana","fr":"Botswana","f":"a50ada7f90481cabdd2cea9132cc0ff6"},
+{"ru":"Буркина-Фасо","en":"Burkina Faso","fr":"Burkina Faso","f":"f42eb0b75977867e93365faac85b80b2"},
+{"ru":"Бурунди","en":"Burundi","fr":"Burundi","f":"b90904add4ec03fbfaee9dee011bf87f","s":"dd0b888745e5cb34054e5826290e1714","d":[1,2,7]},
+{"ru":"Габон","en":"Gabon","fr":"Gabon","f":"4df6f8de2a64a7d4966c45c8a97599a2","s":"fc90eed6940e6fe7ae3ed7396749fe33","d":[2,7,4]},
+{"ru":"Гамбия","en":"The Gambia","fr":"Gambie","f":"1fd2c6202d241a49a7362063901fc276"},
+{"ru":"Гана","en":"Ghana","fr":"Ghana","f":"03e9b874535caade14a9fc4b5c4d3974"},
+{"ru":"Гвинея","en":"Guinea","fr":"Guinée","f":"dd54da890779d404dd029579da7d9ee5"},
+{"ru":"Гвинея-Бисау","en":"Guinea-Bissau","fr":"Guinée-Bissau","f":"092139d0d91c1af5b9309be924d605e7"},
+{"ru":"Джибути","en":"Djibouti","fr":"Djibouti","f":"49472315a32ce98edf9949398ca6eef9"},
+{"ru":"Египет","en":"Egypt","fr":"Egypte","f":"fa3754014efe0cf1cf6a026b5be4eb0a","s":"5f7141bbedee68a3f2aeea50b5fb865e","d":[1,2,3]},
+{"ru":"Замбия","en":"Zambia","fr":"Zambie","f":"f92dce226f5f53df1f20e79bddffabac"},
+{"ru":"Зимбабве","en":"Zimbabwe","fr":"Zimbabwe","f":"6be715f8a080305c8b200c66a5303fe4","s":"87a77f230830d44eaa5f1366f32f7751","d":[2,4,1]},
+{"ru":"Кабо-Верде","en":"Cabo Verde","fr":"Cabo Verde","f":"92ebc0baae6cdbe9981e84103f6a6e5b"},
+{"ru":"Камерун","en":"Cameroon","fr":"Cameroun","f":"63964241ac5ad127aa52b9c4d47bbcee"},
+{"ru":"Кения","en":"Kenya","fr":"Kenya","f":"b7523e5ec1cc19660584431f9ccd19cf","s":"51589081708b3e5dd3d2628ec608ac46","d":[1,3,7]},
+{"ru":"Коморские Острова","en":"Comoros","fr":"Comores","f":"3992d8f35e7515653a3e66e6237e5913","s":"006439efd1a8ce0d844969eef264b2f4","d":[2,7,6]},
+{"ru":"ДРК","en":"DRC","fr":"RDC","f":"3a18bb02a22103a21e1c82f8684a6d8a"},
+{"ru":"Конго","en":"Congo","fr":"Congo","f":"a0011c6678aa052fa7297780f86a2a6b"},
+{"ru":"Кот-д’Ивуар","en":"Côte d’Ivoire","fr":"Côte d’Ivoire","f":"ac8336f4995fd71a8715642130c5657a"},
+{"ru":"Лесото","en":"Lesotho","fr":"Lesotho","f":"1bacaa8e0e899c1fbce18d816b69565c"},
+{"ru":"Либерия","en":"Liberia","fr":"Libéria","f":"95144f39609164b93eab80228af1c2c5"},
+{"ru":"Ливия","en":"Libya","fr":"Libye","f":"951e71266a50fe35ac9f5070de8652fe"},
+{"ru":"Маврикий","en":"Mauritius","fr":"Maurice","f":"2be53e5c5d6dcc2f5aec7b286ce32421","s":"75cf107eae506a25e8ca1a460fee551d","d":[6,1,7]},
+{"ru":"Мавритания","en":"Mauritania","fr":"Mauritanie","f":"2675f7368c446947223c3258c0c8675d"},
+{"ru":"Мадагаскар","en":"Madagascar","fr":"Madagascar","f":"8ddaab867ddad785575304352a3c5c22"},
+{"ru":"Малави","en":"Malawi","fr":"Malawi","f":"fa34e30f1a291c0358059e0320ae9501","s":"258f6d923006794f43acb44d86f34006","d":[1,2,4]},
+{"ru":"Мали","en":"Mali","fr":"Mali","f":"49682652efb1cad6bef53d7dd1e4691b"},
+{"ru":"Марокко","en":"Morocco","fr":"Maroc","f":"4795100eb7c6ab6521bdeefa77ebcdf4","s":"ef07608f57448b3b2eb15816a499c726","d":[2,1,7]},
+{"ru":"Мозамбик","en":"Mozambique","fr":"Mozambique","f":"c0fd330256b5839d68f1b24c7a27cf47"},
+{"ru":"Намибия","en":"Namibia","fr":"Namibie","f":"b1ebaa49d8cdefde4285145760b40f6e"},
+{"ru":"Нигер","en":"Niger","fr":"Niger","f":"3a7eb40f1fc55d57c145fecd517e185b"},
+{"ru":"Нигерия","en":"Nigeria","fr":"Nigéria","f":"d95a0d5f735555a2d2c8b36db37ea0c5"},
+{"ru":"Руанда","en":"Rwanda","fr":"Rwanda","f":"0fb18e464cbb50bc9ff248535bb7aea1","s":"b8318deeed70d540d042c6e7ab32b45d","d":[2,7,5]},
+{"ru":"Сан-Томе и Принсипи","en":"São Tomé and Príncipe","fr":"Sao Tomé-et-Principe","f":"f2888132cc94791c7d19636281a5f6ea"},
+{"ru":"Сейшельские Острова","en":"Seychelles","fr":"Seychelles","f":"c9118f97be0e152e14cbef3d3850ef76","s":"383a244cf07d863ac3608357d0723e73","d":[6,1,5]},
+{"ru":"Сьерра-Леоне","en":"Sierra Leone","fr":"Sierra Leone","f":"fda90d0ae77d5b9cba63e6ace1179e57"},
+{"ru":"Сенегал","en":"Senegal","fr":"Sénégal","f":"cdd2503a8f3f2a311ef6a4639978784b"},
+{"ru":"Сомали","en":"Somalia","fr":"Somalie","f":"231e04570c7db410dc534b998bcbc239"},
+{"ru":"Судан","en":"Sudan","fr":"Soudan","f":"1e32a5b646ed50ef859e423a36e49378","s":"eea20e37c527e8a2f1071c0f31b2db22","d":[1,2,7]},
+{"ru":"Танзания","en":"Tanzania","fr":"Tanzanie","f":"c965baca2df58a68d032da045388d68e","s":"7d11c791bbe16a769b9b759321957834","d":[2,3,1]},
+{"ru":"Того","en":"Togo","fr":"Togo","f":"7ae2bf37a1f73a6ee9c483310199796d"},
+{"ru":"Тунис","en":"Tunisia","fr":"Tunisie","f":"1760c62f00037178065b5023826f0c6f"},
+{"ru":"Уганда","en":"Uganda","fr":"Ouganda","f":"8e99b77da2321d27a8c4b7876a866bf9"},
+{"ru":"ЦАР","en":"CAR","fr":"RCA","f":"358c8f1493822dd300a0ac6ad0e417e0"},
+{"ru":"Чад","en":"Chad","fr":"Tchad","f":"6a485c0cfd3cd619e422f27e49037889"},
+{"ru":"Экваториальная Гвинея","en":"Equatorial Guinea","fr":"Guinée Équatoriale","f":"1a2cec7e4e1a2823c9bf37942bda40eb","s":"6b51519c789602629a6e003810fdd793","d":[2,3,1]},
+{"ru":"Эритрея","en":"Eritrea","fr":"Érythrée","f":"56d592210d96e663b1eedbab14382247","s":"ee751e17a3d7afc8b86f3e33e4c874e5","d":[2,3,7]},
+{"ru":"Эсватини","en":"Eswatini","fr":"Eswatini","f":"57c6a96f96f46c94d42c0695f74b4c1f","s":"b503658cb374d6be7d5131123d3ea17d","d":[1,2,7]},
+{"ru":"Эфиопия","en":"Ethiopia","fr":"Éthiopie","f":"9968da7f8e337fcc407c35f35b472897","s":"3b368db6cb0efaca2c366db9c41589dc","d":[2,1,6]},
+{"ru":"ЮАР","en":"South Africa","fr":"Afrique du Sud","f":"45fa912e2a04b03b787c04fc563f5502","s":"35e8b298262545a277cb753a75fbbbc7","d":[2,3,1]},
+{"ru":"Южный Судан","en":"South Sudan","fr":"Soudan du Sud","f":"d2251353e746e4138695dc39daf1782e","s":"b362cb40f147bca86838eda756e9687d","d":[2,1,7]}
+];
+// country slides in deck order (block layouts below use the same numbering)
+const SN = ['dd0b888745e5cb34054e5826290e1714','fc90eed6940e6fe7ae3ed7396749fe33','5f7141bbedee68a3f2aeea50b5fb865e','87a77f230830d44eaa5f1366f32f7751','51589081708b3e5dd3d2628ec608ac46','006439efd1a8ce0d844969eef264b2f4','75cf107eae506a25e8ca1a460fee551d','258f6d923006794f43acb44d86f34006','ef07608f57448b3b2eb15816a499c726','b8318deeed70d540d042c6e7ab32b45d','383a244cf07d863ac3608357d0723e73','eea20e37c527e8a2f1071c0f31b2db22','7d11c791bbe16a769b9b759321957834','6b51519c789602629a6e003810fdd793','ee751e17a3d7afc8b86f3e33e4c874e5','b503658cb374d6be7d5131123d3ea17d','3b368db6cb0efaca2c366db9c41589dc','35e8b298262545a277cb753a75fbbbc7','b362cb40f147bca86838eda756e9687d'];
+// [x, y, w, h, imgOffsetX, imgOffsetY, row] — image shown at 1410px width
+const SEPY = [128, 403, 677, 952];
+const CB = {
+  1: [[43,131,439,271,3,16,0],[523,147,230,254,483,32,0],[771,181,133,198,731,66,0],[995,177,384,224,955,62,0],[43,405,859,271,3,290,1],[995,416,412,252,955,300,1],[43,680,442,271,3,565,2],[523,687,379,256,483,572,2],[995,687,440,256,955,572,2]],
+  2: [[43,131,859,271,3,16,0],[995,146,413,251,955,31,0],[43,405,442,271,3,290,1],[523,416,379,256,483,300,1],[995,416,440,256,955,300,1],[43,680,394,271,3,565,2],[524,687,372,250,484,572,2],[994,688,384,262,954,573,2]],
+  3: [[43,131,439,271,3,16,0],[523,147,231,254,483,32,0],[771,181,133,198,731,66,0],[995,177,384,224,955,62,0],[43,405,861,271,3,290,1],[995,416,413,252,955,300,1],[43,680,433,271,3,565,2],[524,688,321,242,484,573,2],[994,689,316,236,954,574,2]],
+  4: [[43,131,861,271,3,16,0],[995,146,413,251,955,31,0],[43,405,394,271,3,290,1],[524,416,372,250,484,300,1],[994,416,330,261,954,300,1],[43,680,439,271,3,565,2],[523,688,232,254,483,573,2],[771,722,133,199,731,607,2],[995,718,384,224,955,603,2]],
+  5: [[43,131,439,271,3,16,0],[523,147,231,254,483,32,0],[771,181,133,198,731,66,0],[995,177,384,224,955,62,0],[43,405,433,271,3,290,1],[524,416,342,242,484,301,1],[994,417,423,259,954,302,1],[43,680,442,271,3,565,2],[523,687,379,256,483,572,2],[995,687,440,256,955,572,2]],
+  6: [[43,131,859,271,3,16,0],[995,146,374,253,955,31,0],[43,405,442,271,3,290,1],[523,416,379,256,483,300,1],[995,416,440,256,955,300,1],[43,680,424,271,3,565,2],[524,688,390,245,484,573,2],[1032,709,403,235,992,594,2]],
+  7: [[43,131,390,271,3,16,0],[524,147,386,245,484,32,0],[976,167,402,235,936,52,0],[43,405,439,271,3,290,1],[523,416,236,254,483,301,1],[771,451,133,199,731,335,1],[995,446,384,224,955,331,1],[43,680,442,271,3,565,2],[523,687,379,256,483,572,2],[995,687,440,256,955,572,2]],
+  8: [[43,131,439,271,3,16,0],[523,147,230,254,483,32,0],[771,181,133,198,731,66,0],[995,177,384,224,955,62,0],[43,405,861,271,3,290,1],[995,416,412,252,955,300,1],[43,680,394,271,3,565,2],[524,687,254,250,484,572,2],[825,754,100,171,785,639,2],[994,687,335,263,954,572,2]],
+  9: [[43,131,861,271,3,16,0],[995,146,413,251,955,31,0],[43,405,439,271,3,290,1],[523,416,231,254,483,301,1],[771,451,133,199,731,335,1],[995,446,384,224,955,331,1],[43,680,450,271,3,565,2],[520,688,435,247,480,573,2],[994,687,379,256,954,572,2]],
+  10: [[43,131,859,271,3,16,0],[995,146,413,251,955,31,0],[43,405,442,271,3,290,1],[523,416,379,256,483,300,1],[995,416,440,256,955,300,1],[43,680,384,271,3,565,2],[515,686,920,259,475,571,2]],
+  11: [[43,131,422,271,3,16,0],[524,147,386,245,484,32,0],[976,167,402,235,936,52,0],[43,405,439,271,3,290,1],[523,416,236,254,483,301,1],[771,451,133,199,731,335,1],[995,446,384,224,955,331,1],[43,680,384,271,3,565,2],[515,686,920,259,475,571,2]],
+  12: [[43,131,439,271,3,16,0],[523,147,231,254,483,32,0],[771,181,133,198,731,66,0],[995,177,384,224,955,62,0],[43,405,859,271,3,290,1],[995,416,412,252,955,300,1],[43,680,442,271,3,565,2],[523,687,379,256,483,572,2],[995,687,440,256,955,572,2]],
+  13: [[43,131,861,271,3,16,0],[995,146,413,251,955,31,0],[43,405,431,271,3,290,1],[524,416,321,242,484,301,1],[994,417,330,236,954,302,1],[43,680,439,271,3,565,2],[523,688,234,254,483,573,2],[771,722,133,199,731,607,2],[995,718,384,224,955,603,2]],
+  14: [[43,131,921,271,3,16,0],[995,146,412,251,955,31,0],[43,405,331,271,3,290,1],[523,417,345,259,483,302,1],[986,416,428,258,946,301,1],[40,680,366,271,0,565,2],[519,688,375,255,479,573,2],[995,718,384,224,955,603,2]],
+  15: [[43,131,859,271,3,16,0],[995,146,412,251,955,31,0],[44,405,432,271,4,290,1],[524,416,321,242,484,301,1],[994,417,425,187,954,302,1],[43,680,442,271,3,565,2],[523,687,379,256,483,572,2],[995,687,440,256,955,572,2]],
+  16: [[43,131,439,271,3,16,0],[523,147,236,254,483,32,0],[771,181,133,198,731,66,0],[995,177,384,224,955,62,0],[43,405,859,271,3,290,1],[995,416,426,249,955,300,1],[43,680,442,271,3,565,2],[523,687,379,256,483,572,2],[995,687,440,256,955,572,2]],
+  17: [[43,131,861,271,3,16,0],[995,146,413,251,955,31,0],[43,405,439,271,3,290,1],[523,416,231,254,483,301,1],[771,451,133,199,731,335,1],[995,446,384,224,955,331,1],[43,680,390,271,3,565,2],[524,688,372,245,484,573,2],[976,709,402,235,936,594,2]],
+  18: [[43,131,861,271,3,16,0],[995,146,413,251,955,31,0],[43,405,431,271,3,290,1],[524,416,321,242,484,301,1],[994,417,316,259,954,302,1],[43,680,439,271,3,565,2],[523,688,234,254,483,573,2],[771,722,133,199,731,607,2],[995,718,384,224,955,603,2]],
+  19: [[43,131,861,271,3,16,0],[995,146,426,248,955,31,0],[43,405,439,271,3,290,1],[523,416,230,254,483,301,1],[771,451,133,199,731,335,1],[995,446,384,224,955,331,1],[43,680,442,271,3,565,2],[523,687,379,256,483,572,2],[995,687,440,256,955,572,2]]
+};
+// theme slides split into blocks: [x, y, w, h, imgOffsetX, imgOffsetY, delayMs, kind]; kind p=photo, k=left panel row, r=content, l=line
+const TL = {
+  1: { lw: 661, bg: '#163A54', iwL: 1749, iwR: 1885, L: [[0,0,661,499,0,0,0,"p"],[0,499,661,40,0,499,250,"k"],[0,539,661,56,0,539,380,"k"],[0,595,661,103,0,595,510,"k"],[0,698,661,121,0,698,640,"k"],[0,819,661,165,0,819,770,"k"]], R: [[770,40,968,37,754,87,200,"r"],[769,79,1015,64,753,127,255,"r"],[770,180,183,79,754,227,310,"r"],[1004,181,218,61,988,228,365,"r"],[1292,179,208,120,1277,226,420,"r"],[1573,180,220,100,1558,227,475,"r"],[767,306,1063,18,751,354,530,"l"],[770,331,179,63,754,379,585,"r"],[1004,330,240,119,988,378,640,"r"],[1292,332,237,118,1277,380,695,"r"],[1574,332,234,137,1559,380,750,"r"],[766,478,1064,16,751,525,805,"l"],[769,503,200,63,753,550,860,"r"],[1004,503,238,138,988,550,915,"r"],[1292,503,227,138,1277,550,970,"r"],[1573,503,235,119,1558,550,1025,"r"],[767,649,1063,16,751,697,1080,"l"],[770,675,179,43,754,722,1135,"r"],[1004,673,232,101,988,721,1190,"r"],[1292,673,236,82,1277,721,1245,"r"],[767,782,1063,16,751,829,1300,"l"],[768,806,213,64,752,853,1355,"r"],[1003,807,249,138,987,854,1410,"r"],[1292,807,236,100,1277,854,1465,"r"]] },
+  2: { lw: 661, bg: '#163A54', iwL: 1749, iwR: 1905, L: [[0,0,661,499,0,0,0,"p"],[0,499,661,40,0,499,250,"k"],[0,539,661,54,0,539,380,"k"],[0,593,661,109,0,593,510,"k"],[0,702,661,121,0,702,640,"k"],[0,823,661,161,0,823,770,"k"]], R: [[765,40,1024,105,761,88,200,"r"],[1272,172,17,334,1269,221,255,"l"],[765,180,467,322,762,229,310,"r"],[1315,180,417,254,1312,229,365,"r"],[763,515,501,16,759,563,420,"l"],[1294,514,540,17,1290,562,475,"l"],[1270,538,18,407,1267,586,530,"l"],[765,554,475,304,762,603,585,"r"],[1315,555,493,360,1312,604,640,"r"]] },
+  3: { lw: 661, bg: '#163A54', iwL: 1749, iwR: 1922, L: [[0,0,661,499,0,0,0,"p"],[0,499,661,40,0,499,250,"k"],[0,539,661,61,0,539,380,"k"],[0,600,661,98,0,600,510,"k"],[0,698,661,121,0,698,640,"k"],[0,819,661,165,0,819,770,"k"]], R: [[757,40,1004,103,768,92,200,"r"],[758,168,145,46,769,220,255,"r"],[955,171,184,121,965,223,310,"r"],[1179,169,203,122,1190,221,365,"r"],[1418,171,174,121,1429,223,420,"r"],[756,306,1083,16,766,358,475,"l"],[756,347,160,45,766,399,530,"r"],[955,348,205,101,965,400,585,"r"],[1179,348,170,100,1190,400,640,"r"],[1417,348,169,63,1427,400,695,"r"],[1635,345,205,105,1646,397,750,"r"],[756,460,1083,16,766,512,805,"l"],[759,487,163,45,769,539,860,"r"],[955,485,178,122,965,537,915,"r"],[1179,487,149,140,1190,539,970,"r"],[1418,486,189,102,1428,538,1025,"r"],[1634,485,163,103,1645,537,1080,"r"],[756,637,1083,16,766,689,1135,"l"],[756,665,140,83,767,716,1190,"r"],[955,664,189,141,965,715,1245,"r"],[1179,665,198,140,1190,716,1300,"r"],[1415,664,335,103,1425,715,1355,"r"],[756,815,1083,18,766,866,1410,"l"],[758,839,137,46,769,891,1465,"r"],[955,843,206,101,965,894,1520,"r"],[1179,843,205,101,1190,894,1575,"r"],[1418,842,336,103,1428,894,1630,"r"]] },
+  4: { lw: 661, bg: '#163A54', iwL: 1749, iwR: 2093, L: [[0,0,661,499,0,0,0,"p"],[0,499,661,40,0,499,250,"k"],[0,539,661,61,0,539,380,"k"],[0,600,661,103,0,600,510,"k"],[0,703,661,129,0,703,640,"k"],[0,832,661,152,0,832,770,"k"]], R: [[737,40,902,78,837,97,200,"r"],[771,190,229,54,872,247,255,"r"],[771,251,298,229,872,308,310,"r"],[1129,251,382,229,1229,308,365,"r"],[1540,251,301,153,1641,308,420,"r"],[771,586,260,54,872,643,475,"r"],[1160,586,205,54,1261,643,530,"r"],[1555,586,146,54,1656,643,585,"r"],[771,647,283,298,872,704,640,"r"],[1165,647,300,161,1266,704,695,"r"],[1555,647,305,229,1656,704,750,"r"]] },
+  5: { lw: 606, bg: '#163A54', iwL: 1749, iwR: 1903, L: [[0,0,606,984,0,0,0,"p"]], R: [[709,40,784,37,702,88,200,"r"],[708,80,848,67,701,128,255,"r"],[708,184,529,331,701,232,310,"r"],[1281,186,16,347,1274,234,365,"l"],[1324,184,406,196,1318,232,420,"r"],[703,541,551,17,696,589,475,"l"],[1323,541,516,17,1316,589,530,"l"],[1280,564,17,381,1273,612,585,"l"],[708,591,516,321,701,639,640,"r"],[1324,592,438,253,1318,640,695,"r"]] },
+  6: { lw: 606, bg: '#163A54', iwL: 1749, iwR: 1981, L: [[0,0,606,544,0,0,0,"p"],[0,544,606,60,0,544,250,"k"],[0,604,606,75,0,604,380,"k"],[0,679,606,77,0,679,510,"k"],[0,756,606,83,0,756,640,"k"],[0,839,606,145,0,839,770,"k"]], R: [[691,40,844,40,730,91,200,"r"],[690,82,864,68,729,133,255,"r"],[688,177,256,194,728,228,310,"r"],[991,178,256,194,1030,229,365,"r"],[1286,179,258,193,1325,230,420,"r"],[1596,179,256,192,1635,230,475,"r"],[685,385,265,16,724,436,530,"l"],[690,406,89,49,729,457,585,"r"],[985,385,266,16,1025,436,640,"l"],[1283,385,266,16,1322,436,695,"l"],[1591,385,266,16,1630,436,750,"l"],[993,408,103,47,1032,459,805,"r"],[1295,407,111,44,1334,458,860,"r"],[1599,408,72,25,1638,459,915,"r"],[685,457,265,17,724,508,970,"l"],[985,458,266,15,1025,509,1025,"l"],[1283,457,266,17,1322,508,1080,"l"],[1591,458,266,16,1630,509,1135,"l"],[690,487,248,381,729,538,1190,"r"],[993,487,249,421,1032,538,1245,"r"],[1296,487,237,322,1335,538,1300,"r"],[1599,487,248,438,1638,538,1355,"r"],[1611,927,76,18,1650,978,1410,"l"]] },
+  7: { lw: 661, bg: '#163A54', iwL: 1749, iwR: 1937, L: [[0,0,661,984,0,0,0,"p"]], R: [[764,40,927,71,774,92,200,"r"],[763,129,325,20,773,180,255,"l"],[1134,132,325,18,1144,184,310,"l"],[1501,132,328,17,1511,184,365,"l"],[765,160,243,29,775,211,420,"r"],[1141,161,197,28,1151,212,475,"r"],[1515,160,148,28,1525,211,530,"r"],[762,194,326,19,772,246,585,"l"],[1134,195,325,16,1144,246,640,"l"],[1503,194,326,17,1513,246,695,"l"],[762,227,326,718,772,279,750,"r"],[1141,226,317,629,1151,277,805,"r"],[1514,223,320,434,1525,275,860,"r"]] }
+};
+const TH = {
+  1: { ru: 'Продовольственная безопасность и доступ к воде', en: 'Food security and access to water', fr: 'Sécurité alimentaire et accès à l’eau', img: '5eeaa0914fe11deee42b73041663a2c5', th: '93118d7a3feaa242ce9a9f6514786b4d' },
+  2: { ru: 'Доступная энергия и энергетическая безопасность', en: 'Affordable energy and energy security', fr: 'Énergie abordable et sécurité énergétique', img: '355c3991eadaf0ee38d8c814e405a7ee', th: 'cc64a1d54a855cd1bfe906ce69d976d9' },
+  3: { ru: 'Связанность и логистика', en: 'Connectivity and logistics', fr: 'Connectivité et logistique', img: '3eb4eb072de946bb0382ad036fe66ed4', th: '8e714aa5042abc202aa7ff742f051cdd' },
+  4: { ru: 'Финансы для развития и инвестиций', en: 'Finance for development and investment', fr: 'Financement du développement et investissements', img: 'f988322cf1633f762c900c5b944eb0ab', th: 'c00ebff27b0968a9cfa6f4f665902772' },
+  5: { ru: 'Информация и искусственный интеллект', en: 'Information and artificial intelligence', fr: 'Information et intelligence artificielle', img: '90972bd2d14edd9934b926a8476561d5', th: '257838c1bc41cd129a608286ca6b82c5' },
+  6: { ru: 'Городские сервисы, торговля и туризм', en: 'Urban services, trade and tourism', fr: 'Services urbains, commerce et tourisme', img: '0b6c70ce3ef64051170ef862c3eb8f4c', th: '496a1da1fe2029dd78830892b719faca' },
+  7: { ru: 'Человек', en: 'Human capital', fr: 'Capital humain', img: 'fa5b188486739752741532e425d86db3', th: '0454ded9f4b04adc6725c508e792423c' }
+};
+const STR = {
+  ru: { choose: 'Выберите страну', startHint: 'Коснитесь названия страны, чтобы открыть её карточку', home: 'Главная', back: 'Назад к стране', search: 'Поиск страны', dirs: 'Направления', dirsHint: 'Нажмите, чтобы открыть', soon: 'Карточка страны готовится', soonDirs: 'Направления появятся после загрузки материалов по стране.', all: 'Все страны', close: 'Закрыть', clear: 'Очистить', space: 'Пробел', typeHint: 'Начните вводить название страны', notFound: 'Ничего не найдено', idle: 'Возврат на главную через', sec: 'с', stay: 'Остаться' },
+  en: { choose: 'Select a country', startHint: 'Tap a country name to open its profile', home: 'Home', back: 'Back to country', search: 'Search for a country', dirs: 'Focus areas', dirsHint: 'Tap to open', soon: 'Country profile is being prepared', soonDirs: 'Focus areas will appear once the country materials are uploaded.', all: 'All countries', close: 'Close', clear: 'Clear', space: 'Space', typeHint: 'Start typing a country name', notFound: 'No matches', idle: 'Returning to Home in', sec: 's', stay: 'Stay' },
+  fr: { choose: 'Choisissez un pays', startHint: 'Touchez le nom d’un pays pour ouvrir sa fiche', home: 'Accueil', back: 'Retour au pays', search: 'Rechercher un pays', dirs: 'Axes prioritaires', dirsHint: 'Touchez pour ouvrir', soon: 'La fiche pays est en préparation', soonDirs: 'Les axes apparaîtront après le chargement des documents du pays.', all: 'Tous les pays', close: 'Fermer', clear: 'Effacer', space: 'Espace', typeHint: 'Commencez à saisir le nom du pays', notFound: 'Aucun résultat', idle: 'Retour à l’accueil dans', sec: 's', stay: 'Rester' }
+};
+const KB = {
+  ru: ['ЙЦУКЕНГШЩЗХ', 'ФЫВАПРОЛДЖЭ', 'ЯЧСМИТЬБЮ-'],
+  en: ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM-'],
+  fr: ['AZERTYUIOP', 'QSDFGHJKLM', 'WXCVBNÉÈ-']
+};
+const KIND = { p: 'ra-blk photo', k: 'ra-blk rise', r: 'ra-blk rise', l: 'ra-blk line' };
+function norm(s) {
+  return String(s).toLowerCase().replace(/ё/g, 'е').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’`]/g, "'");
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    const p = props || {};
+    const ci = parseInt(p.startCountry, 10);
+    const ti = parseInt(p.startTheme, 10);
+    this.last = Date.now();
+    this.state = {
+      screen: p.startScreen || 'start',
+      lang: p.startLang || 'ru',
+      ci: isNaN(ci) ? 5 : Math.max(0, Math.min(53, ci)),
+      ti: isNaN(ti) ? 1 : Math.max(1, Math.min(7, ti)),
+      dd: p.startPanel === 'dropdown',
+      kb: p.startPanel === 'search',
+      q: p.startQuery || '',
+      nav: 0,
+      warn: 0
+    };
+  }
+  componentDidMount() {
+    this.last = Date.now();
+    this.iv = setInterval(() => this.tick(), 500);
+  }
+  componentWillUnmount() {
+    clearInterval(this.iv);
+  }
+  idleSec() {
+    const v = parseInt(this.props.idleSeconds, 10);
+    return isNaN(v) ? 60 : v;
+  }
+  tick() {
+    const idle = this.idleSec();
+    if (!idle) return;
+    const s = this.state;
+    const away = s.screen !== 'start' || s.lang !== 'ru' || s.dd || s.kb || s.q;
+    if (!away) {
+      this.last = Date.now();
+      if (s.warn) this.setState({ warn: 0 });
+      return;
+    }
+    const rem = idle - (Date.now() - this.last) / 1000;
+    if (rem <= 0) {
+      this.last = Date.now();
+      this.setState({ screen: 'start', lang: 'ru', dd: false, kb: false, q: '', warn: 0 });
+    } else if (rem <= 10) {
+      const w = Math.ceil(rem);
+      if (w !== s.warn) this.setState({ warn: w });
+    } else if (s.warn) {
+      this.setState({ warn: 0 });
+    }
+  }
+  renderVals() {
+    const s = this.state;
+    const L = s.lang;
+    const t = STR[L];
+    const go = (o) => this.setState(o);
+    const openCountry = (i) => () => this.setState((st) => ({ screen: 'country', ci: i, dd: false, kb: false, q: '', nav: st.nav + 1 }));
+    const langs = ['ru', 'en', 'fr'].map((code) => ({
+      label: code.toUpperCase(),
+      cls: code === L ? 'ra-lang on' : 'ra-lang',
+      pressed: code === L ? 'true' : 'false',
+      pick: () => go({ lang: code })
+    }));
+    const countries = C.map((c, i) => ({
+      name: c[L],
+      flag: B + c.f,
+      pick: openCountry(i),
+      cls: i === s.ci ? 'ra-ddi on' : 'ra-ddi',
+      d: Math.round(Math.floor(i / 6) * 45 + (i % 6) * 18)
+    }));
+    const c0 = C[s.ci] || C[0];
+    const cur = { name: c0[L], flag: B + c0.f };
+    const sn = c0.s ? SN.indexOf(c0.s) + 1 : 0;
+    const perRow = [0, 0, 0];
+    const cBlocks = sn ? CB[sn].map((b) => {
+      const j = perRow[b[6]]++;
+      return { x: b[0], y: b[1], w: b[2], h: b[3], ix: b[4], iy: b[5], d: 260 + b[6] * 380 + j * 120, src: B + c0.s };
+    }) : [];
+    const seps = SEPY.map((y, i) => ({ y: y - 1, d: 120 + i * 380 }));
+    const dirs = (c0.d || []).map((id, k) => ({
+      n: '0' + (k + 1),
+      title: TH[id][L],
+      thumb: B + TH[id].th,
+      d: 250 + k * 130,
+      open: () => go({ screen: 'theme', ti: id, dd: false, kb: false })
+    }));
+    const qn = norm(s.q.trim());
+    const results = qn
+      ? C.map((c, i) => ({ c, i }))
+          .filter(({ c }) => [c.ru, c.en, c.fr].some((n) => norm(n).includes(qn)))
+          .slice(0, 8)
+          .map(({ c, i }) => ({ name: c[L], flag: B + c.f, pick: openCountry(i) }))
+      : [];
+    const typeCh = (ch) => () => { this.last = Date.now(); this.setState((st) => ({ q: st.q.length ? st.q + ch.toLowerCase() : ch })); };
+    const keyRows = KB[L].map((row) => ({ keys: Array.from(row).map((ch) => ({ ch, press: typeCh(ch) })) }));
+    const th = TH[s.ti] || TH[1];
+    const tl = TL[s.ti] || TL[1];
+    const tsrc = B + th.img;
+    const mk = (iw) => (b) => ({ x: b[0], y: b[1], w: b[2], h: b[3], ix: b[4], iy: b[5], d: b[6], cls: KIND[b[7]] || 'ra-blk rise', src: tsrc, iw });
+    return {
+      t,
+      langs,
+      countries,
+      total: C.length,
+      cur,
+      cBlocks,
+      seps,
+      dirs,
+      results,
+      keyRows,
+      q: s.q,
+      isStart: s.screen === 'start',
+      cornerTop: this.props.corner === 'top',
+      cornerBottom: this.props.corner !== 'top',
+      startLangsCls: this.props.corner !== 'top' ? 'ra-langs solid' : 'ra-langs',
+      isCountry: s.screen === 'country',
+      isTheme: s.screen === 'theme',
+      stageA: s.nav % 2 === 0,
+      stageB: s.nav % 2 === 1,
+      hasSlide: !!c0.s,
+      noSlide: !c0.s,
+      ddOpen: s.dd,
+      ddExp: s.dd ? 'true' : 'false',
+      kbOpen: s.kb,
+      hasQ: s.q.length > 0,
+      emptyQ: !qn,
+      noResults: !!qn && results.length === 0,
+      themeTitle: th[L],
+      tLw: tl.lw,
+      tBg: tl.bg,
+      tL: tl.L.map(mk(tl.iwL)),
+      tR: tl.R.map(mk(tl.iwR)),
+      showWarn: s.warn > 0,
+      warn: s.warn,
+      touch: () => { this.last = Date.now(); if (this.state.warn) this.setState({ warn: 0 }); },
+      stay: () => { this.last = Date.now(); this.setState({ warn: 0 }); },
+      toggleDd: () => go({ dd: !s.dd, kb: false }),
+      closeAll: () => go({ dd: false, kb: false }),
+      openKb: () => go({ kb: true, dd: false }),
+      onQ: (e) => { this.last = Date.now(); go({ q: e && e.target ? e.target.value : '', kb: true, dd: false }); },
+      clearQ: () => go({ q: '' }),
+      space: () => this.setState((st) => ({ q: st.q.length ? st.q + ' ' : '' })),
+      bksp: () => this.setState((st) => ({ q: st.q.slice(0, -1) })),
+      goHome: () => go({ screen: 'start', dd: false, kb: false, q: '' }),
+      backToCountry: () => this.setState((st) => ({ screen: 'country', dd: false, kb: false, nav: st.nav + 1 }))
+    };
+  }
+}
+</script>
+</body>
+</html>

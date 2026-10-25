@@ -14,7 +14,7 @@ export const MOTION_CHARTS = true
 export const MOTION_CHART_NUMBERS = true
 
 /** Длительность анимации графика (совпадает с recharts / --chart-grow-dur). */
-export const CHART_ANIM_MS = 650
+export const CHART_ANIM_MS = 380
 
 /** Text-swap при смене RU/EN/FR. */
 export const MOTION_TEXT_SWAP = true

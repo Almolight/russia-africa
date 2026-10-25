@@ -41,17 +41,25 @@ export function BlockView({
   lang = 'ru',
   width,
   height,
+  underSection = false,
 }: {
   block: DeckBlock
   lang?: Lang
   width: number
   height: number
+  underSection?: boolean
 }) {
   const p = localizeDeep(block.props, lang)
   switch (block.type) {
     case 'food':
       return (
-        <FoodBlock {...asProps<FoodBlockProps>(p)} status="approved" width={width} height={height} />
+        <FoodBlock
+          {...asProps<FoodBlockProps>(p)}
+          status="approved"
+          width={width}
+          height={height}
+          totalUnit={lang === 'ru' ? 'ккал' : 'kcal'}
+        />
       )
     case 'water':
       return (
@@ -60,6 +68,7 @@ export function BlockView({
           status="approved"
           width={width}
           height={height}
+          underSection={underSection}
         />
       )
     case 'agro':
@@ -67,7 +76,15 @@ export function BlockView({
     case 'energy':
       return <EnergyBlock {...asProps<EnergyBlockProps>(p)} status="approved" width={width} />
     case 'pop':
-      return <PopBlock {...asProps<PopBlockProps>(p)} status="approved" width={width} />
+      return (
+        <PopBlock
+          {...asProps<PopBlockProps>(p)}
+          status="approved"
+          width={width}
+          height={height}
+          variant={block.w < 2.6 ? 'narrow' : 'wide'}
+        />
+      )
     case 'edu':
       return <EduBlock {...asProps<EduBlockProps>(p)} status="approved" width={width} />
     case 'health':
@@ -117,6 +134,18 @@ export function BlockView({
           color={typeof p.color === 'string' ? p.color : undefined}
           width={width}
           height={height}
+        />
+      )
+    case 'map':
+      return (
+        <img
+          className="country-map"
+          src={typeof p.src === 'string' ? p.src : ''}
+          alt=""
+          width={width}
+          height={height}
+          style={{ width, height, objectFit: 'contain', display: 'block' }}
+          draggable={false}
         />
       )
     default:

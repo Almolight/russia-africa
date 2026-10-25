@@ -51,6 +51,9 @@ export type PopBlockProps = {
   ageTicks?: number[]
   source: string
   width?: number | string
+  height?: number | string
+  /** wide — холст Бурунди 675×346; narrow — группа ~2″ (страны с картой) */
+  variant?: 'wide' | 'narrow'
 }
 
 function px(v: unknown) {
@@ -107,6 +110,8 @@ export function PopBlock({
   ageTicks = [0, 10, 20, 30, 40],
   source,
   width = 675,
+  height = 346,
+  variant = 'wide',
 }: PopBlockProps) {
   const data = years.map((y) => ({
     year: y.year,
@@ -119,19 +124,39 @@ export function PopBlock({
   /** На слайде линия всегда чёрная (в XML часто светлый цвет серии). */
   const lineColor = '#000000'
   const { ref: chartRef, chartOn, charts, anim } = useChartEnter(years.map((y) => y.year).join('|'))
+  const narrow = variant === 'narrow'
+  const canvasW = typeof width === 'number' ? width : 675
+  const canvasH = typeof height === 'number' ? height : 346
+  const chartTop = 68
+  const sourceH = 28
+  const chartH = Math.max(140, canvasH - chartTop - sourceH)
+  const legendW = narrow ? Math.round(canvasW * 0.385) : 348
+  const chartW = narrow ? canvasW - legendW : 320
 
   return (
-    <BlockShell id="pop" status={status} width={width} className="pop-block">
-      <div className="pop">
+    <BlockShell
+      id="pop"
+      status={status}
+      width={width}
+      height={narrow ? height : undefined}
+      className="pop-block"
+    >
+      <div className={narrow ? 'pop pop--narrow' : 'pop'} style={narrow ? { width: canvasW, height: canvasH } : undefined}>
         <h3 className="pop__title"><TextSwap text={title} /></h3>
         <p className="pop__sub"><TextSwap text={subtitle} /></p>
         <p className="pop__unit pop__unit--mln">{yUnit}</p>
-        <p className="pop__unit pop__unit--age">{ageUnit}</p>
+        <p className="pop__unit pop__unit--age" style={narrow ? { left: chartW - 70 } : undefined}>
+          {ageUnit}
+        </p>
 
-        <div className="pop__chart" ref={chartRef}>
+        <div
+          className="pop__chart"
+          ref={chartRef}
+          style={narrow ? { left: 0, top: chartTop, width: chartW, height: chartH } : undefined}
+        >
           <ComposedChart
-            width={320}
-            height={220}
+            width={narrow ? chartW : 320}
+            height={narrow ? chartH : 220}
             data={data}
             margin={{ top: 20, right: 2, bottom: 2, left: 16 }}
             barCategoryGap="14%"
@@ -178,7 +203,7 @@ export function PopBlock({
                     dataKey={s.key}
                     stackId="age"
                     fill={s.color}
-                    maxBarSize={78}
+                    maxBarSize={narrow ? 64 : 78}
                     {...anim}
                   >
                     {s.showLabel ? <LabelList dataKey={s.key} content={SegLabel} /> : null}
@@ -199,7 +224,14 @@ export function PopBlock({
           </ComposedChart>
         </div>
 
-        <ul className="pop__legend">
+        <ul
+          className="pop__legend"
+          style={
+            narrow
+              ? { left: chartW, top: chartTop, width: legendW, height: chartH }
+              : undefined
+          }
+        >
           {legend.map((s) => (
             <li key={s.key}>
               <i className="pop__swatch" style={{ background: s.color }} />

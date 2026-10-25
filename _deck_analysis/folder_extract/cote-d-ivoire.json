@@ -1,0 +1,574 @@
+{
+  "id": "cote-d-ivoire",
+  "name": "Кот-д’Ивуар",
+  "nameEn": "Côte d’Ivoire",
+  "nameFr": "Côte d’Ivoire",
+  "flag": "🇨🇮",
+  "slideName": "КОТ-Д’ИВУАР",
+  "chrome": {
+    "title": {
+      "text": {
+        "ru": "КОТ-Д’ИВУАР",
+        "en": "CÔTE D'IVOIRE",
+        "fr": "CÔTE D'IVOIRE"
+      },
+      "x": 0.5155,
+      "y": 0.4737,
+      "w": 8.0401,
+      "h": 0.6485,
+      "sizePt": 32.0
+    },
+    "sidebar": {
+      "x": 9.453,
+      "y": 0.0,
+      "w": 3.88,
+      "h": 7.5,
+      "fill": "#112C3F"
+    },
+    "directions": [
+      {
+        "text": {
+          "ru": "Продовольственная безопасность и доступ к воде",
+          "en": "Food security and access to water",
+          "fr": "Sécurité alimentaire et accès à l'eau"
+        },
+        "theme": "food",
+        "x": 9.825,
+        "y": 1.9229,
+        "w": 2.5198,
+        "h": 0.8001,
+        "sizePt": 14.0
+      },
+      {
+        "text": {
+          "ru": "Человек",
+          "en": "Human capital",
+          "fr": "Capital humain"
+        },
+        "theme": "human",
+        "x": 9.825,
+        "y": 3.9844,
+        "w": 2.5198,
+        "h": 0.3334,
+        "sizePt": 14.0
+      },
+      {
+        "text": {
+          "ru": "Городские сервисы, торговля и туризм",
+          "en": "Urban services, trade and tourism",
+          "fr": "Services urbains, commerce et tourisme"
+        },
+        "theme": "urban",
+        "x": 9.825,
+        "y": 5.7114,
+        "w": 2.8163,
+        "h": 0.5667,
+        "sizePt": 14.0
+      }
+    ],
+    "rules": []
+  },
+  "blocks": [
+    {
+      "type": "food",
+      "x": 5.0312,
+      "y": 1.4896,
+      "w": 1.9086,
+      "h": 1.6562,
+      "props": {
+        "sectionTitle": {
+          "ru": "Продовольствие и вода",
+          "en": "Food and water",
+          "fr": "Alimentation et eau"
+        },
+        "headline": {
+          "ru": "Основная культура – рис",
+          "en": "Main crop – rice",
+          "fr": "Culture principale – riz"
+        },
+        "info": {
+          "ru": "Источники пищевой энергии, \nккал на душу населения в день, 2023 г.",
+          "en": "Dietary energy sources,\nkcal per capita per day, 2023",
+          "fr": "Sources d'énergie alimentaire,\nkcal par habitant et par jour, 2023"
+        },
+        "countryTotal": 2938,
+        "africaTotal": 2556,
+        "countryLabel": {
+          "ru": "Кот-д’Ивуар",
+          "en": "Côte d'Ivoire",
+          "fr": "Côte d'Ivoire"
+        },
+        "africaLabel": {
+          "ru": "Африка",
+          "en": "Africa",
+          "fr": "Afrique"
+        },
+        "segments": [
+          {
+            "name": {
+              "ru": "Прочее",
+              "en": "Other",
+              "fr": "Autres"
+            },
+            "value": 901,
+            "color": "#ECECEC"
+          },
+          {
+            "name": {
+              "ru": "Кукуруза",
+              "en": "Maize",
+              "fr": "Maïs"
+            },
+            "value": 162,
+            "color": "#B3C5CE"
+          },
+          {
+            "name": {
+              "ru": "Пальмовое масло",
+              "en": "Palm oil",
+              "fr": "Huile de palme"
+            },
+            "value": 162,
+            "color": "#C0DAEE"
+          },
+          {
+            "name": {
+              "ru": "Ямс",
+              "en": "Yams",
+              "fr": "Igname"
+            },
+            "value": 449,
+            "color": "#80B5DC"
+          },
+          {
+            "name": {
+              "ru": "Маниок",
+              "en": "Cassava",
+              "fr": "Manioc"
+            },
+            "value": 574,
+            "color": "#4190CB"
+          },
+          {
+            "name": {
+              "ru": "Рис",
+              "en": "Rice",
+              "fr": "Riz"
+            },
+            "value": 691,
+            "color": "#112C3F"
+          }
+        ],
+        "comment": "",
+        "source": {
+          "ru": "Источник: FAO",
+          "en": "Source: FAO",
+          "fr": "Source : FAO"
+        },
+        "africaColor": "#C0D8EC",
+        "commentColor": "#D9E9F5",
+        "yMax": 3500,
+        "yTicks": [
+          0,
+          500,
+          1000,
+          1500,
+          2000,
+          2500,
+          3000,
+          3500
+        ]
+      }
+    },
+    {
+      "type": "water",
+      "x": 6.9583,
+      "y": 1.4896,
+      "w": 2.0173,
+      "h": 1.4624,
+      "props": {
+        "headline": {
+          "ru": "Доступ к воде – средний",
+          "en": "Access to water – moderate",
+          "fr": "Accès à l'eau – moyen"
+        },
+        "caption": {
+          "ru": "Доступ к улучшенным источникам воды (менее 30 мин. на поход туда-обратно), доля населения, 2024 г.",
+          "en": "Access to improved water sources (under 30 min round trip), share of population, 2024",
+          "fr": "Accès à une source d'eau améliorée (moins de 30 min aller-retour), part de la population, 2024"
+        },
+        "bars": [
+          {
+            "label": {
+              "ru": "Африка\nюжнее Сахары",
+              "en": "Sub-Saharan\nAfrica",
+              "fr": "Afrique\nsubsah."
+            },
+            "value": 0.675358,
+            "highlight": false
+          },
+          {
+            "label": {
+              "ru": "Кот-д’Ивуар",
+              "en": "Côte d'Ivoire",
+              "fr": "Côte d'Ivoire"
+            },
+            "value": 0.772471,
+            "highlight": true
+          },
+          {
+            "label": {
+              "ru": "Мир",
+              "en": "World",
+              "fr": "Monde"
+            },
+            "value": 0.914529,
+            "highlight": false
+          }
+        ],
+        "comment": "",
+        "source": {
+          "ru": "Источник: ВОЗ",
+          "en": "Source: WHO",
+          "fr": "Source : OMS"
+        },
+        "barColor": "#8CBCE0",
+        "highlightColor": "#4190CB",
+        "commentColor": "#D9E9F5"
+      }
+    },
+    {
+      "type": "edu",
+      "x": 5.0312,
+      "y": 3.2917,
+      "w": 1.9529,
+      "h": 1.6159,
+      "props": {
+        "title": {
+          "ru": "Образование",
+          "en": "Education",
+          "fr": "Éducation"
+        },
+        "enrollmentTitle": {
+          "ru": "Валовой коэффициент охвата, начальным образованием",
+          "en": "Валовой коэффициент охвата:",
+          "fr": "Валовой коэффициент охвата:"
+        },
+        "enrollment": [
+          {
+            "label": {
+              "ru": "Валовой коэффициент охвата, начальным образованием",
+              "en": "Gross enrollment ratio, primary education",
+              "fr": "Taux brut de scolarisation dans le primaire"
+            },
+            "value": "93 %",
+            "year": {
+              "ru": "2024 г.",
+              "en": "2024",
+              "fr": "2024"
+            },
+            "benchmark": "97%",
+            "benchmarkLabel": {
+              "ru": "среднее по Африке ниже Сахары",
+              "en": "Sub-Saharan Africa average",
+              "fr": "moyenne de l'Afrique subsaharienne"
+            }
+          },
+          {
+            "label": {
+              "ru": "средним образованием",
+              "en": "secondary education",
+              "fr": "dans le secondaire"
+            },
+            "value": "65 %",
+            "year": {
+              "ru": "2024 г.",
+              "en": "2024",
+              "fr": "2024"
+            },
+            "benchmark": "46%",
+            "benchmarkLabel": {
+              "ru": "среднее по Африке ниже Сахары",
+              "en": "Sub-Saharan Africa average",
+              "fr": "moyenne de l'Afrique subsaharienne"
+            }
+          },
+          {
+            "label": {
+              "ru": "высшим образованием",
+              "en": "tertiary education",
+              "fr": "dans le supérieur"
+            },
+            "value": "12 %",
+            "year": {
+              "ru": "2024 г.",
+              "en": "2024",
+              "fr": "2024"
+            },
+            "benchmark": "9,3%",
+            "benchmarkLabel": {
+              "ru": "среднее по Африке ниже Сахары в 2021 г.",
+              "en": "Sub-Saharan Africa average, 2021",
+              "fr": "moyenne de l'Afrique subsaharienne en 2021"
+            }
+          }
+        ],
+        "source": "",
+        "govSpend": {
+          "value": {
+            "ru": "4 % ВВП",
+            "en": "4% GDP",
+            "fr": "4 % PIB"
+          },
+          "label": {
+            "ru": "Гос. расходы на образование",
+            "en": "Public spending on education",
+            "fr": "Dépenses publiques d'éducation"
+          },
+          "year": {
+            "ru": "2024 г.",
+            "en": "2024",
+            "fr": "2024"
+          },
+          "benchmark": "3,3%",
+          "benchmarkLabel": {
+            "ru": "среднее по Африке ниже Сахары в 2021 г.",
+            "en": "Sub-Saharan Africa average, 2021",
+            "fr": "moyenne de l'Afrique subsaharienne en 2021"
+          }
+        }
+      }
+    },
+    {
+      "type": "pop",
+      "x": 6.9583,
+      "y": 3.2917,
+      "w": 2.0032,
+      "h": 1.6292,
+      "props": {
+        "title": {
+          "ru": "Население",
+          "en": "Population",
+          "fr": "Population"
+        },
+        "subtitle": {
+          "ru": "Население продолжит расти",
+          "en": "Population will keep growing",
+          "fr": "La population va encore croître"
+        },
+        "series": [
+          {
+            "key": "under15",
+            "name": {
+              "ru": "Люди до 15 лет",
+              "en": "Under 15",
+              "fr": "Moins de 15 ans"
+            },
+            "color": "#4190CB",
+            "showLabel": true
+          },
+          {
+            "key": "mid",
+            "name": {
+              "ru": "Люди в возрасте 15-59 лет",
+              "en": "Aged 15–59",
+              "fr": "15–59 ans"
+            },
+            "color": "#80B5DC",
+            "showLabel": true
+          },
+          {
+            "key": "over60",
+            "name": {
+              "ru": "Люди старше 60 лет",
+              "en": "Over 60",
+              "fr": "60 ans et plus"
+            },
+            "color": "#C0DAEE",
+            "showLabel": false
+          }
+        ],
+        "years": [
+          {
+            "year": "2000",
+            "under15": 8.14829,
+            "mid": 8.88169,
+            "over60": 0.66902,
+            "medianAge": 15.71
+          },
+          {
+            "year": "2025",
+            "under15": 13.23359,
+            "mid": 18.05741,
+            "over60": 1.42055,
+            "medianAge": 18.33
+          },
+          {
+            "year": "2050",
+            "under15": 18.80936,
+            "mid": 32.81355,
+            "over60": 4.12408,
+            "medianAge": 22.61
+          }
+        ],
+        "medianName": {
+          "ru": "Медианный возраст, лет (пр. ось)",
+          "en": "Median age, years (rhs)",
+          "fr": "Âge médian, ans (axe de droite)"
+        },
+        "medianColor": "#000000",
+        "yMax": 60,
+        "yTicks": [
+          0,
+          20,
+          40,
+          60
+        ],
+        "ageMax": 45,
+        "ageTicks": [
+          0,
+          10,
+          20,
+          30,
+          40
+        ],
+        "yUnit": {
+          "ru": "млн чел.",
+          "en": "mn",
+          "fr": "M hab."
+        },
+        "ageUnit": {
+          "ru": "лет",
+          "en": "years",
+          "fr": "ans"
+        },
+        "source": {
+          "ru": "Источник: ООН. World Population Prospects, 2024",
+          "en": "Source: UN, World Population Prospects 2024",
+          "fr": "Source : ONU, World Population Prospects 2024"
+        }
+      }
+    },
+    {
+      "type": "tourism",
+      "x": 5.0312,
+      "y": 5.1562,
+      "w": 3.0104,
+      "h": 1.7188,
+      "props": {
+        "title": {
+          "ru": "Туризм",
+          "en": "Tourism",
+          "fr": "Tourisme"
+        },
+        "headline": {
+          "ru": "Больше всего поездок из Франции и США",
+          "en": "Most arrivals from France and the US",
+          "fr": "Principaux marchés émetteurs : la France et les États-Unis"
+        },
+        "subtitle": {
+          "ru": "Въездные туристические прибытия, доля в %, 2025 г.",
+          "en": "Inbound tourist arrivals, % share, 2025",
+          "fr": "Arrivées de touristes internationaux, part en %, 2025"
+        },
+        "slices": [
+          {
+            "name": {
+              "ru": "Франция",
+              "en": "France",
+              "fr": "France"
+            },
+            "value": 0.27,
+            "color": "#112C3F"
+          },
+          {
+            "name": {
+              "ru": "США",
+              "en": "US",
+              "fr": "États-Unis"
+            },
+            "value": 0.06,
+            "color": "#4190CB"
+          },
+          {
+            "name": {
+              "ru": "Буркина Фасо",
+              "en": "Burkina Faso",
+              "fr": "Burkina Faso"
+            },
+            "value": 0.06,
+            "color": "#80B5DC"
+          },
+          {
+            "name": {
+              "ru": "Сенегал",
+              "en": "Senegal",
+              "fr": "Sénégal"
+            },
+            "value": 0.05,
+            "color": "#C0DAEE"
+          },
+          {
+            "name": {
+              "ru": "Мали",
+              "en": "Mali",
+              "fr": "Mali"
+            },
+            "value": 0.05,
+            "color": "#B3C5CE"
+          },
+          {
+            "name": {
+              "ru": "Прочие",
+              "en": "Other",
+              "fr": "Autres"
+            },
+            "value": 0.51,
+            "color": "#E3E3E3"
+          }
+        ],
+        "totalLabel": {
+          "ru": "Всего",
+          "en": "Total",
+          "fr": "Total"
+        },
+        "totalValue": "776",
+        "totalUnit": {
+          "ru": "тыс. чел.",
+          "en": "thous.",
+          "fr": "milliers"
+        },
+        "note": {
+          "ru": "Прим: Въездные туристические прибытия включают отдых, посещение родственников, шопинг и деловые поездки, но исключают трудовую миграцию.\nИсточник: World Travel & Tourism Council",
+          "en": "Note: Inbound tourist arrivals include leisure, visits to relatives, shopping and business trips, but exclude labor migration.\nSource: World Travel & Tourism Council",
+          "fr": "Note : Les arrivées de touristes internationaux incluent loisirs, visites familiales, achats et voyages d'affaires, mais pas la migration de travail.\nSource : World Travel & Tourism Council"
+        },
+        "kpis": [
+          {
+            "label": {
+              "ru": "Прямой вклад туризма в ВВП, % ВВП",
+              "en": "Tourism's direct contribution to GDP, %",
+              "fr": "Contribution directe du tourisme au PIB, %"
+            },
+            "value": "3%",
+            "year": "",
+            "benchmark": "",
+            "benchmarkLabel": ""
+          },
+          {
+            "label": {
+              "ru": "Прямой вклад туризма в занятость, % общей занятости",
+              "en": "Tourism's direct contribution to employment, % of total",
+              "fr": "Contribution directe du tourisme à l'emploi, % de l'emploi total"
+            },
+            "value": "3,2%",
+            "year": "",
+            "benchmark": "",
+            "benchmarkLabel": ""
+          }
+        ],
+        "source": ""
+      }
+    }
+  ]
+}

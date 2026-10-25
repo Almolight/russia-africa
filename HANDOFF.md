@@ -1,7 +1,7 @@
 # Handoff · Россия–Африка · интерактивная панель
 
-**Дата:** 2026-10-24  
-**Продукт:** hash-роутер панель: главная → страна → тема. Блоки карточек + chrome слайда. Языки RU / EN / FR.
+**Дата:** 2026-10-25  
+**Продукт:** hash-роутер панель (мокup chrome 1920×1080): главная 54 страны → страна → тема. Live-блоки из `deck.json` + направления. Языки RU / EN / FR.
 
 ---
 
@@ -18,7 +18,7 @@ npm run dev -- --host 127.0.0.1 --port 5173
 | http://127.0.0.1:5173/ | Панель (`PanelApp`) |
 | http://127.0.0.1:5173/#/gallery | Галерея блоков (QA) |
 | `#/c/{countryId}` | Страновой слайд |
-| `#/c/{countryId}/t/{themeId}` | Тематический экран (брошюра 7 тем) |
+| `#/c/{countryId}/t/{themeId}` | Тематический экран |
 
 Junction: `d:\Projects\russia-africa` → тот же репо. **Storybook не использовать** как основной UI.
 
@@ -28,20 +28,19 @@ Junction: `d:\Projects\russia-africa` → тот же репо. **Storybook не
 
 ## Источники (сверка)
 
-| Файл | Назначение |
-|------|------------|
-| `Готовы/Россия_Африка_карточки_19_стран_ПСР_рус.pptx` | Страновые карточки → `deck.json` (RU) |
-| `Готовы/Россия_Африка_карточки_19_стран_ПСР_англ.pptx` | EN-колода (merge i18n) |
-| `Готовы/Россия_Африка_карточки_19_стран_ПСР_фран.pptx` | FR-колода (merge i18n) |
-| `Готовы/7_тем_брошюра_для_дашбордов_рус.pptx` | Поясняющие слайды 7 направлений |
-| `c:\Users\freed\Downloads\Telegram Desktop\7_тем_брошюра_для_дашбордов_рус.pptx` | Актуальная копия брошюры (~73 MB) |
-| `…\7_тем_брошюра_для_дашбордов_рус.pdf` | PDF для пиксель-сверки вёрстки |
-| `_deck_analysis/` | extract, merge i18n, BLOCKS.md, slides.json |
-| `_deck_analysis/_tz.txt` | ТЗ навигации и справочник направлений |
+| Файл / папка | Назначение |
+|--------------|------------|
+| `Готовы/Россия_Африка_карточки_19_стран_ПСР_{рус,англ,фран}.pptx` | Базовая колода → `deck.json` |
+| `Готовы/<страна>/` (подпапки, не корень) | Новые страны с картой: PPTX → extract |
+| `RussiaAfrica2026_touchpanel/` | Мокап UI (chrome, SEPY, темы-скрины) |
+| `_deck_analysis/` | extract, merge i18n, maps/PDF crops, BLOCKS.md |
+| `_deck_analysis/extract_folder_countries.py` | Выгрузка стран из папок `Готовы` |
+| `_deck_analysis/crop_maps_from_pdf.py` / `extract_maps.py` | Карты стран |
 
-Данные стран: `block-library/src/data/deck.json` (строки как `{ru,en,fr}`).  
-Пайплайн: `extract_deck.py` → `deck_{ru,en,fr}.json` → `merge_i18n_deck.py` → `deck.json`; проверка `verify_i18n.py`.  
-Сопоставление стран — **по имени страны**, не по порядку слайдов.  
+Данные: `block-library/src/data/deck.json`.  
+Каталог 54 стран: `src/panel/countryCatalog.ts` (`hasDeck`, `themes`, флаги).  
+Пайплайн: `extract_deck.py` / `extract_folder_countries.py` → merge → `deck.json`.  
+Сопоставление стран — **по id/имени**, не по порядку слайдов.  
 Не править цифры «на глаз» против XML/PPTX без запроса.
 
 ---
@@ -50,62 +49,76 @@ Junction: `d:\Projects\russia-africa` → тот же репо. **Storybook не
 
 ```
 App.tsx
- └─ PanelApp          hash → Home | CountrySlide | ThemePage
-     ├─ HomePage      сетка 19 стран + флаги
-     ├─ CountrySlide  192 dpi stage (13.333″×7.5″), chrome + BlockView
-     └─ ThemePage     PNG-слайды брошюры @192dpi (`public/themes/pages/`)
+ └─ PanelApp              hash → Home | CountrySlide | ThemePage
+     ├─ HomePage          сетка 54 страны (мокup)
+     ├─ CountrySlide      ra-stage 1500×984 + ra-dirs 420px; SEPY + lanes
+     └─ ThemePage         экраны направлений (мокup layouts / thumbs)
 ```
 
 | Модуль | Путь |
 |--------|------|
-| Роутинг / футер | `src/panel/PanelApp.tsx` |
-| Страна | `src/panel/CountrySlide.tsx` |
-| Тема | `src/panel/ThemePage.tsx` + `themePages.ts` |
-| Блоки на слайде | `src/panel/BlockView.tsx` |
-| Локализация props | `src/panel/localize.ts` (`t`, `localizeDeep`) |
-| UI-строки RU/EN/FR | `src/panel/ui.ts` |
-| Стили панели / chrome | `src/panel/panel.css` |
+| Роутинг / футер / дропдаун стран | `src/panel/PanelApp.tsx` |
+| Страна (2 типа вёрстки) | `src/panel/CountrySlide.tsx` |
+| Fit fixed-CSS блоков в ячейку | `src/panel/blockDesign.ts` |
+| Тема | `src/panel/ThemePage.tsx` + `themeLayouts.ts` |
+| Блоки | `src/panel/BlockView.tsx` |
+| Каталог 54 | `src/panel/countryCatalog.ts` |
+| Стили chrome | `src/panel/panel.css` |
 | Колода | `src/data/deck.json` |
-| Motion flags | `src/motion/enabled.ts` |
+| Motion | `src/motion/enabled.ts` |
 
-**Темы с PNG:** `food` `energy` `logistics` `finance` `info` `urban` `human`  
-**Без слайда в брошюре (fallback):** `gov` `tech`  
-Рендер: `_deck_analysis/render_theme_pdf.py` → `public/themes/pages/{id}.png`  
-Инвентарь/медиа: `_deck_analysis/build_themes_data.py`, `src/data/themesBrochure.json`
+### Навигация
 
-### Навигация (актуально)
+1. Главная → `#/c/{id}`.
+2. Правый столбец «Направления» → `#/c/{id}/t/{themeId}`.
+3. Футер: Главная · pill страны (дропдаун всех 54) · RU/EN/FR · лого.
+4. Idle-warn ~60с / 10с предупреждение.
+5. Уход с дашборда: `MOTION_DASH_EXIT`, затем роут.
 
-1. Главная → клик по стране → `#/c/{id}`.
-2. Правый столбец направлений → `#/c/{id}/t/{themeId}`.
-3. **Футер внизу** (`panel-bar`):
-   - главная: только RU / EN / FR;
-   - страна / тему: «Главная» (+ «Назад к стране» на теме) + языки.
-4. Выпадающий список стран **убран** (не возвращать без запроса).
-5. Уход с дашборда (домой / смена страны): общий fade всего слайда (`MOTION_DASH_EXIT`), затем смена роута.
+Theme ids: `food` · `energy` · `logistics` · `finance` · `info` · `gov` · `urban` · `human` · `tech`
 
-Theme ids в колоде: `food` · `energy` · `logistics` · `finance` · `info` · `gov` · `urban` · `human` · `tech`  
-(в брошюре «7 тем» — основные направления; human/tech тоже в справочнике ТЗ).
+---
+
+## Два типа страновых слайдов
+
+Одинаковый chrome: заголовок, **SEPY** `[128, 403, 677, 952]`, `.ra-sep` (ромбы с двух сторон), `ra-dirs`.
+
+Контент раскладывается в **3 полосы (lanes)** между SEPY; ряд блоков **вертикально центрируется** в полосе, внутри ряда — **top-align** (общие baseline заголовков).
+
+### 1. Без карты (full grid) — 17 в deck
+
+Примеры: `burundi`, `egypt`, `rwanda`, …  
+Ряды из всех блоков (cluster по Y). Ширина полосы = `SEP_WIDTH` (1410px).
+
+### 2. С картой — 15 в deck
+
+`algeria`, `angola`, `cote-d-ivoire`, `eswatini`, `ghana`, `guinea-bissau`, `lesotho`, `liberia`, `mali`, `mauritania`, `senegal`, `tanzania`, `the-gambia`, `togo`, `tunisia`
+
+- Карта слева: scale в `MAX_MAP_FRAC` ширины, **по центру** высоты контента SEPY; `z-index` выше сепов (линия не режет карту).
+- Графики справа в тех же 3 lanes (`clusterRows` без `map`).
+- Узкие PPT-ячейки → `blockFit()` из `blockDesign.ts` (design size Бурунди → `transform: scale`).
+
+`deck.json` сейчас **32** страны с блоками; остальные в каталоге `hasDeck: false` → «скоро».
+
+---
+
+## Chrome / разделители
+
+| Элемент | Как |
+|---------|-----|
+| SEPY / `.ra-sep` | Мокап: линия `#173A56`, ромбы слева и справа, анимация `raLine` |
+| Полосы контента | `.ra-lanes` / `.ra-lane` / `.ra-lane__row` / `.ra-lane__cell` |
+| Декор футера | `img.ra-band` (brand strip) — **не** путать с `.ra-lane` |
+| Старый PPT chrome | `chrome.rules` в deck ещё есть у full-grid; **рендер lanes/SEPY**, не `.stage-rule` |
 
 ---
 
 ## i18n
 
-- В `deck.json` текстовые поля — `LString`: `{ "ru", "en", "fr" }`.
-- Рендер: `localizeDeep(block.props, lang)` в `BlockView`; chrome/UI — `t(...)` / `UI[lang]`.
-- Смена языка **не** перемонтирует графики: ключи/`useChartEnter` завязаны на **значения**, не на переводы имён.
-- Заголовок портов: `{ru:"Порты", en:"Ports", fr:"Ports"}` (раньше был захардкожен только RU в extract).
-
----
-
-## Chrome странового слайда
-
-- Сайдбар `#112C3F`, подписи направлений `#C0DAEE` (accent1 + lumMod/lumOff из PPT).
-- Разделители разделов (`.stage-rule`):
-  - основная линия на белом: цвет `#112C3F`, **ромб только слева** (внешний край);
-  - отрезок на сайдбаре: белый, **ромб только справа**;
-  - **у разрыва ромбов нет**; ромб ~9px;
-  - константы сайдбар-отрезка: `SIDE_RULE_INSET = 0.0905″`, `SIDE_RULE_W = 2.114″`.
-- Stage: `ppi: 192`, scale fit в viewport.
+- Тексты в deck — `LString` `{ru,en,fr}`.
+- `localizeDeep` в `BlockView`; UI — `UI[lang]`.
+- Смена языка не перемонтирует графики (ключи на значениях).
+- Text-swap только на подписях, не на цифрах/осях.
 
 ---
 
@@ -113,58 +126,52 @@ Theme ids в колоде: `food` · `energy` · `logistics` · `finance` · `in
 
 | Flag | Сейчас | Смысл |
 |------|--------|--------|
-| `MOTION_BLOCK_RISE` | `true` | Всплытие блоков / chrome при входе на страну |
-| `MOTION_DASH_EXIT` | `true` | Уход **всего** дашборда разом (opacity + лёгкий Y/blur) |
-| `MOTION_TEXT_SWAP` | `true` | Text-swap при смене RU/EN/FR |
-| `MOTION_CHARTS` | `true` | Рост баров / recharts |
-| `MOTION_CHART_NUMBERS` | `true` | Pop-in подписей **после** роста графика |
-| `MOTION_NUMBER_POP` | `false` | Pop-in KPI (код есть, выкл.) |
-| `CHART_ANIM_MS` | `650` | = `--chart-grow-dur` |
-
-**Вход:** блок → график → подписи. Таймлайн: `data-reveal-at` на `.stage` + `motion/timing.ts`.  
-Recharts: оси сразу, серии после rise (`chartOn`). CSS-бары: `.t-chart-grow` / `.is-chart-in`.
-
-**Смена языка (TextSwap):** только тексты на карточках (заголовки, info, note, source, KPI-лейблы, benchmark-лейблы, chrome title/dirs).  
-**Не** анимировать: цифры, годы, ранги, легенды/подписи/единицы осей графиков, категории баров.  
-`NumberPopIn` после первого показа **не** переигрывается при смене `value` (язык).
-
-**Уход:** `PanelApp` держит `viewCountry` до конца exit → `dash-exit.css` на `.stage-sizer` → затем Home / новая страна.
+| `MOTION_BLOCK_RISE` | `true` | Всплытие блоков (`ra-lanes.is-revealed`) |
+| `MOTION_DASH_EXIT` | `true` | Уход дашборда |
+| `MOTION_TEXT_SWAP` | `true` | Смена языка |
+| `MOTION_CHARTS` | `true` | Рост баров |
+| `MOTION_CHART_NUMBERS` | `true` | Pop-in подписей после роста |
+| `MOTION_NUMBER_POP` | `false` | KPI pop (выкл.) |
 
 ---
 
-## Блоки на слайде
+## Блоки
 
-В `BlockView` уже подключены (status `approved` в панели):  
-`food` `water` `agro` `energy` `pop` `edu` `health` `top-com` `roads` `rails` `ports` `tourism` `import` `investors` `gdp` `debt` + alt/digit/treemap.
+В `BlockView`:  
+`food` `water` `agro` `energy` `pop` `edu` `health` `top-com` `roads` `rails` `ports` `tourism` `import` `investors` `gdp` `debt` `digit` `map` + alt/treemap.
 
-Галерея `#/gallery` — для поэлементной сверки блоков.
+Типографика (192 dpi): секция **24px** · блок 16px · info/source 13px · Arial.  
+Заголовки `edu` / `pop` — один стиль (`.edu__title` ≈ `.pop__title`), в ряду top-align.
 
-Типографика (ориентир 192 dpi): секция 24px · заголовок блока 16px · info/source/оси 13px · **Arial**.
+`food`: `sectionTitle` («Продовольствие и вода») + `headline` (подзаголовок культуры).  
+`water`: `headline` («Доступ к воде…») — **подзаголовок**, визуально на линии food.headline, не sectionTitle.  
+Рамки-комменты: `food__comment` / `water__comment` (пустой comment → water `--solo`, без пустой колонки).
 
 ---
 
-## Сделано недавно / дальше
+## Сделано / открыто
 
-### Сделано
+### Сделано (2026-10-25)
 
-- EN/FR влиты в `deck.json`, тексты и оси сверены (`verify_i18n`).
-- Text-swap на карточках; без анимации страницы/графиков/цифр.
-- Общий exit дашборда (`MOTION_DASH_EXIT`).
-- Правки вёрстки/i18n: Эритрея (energy/top-com), Маврикий (tourism/KPI/edu/pop).
-- Заголовок «Порты» → LString EN/FR.
+- Мокап-shell touchpanel → React-панель; сетка 54; темы/thumbs.
+- +15 стран из папок `Готовы` (карта + блоки), merge в `deck.json` / catalog.
+- Два layout-режима (map / full); SEPY; центрирование рядов в полосах.
+- `blockFit` для fixed-CSS блоков в узких ячейках.
+- Water: не рисовать пустой comment-column.
+- Pop title ≈ Edu title + top-align в lane.
 
-### Дальше (по запросу)
+### Открыто (по приоритету)
 
-- HTML-вёрстка тем из `themesBrochure.json` / EN·FR брошюры / слайды `gov`·`tech`.
-- KPI number-pop (`MOTION_NUMBER_POP`).
-- Дозаливка редких блоков/стран из PPTX при QA.
-- Спрятать meta-бейджи `BlockShell` вне галереи (в панели уже `approved`).
+1. **Пустые `comment` у food/water** у map-стран (Алжир и др.) — в PPT рамки с текстом есть, в extract `""`. Дотянуть из PPTX/PDF → deck.
+2. **Выравнивание water.headline** с food.headline (не с sectionTitle) в общем ряду.
+3. Внутренняя вёрстка energy/food при сильном fit-scale vs эталон PPT (плотность, callout-боксы).
+4. Страны каталога без deck (`hasDeck: false`).
+5. HTML-темы / EN·FR брошюра; `MOTION_NUMBER_POP` по запросу.
 
 ---
 
 ## Ограничения
 
-- Storybook + кириллический path = broken → junction `russia-africa`.
-- Не менять данные графиков против PPTX/XML без явного запроса.
-- pdf2htmlEX / растр графиков — только для текста/вёрстки, не для series.
+- Storybook + кириллический path → junction `russia-africa`.
+- Не менять цифры против PPTX/XML без запроса.
 - Коммуникация: коротко, по делу, на русском.

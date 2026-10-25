@@ -718,7 +718,7 @@ def map_food(shapes, group, charts, warnings):
         "countryLabel": country_label,
         "africaLabel": africa_label,
         "segments": segments,
-        "comment": one(tx, "food_comment_brief"),
+        "comment": one(tx, "food_comment_brief") or one(tx, "food_comment"),
         "source": one(tx, "food_source"),
         "africaColor": "#C0D8EC",
         "commentColor": "#D9E9F5",
@@ -766,7 +766,7 @@ def map_water(shapes, group, charts, warnings):
         "headline": one(tx, "water_title"),
         "caption": one(tx, "water_caption"),
         "bars": bars,
-        "comment": one(tx, "water_comment_brief"),
+        "comment": one(tx, "water_comment_brief") or one(tx, "water_comment"),
         "source": one(tx, "water_source"),
         "barColor": "#8CBCE0",
         "highlightColor": "#4190CB",
@@ -947,6 +947,98 @@ def clusters_by_prefix(shapes, root_path, prefixes):
     return list(groups.values())
 
 
+def metrics_from_el_named(shapes, group):
+    """Newer country slides: el_access / el_losses / el_firms (+ ranks/years/titles)."""
+    by_name = {s["name"]: s for s in shapes if s.get("name")}
+    if "el_access" not in by_name:
+        return []
+
+    def near_texts(ax, ay, max_dx=1.2, max_dy=0.35):
+        hits = []
+        for s in shapes:
+            t = (s.get("text") or "").strip()
+            if not t:
+                continue
+            if abs(s["x"] - ax) <= max_dx and abs(s["y"] - ay) <= max_dy:
+                hits.append(s)
+        return hits
+
+    def year_near(ax, ay):
+        for s in near_texts(ax, ay, 1.4, 0.45):
+            t = (s.get("text") or "").strip()
+            if re.search(r"20\d{2}", t) and ("г" in t.lower() or len(t) <= 12):
+                if s.get("name") in {
+                    "el_access",
+                    "el_rank",
+                    "el_losses",
+                    "el_losses_africa",
+                    "el_losses_title",
+                    "el_firms",
+                    "el_firms_rank",
+                }:
+                    continue
+                return t
+        return ""
+
+    out = []
+    access = by_name["el_access"]
+    access_label = ""
+    for s in near_texts(access["x"], access["y"] - 0.12, 1.0, 0.25):
+        t = (s.get("text") or "").replace("\u00a0", " ")
+        if "доступ" in t.lower() or "access" in t.lower() or "accès" in t.lower() or "acces" in t.lower():
+            access_label = t
+            break
+    out.append(
+        {
+            "label": access_label or "Доступ к э/э, % населения",
+            "value": (access.get("text") or "").strip(),
+            "year": year_near(access["x"], access["y"]),
+            "rank": (by_name.get("el_rank") or {}).get("text", "").strip(),
+            "note": "",
+            "x": access["x"],
+            "y": access["y"],
+        }
+    )
+
+    losses = by_name.get("el_losses")
+    if losses:
+        out.append(
+            {
+                "label": (by_name.get("el_losses_title") or {}).get("text", "").strip()
+                or "Потери в электросетях, % выработки",
+                "value": (losses.get("text") or "").strip(),
+                "year": (by_name.get("el_losses_year") or {}).get("text", "").strip()
+                or year_near(losses["x"], losses["y"]),
+                "rank": (by_name.get("el_losses_africa") or {}).get("text", "").strip(),
+                "note": "",
+                "x": losses["x"],
+                "y": losses["y"],
+            }
+        )
+
+    firms = by_name.get("el_firms")
+    if firms:
+        firms_label = ""
+        for s in near_texts(firms["x"], firms["y"] - 0.12, 1.2, 0.25):
+            t = (s.get("text") or "").replace("\u00a0", " ")
+            if "компани" in t.lower() or "outage" in t.lower() or "interrupt" in t.lower() or "coupure" in t.lower():
+                firms_label = t
+                break
+        out.append(
+            {
+                "label": firms_label or "Компании с перебоями в э/э, %",
+                "value": (firms.get("text") or "").strip(),
+                "year": (by_name.get("el_firms_year") or {}).get("text", "").strip()
+                or year_near(firms["x"], firms["y"]),
+                "rank": (by_name.get("el_firms_rank") or {}).get("text", "").strip(),
+                "note": "",
+                "x": firms["x"],
+                "y": firms["y"],
+            }
+        )
+    return out
+
+
 def map_energy(shapes, group, charts, warnings, el_alt_groups):
     chs = [c for c in charts if c.name == "generation_chart"]
     if not chs:
@@ -969,6 +1061,9 @@ def map_energy(shapes, group, charts, warnings, el_alt_groups):
             m["y"] = alt["y"]
             m["x"] = alt["x"]
             metrics.append(m)
+    # Newer slides (folder countries): named el_* metrics instead of metrics_el_alt
+    if not any(m.get("value") for m in metrics):
+        metrics.extend(metrics_from_el_named(shapes, group))
     metrics = [m for m in metrics if m["value"]]
     metrics.sort(key=lambda m: (round(m["y"], 2), m["x"]))
     clean = []
@@ -1874,35 +1969,68 @@ def map_digit(shapes, group, social_groups, warnings):
             tile["labelY"] = ly
             if tile_label.get("sizePt"):
                 tile["labelSizePt"] = tile_label["sizePt"]
-        for s in tx_shapes:
-            if abs(s["x"] - val_s["x"]) > 1.4 or abs(s["y"] - val_s["y"]) > 0.55:
-                continue
-            sx, sy = _rel(group, s)
-            if s["name"].endswith("_rank") or re.fullmatch(r"\d+/\d+", s["text"].replace(" ", "")):
-                tile["rank"] = s["text"].replace(" ", "")
-                tile["rankX"], tile["rankY"] = sx, sy
-            elif s["name"].endswith("_year") or (
+
+        def closest(pred, max_dx, max_dy):
+            best = None
+            best_d = None
+            for s in tx_shapes:
+                if s is val_s or not s.get("text") or not pred(s):
+                    continue
+                dx = abs(s["x"] - val_s["x"])
+                dy = abs(s["y"] - val_s["y"])
+                if dx > max_dx or dy > max_dy:
+                    continue
+                d = dx * dx + dy * dy
+                if best_d is None or d < best_d:
+                    best, best_d = s, d
+            return best
+
+        def is_year(s):
+            return s["name"].endswith("_year") or bool(
                 re.fullmatch(
                     r"(на\s+)?20\d\d(\s*г\.?)?",
                     s["text"].replace("\u00a0", " ").strip(),
                 )
-                and s is not val_s
-            ):
-                if "year" not in tile:
-                    tile["year"] = s["text"]
-                    tile["yearX"], tile["yearY"] = sx, sy
-            elif s["text"] == "128" or (
+            )
+
+        def is_rank(s):
+            return s["name"].endswith("_rank") or bool(re.fullmatch(r"\d+/\d+", s["text"].replace(" ", "")))
+
+        def is_bench_num(s):
+            return s["text"] == "128" or (
                 s["text"].replace(",", ".").replace(" ", "").isdigit()
                 and s["name"].startswith("TextBox")
                 and len(s["text"]) <= 4
                 and s["x"] > val_s["x"] + 0.15
-            ):
-                if value_name.startswith("median"):
-                    tile["benchmark"] = s["text"]
-                    tile["benchX"], tile["benchY"] = sx, sy
-            elif is_avg_caption(s["text"]) or "world average" in s["text"].lower() or "moyenne mondiale" in s["text"].lower() or "среднее по миру" in s["text"]:
-                tile["benchmarkLabel"] = s["text"]
-                tile["benchLabelX"], tile["benchLabelY"] = sx, sy
+            )
+
+        def is_bench_caption(s):
+            low = s["text"].lower()
+            return (
+                is_avg_caption(s["text"])
+                or "world average" in low
+                or "moyenne mondiale" in low
+                or "среднее по миру" in s["text"]
+            )
+
+        # Same row only. A 0.55″ window stole the rank of the row below.
+        rank_s = closest(is_rank, 0.9, 0.15)
+        if rank_s:
+            tile["rank"] = rank_s["text"].replace(" ", "")
+            tile["rankX"], tile["rankY"] = _rel(group, rank_s)
+        year_s = closest(is_year, 0.25, 0.28)
+        if year_s:
+            tile["year"] = year_s["text"]
+            tile["yearX"], tile["yearY"] = _rel(group, year_s)
+        if value_name.startswith("median"):
+            bench_s = closest(is_bench_num, 0.8, 0.15)
+            if bench_s:
+                tile["benchmark"] = bench_s["text"]
+                tile["benchX"], tile["benchY"] = _rel(group, bench_s)
+            cap_s = closest(is_bench_caption, 0.8, 0.3)
+            if cap_s:
+                tile["benchmarkLabel"] = cap_s["text"]
+                tile["benchLabelX"], tile["benchLabelY"] = _rel(group, cap_s)
         tiles.append(tile)
     for alt in social_groups:
         if group["x"] - 0.05 <= alt["x"] <= group["x"] + group["w"]:

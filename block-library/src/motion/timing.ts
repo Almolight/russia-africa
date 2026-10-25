@@ -13,6 +13,12 @@ function riseTokens() {
   }
 }
 
+/** Корень часов появления: панель вешает reveal на .ra-lanes, галерея — на .stage. */
+function motionRoot(el: HTMLElement | null): HTMLElement | null {
+  if (!el) return null
+  return (el.closest('.ra-lanes') ?? el.closest('.stage')) as HTMLElement | null
+}
+
 /** Длительность всплытия конкретного блока от момента reveal. */
 export function blockRiseOffsetMs(el: HTMLElement | null): number {
   if (!MOTION_BLOCK_RISE || !el) return 0
@@ -28,7 +34,7 @@ export function blockRiseOffsetMs(el: HTMLElement | null): number {
  */
 export function stageRiseDoneMs(el: HTMLElement | null): number {
   if (!MOTION_BLOCK_RISE || !el) return 0
-  const stage = el.closest('.stage') as HTMLElement | null
+  const stage = motionRoot(el)
   const { riseDur, riseStagger } = riseTokens()
   if (!stage) return riseDur
 
@@ -52,17 +58,22 @@ export function chartGrowMs(): number {
   return Math.max(fromCss, CHART_ANIM_MS)
 }
 
-/** Рост графика + запас на CSS stagger баров, после чего можно подписи. */
+/**
+ * Подписи на столбцах — когда бар уже почти дошёл, без хвоста stagger×6.
+ * Раньше ждали полный рост + 6 шагов и цифры вспыхивали с опозданием.
+ */
+export function chartNumberOffsetMs(): number {
+  return Math.round(chartGrowMs() * 0.45)
+}
+
+/** @deprecated используй chartNumberOffsetMs */
 export function chartDoneOffsetMs(): number {
-  if (typeof document === 'undefined') return CHART_ANIM_MS + 280
-  const root = getComputedStyle(document.documentElement)
-  const stagger = readMs(root.getPropertyValue('--chart-grow-stagger'), 50)
-  return chartGrowMs() + stagger * 6 + 40
+  return chartNumberOffsetMs()
 }
 
 /** Сколько ждать от now до (revealAt + offset). */
 export function msUntilRevealOffset(el: HTMLElement, offsetFromReveal: number): number {
-  const stage = el.closest('.stage') as HTMLElement | null
+  const stage = motionRoot(el)
   const revealAt = stage ? Number(stage.dataset.revealAt) : NaN
   if (Number.isFinite(revealAt)) {
     return Math.max(0, revealAt + offsetFromReveal - performance.now())
@@ -79,7 +90,7 @@ export function afterRevealOffset(
   offsetFromReveal: number,
   play: () => void,
 ): () => void {
-  const stage = el.closest('.stage') as HTMLElement | null
+  const stage = motionRoot(el)
 
   const arm = () => {
     const id = window.setTimeout(play, msUntilRevealOffset(el, offsetFromReveal) + 16)

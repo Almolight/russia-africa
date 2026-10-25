@@ -1,0 +1,49 @@
+=== algeria (Алжир) ===
+  blocks: energy, food, water, edu, pop
+  dirs: ['energy', 'food', 'human']
+=== angola (Ангола) ===
+  blocks: energy, digit, edu, pop
+  dirs: ['energy', 'info', 'human']
+=== the-gambia (Гамбия) ===
+  blocks: energy, food, water, edu, pop
+  dirs: ['energy', 'food', 'human']
+=== ghana (Гана) ===
+  blocks: energy, food, water, edu, pop
+  dirs: ['energy', 'food', 'human']
+=== guinea-bissau (Гвинея-Биссау) ===
+  blocks: roads, ports, food, water, edu, pop
+  dirs: ['logistics', 'food', 'human']
+=== cote-d-ivoire (Кот-д'Ивуар) ===
+  blocks: food, water, edu, pop, tourism
+  dirs: ['food', 'human', 'urban']
+=== lesotho (Лесото) ===
+  blocks: food, water, energy, edu, pop
+  dirs: ['food', 'energy', 'human']
+=== liberia (Либерия) ===
+  blocks: energy, roads, rails, edu, pop
+  dirs: ['energy', 'logistics', 'human']
+=== mauritania (Мавритания) ===
+  blocks: food, water, energy, edu, pop
+  dirs: ['food', 'energy', 'human']
+=== mali (Мали) ===
+  blocks: energy, food, water, roads
+  dirs: ['energy', 'food', 'logistics']
+=== senegal (Сенегал) ===
+  blocks: food, water, edu, pop, digit
+  dirs: ['food', 'human', 'info']
+=== tanzania (Танзания) ===
+  blocks: top-com, roads, rails, food, water
+  dirs: ['energy', 'logistics', 'food']
+=== togo (Того) ===
+  blocks: energy, roads, rails, food, water
+  dirs: ['energy', 'logistics', 'food']
+=== tunisia (Тунис) ===
+  blocks: food, water, energy, edu, pop
+  dirs: ['food', 'energy', 'human']
+=== eswatini (Эсватини) ===
+  blocks: food, water, energy, edu, pop
+  dirs: ['food', 'energy', 'human']
+
+deck: replaced=15 added=0 total=32
+wrote d:\Projects\Россия - Африка\block-library\src\data\deck.json
+updated catalog d:\Projects\Россия - Африка\block-library\src\panel\countryCatalog.ts

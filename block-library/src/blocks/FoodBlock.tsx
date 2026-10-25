@@ -36,6 +36,8 @@ export type FoodBlockProps = {
   /** Верх оси из valAx. Без пропа — шкала Бурунди, 0–3000. */
   yMax?: number
   yTicks?: number[]
+  /** Подпись над столбцом, напр. «ккал». */
+  totalUnit?: string
   width?: number | string
   height?: number | string
 }
@@ -53,15 +55,17 @@ function BarTotalLabel({
   width: w = 0,
   value,
   text,
-}: LabelProps & { text: number }) {
+  unit,
+}: LabelProps & { text: number; unit?: string }) {
   if (value == null || value <= 0) return null
+  const label = unit ? `${text} ${unit}` : String(text)
   return (
     <ChartNumberSvg
       x={x + w / 2}
-      y={y - 4}
-      value={String(text)}
+      y={y - 16}
+      value={label}
       className="food__bar-label"
-      width={56}
+      width={unit ? 96 : 56}
       height={20}
     />
   )
@@ -83,6 +87,7 @@ export function FoodBlock({
   commentColor = '#D9E9F5',
   yMax: yMaxProp,
   yTicks: yTicksProp,
+  totalUnit = 'ккал',
   width = 560,
   height,
 }: FoodBlockProps) {
@@ -122,7 +127,7 @@ export function FoodBlock({
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={data}
-                  margin={{ top: 18, right: 4, left: 0, bottom: 2 }}
+                  margin={{ top: 28, right: 4, left: 0, bottom: 2 }}
                   barCategoryGap="18%"
                   barGap={6}
                 >
@@ -168,7 +173,7 @@ export function FoodBlock({
                       >
                         <LabelList
                           content={(props) => (
-                            <BarTotalLabel {...props} text={africaTotal} />
+                            <BarTotalLabel {...props} text={africaTotal} unit={totalUnit} />
                           )}
                         />
                       </Bar>
@@ -186,7 +191,7 @@ export function FoodBlock({
                             {isTop ? (
                               <LabelList
                                 content={(props) => (
-                                  <BarTotalLabel {...props} text={countryTotal} />
+                                  <BarTotalLabel {...props} text={countryTotal} unit={totalUnit} />
                                 )}
                               />
                             ) : null}
