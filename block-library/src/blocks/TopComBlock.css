@@ -24,7 +24,8 @@
 
 .topcom {
   position: relative;
-  height: calc(350px * var(--u, 1));
+  width: 100%;
+  height: 100%;
   background: #fff;
   font-family: Arial, Helvetica, sans-serif;
   color: #000;
@@ -65,7 +66,8 @@
 }
 
 .topcom__place {
-  left: calc(506px * var(--u, 1));
+  left: auto;
+  right: calc(4px * var(--u, 1));
   top: calc(29px * var(--u, 1));
   width: calc(76px * var(--u, 1));
   padding: calc(6px * var(--u, 1)) calc(13px * var(--u, 1)) 0 0;
@@ -78,17 +80,23 @@
 .topcom__chart {
   position: absolute;
   left: 0;
+  right: 0;
   top: calc(88px * var(--u, 1));
-  width: 100%;
-  height: calc(244px * var(--u, 1));
+  bottom: calc(28px * var(--u, 1));
+  width: auto;
+  height: auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .topcom__rows {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(18px * var(--u, 1));
-  height: calc(202px * var(--u, 1));
+  position: relative;
+  left: auto;
+  right: auto;
+  top: auto;
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
   display: flex;
   flex-direction: column;
 }
@@ -96,7 +104,7 @@
 .topcom__row {
   flex: 1;
   display: grid;
-  grid-template-columns: calc(188px * var(--u, 1)) calc(322px * var(--u, 1)) minmax(0, 1fr);
+  grid-template-columns: calc(188px * var(--u, 1)) minmax(0, 1fr) calc(88px * var(--u, 1));
   align-items: center;
   min-height: 0;
 }
@@ -140,15 +148,25 @@
 }
 
 .topcom__axis {
-  position: absolute;
-  left: calc(188px * var(--u, 1));
-  top: calc(220px * var(--u, 1));
-  width: calc(322px * var(--u, 1));
+  position: relative;
+  left: auto;
+  top: auto;
+  flex: none;
+  display: grid;
+  grid-template-columns: calc(188px * var(--u, 1)) minmax(0, 1fr) calc(88px * var(--u, 1));
+  width: auto;
   height: calc(24px * var(--u, 1));
+  border-top: none;
+}
+
+.topcom__axis-track {
+  grid-column: 2;
+  position: relative;
+  height: 100%;
   border-top: 1px solid #000;
 }
 
-.topcom__axis > span {
+.topcom__axis-track > span {
   position: absolute;
   top: 0;
   transform: translateX(-50%);
@@ -158,7 +176,7 @@
   white-space: nowrap;
 }
 
-.topcom__axis > span > i {
+.topcom__axis-track > span > i {
   position: absolute;
   top: 0;
   left: 50%;
@@ -170,8 +188,9 @@
 
 .topcom__source {
   left: calc(2px * var(--u, 1));
-  top: calc(321px * var(--u, 1));
-  width: calc(220px * var(--u, 1));
+  top: auto;
+  bottom: 0;
+  width: calc(280px * var(--u, 1));
   padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
   font-size: calc(15px * var(--u, 1));
   font-style: italic;

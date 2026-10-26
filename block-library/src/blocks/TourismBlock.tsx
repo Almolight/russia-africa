@@ -112,7 +112,12 @@ export function TourismBlock({
 
         <div className="tourism__chart" ref={chartRef}>
           {chartOn || !charts ? (
-            <PieChart width={Math.round(300 * u)} height={Math.round(270 * u)} style={{ overflow: 'visible' }}>
+            <PieChart
+              width={Math.round(300 * u)}
+              height={Math.round(270 * u)}
+              margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+              style={{ overflow: 'visible' }}
+            >
               <Pie
                 data={slices}
                 dataKey="value"
@@ -163,13 +168,19 @@ export function TourismBlock({
           {kpis.map((k, i) => (
             <div className="tourism__kpi" data-i={i} key={i}>
               <div className="tourism__kpi-label"><TextSwap text={k.label} /></div>
-              <NumberPopIn className="tourism__kpi-val" value={k.value} delayMs={i * 90} />
-              <div className="tourism__kpi-year">{k.year}</div>
-              <div className="tourism__kpi-bench">{k.benchmark}</div>
-              <div className="tourism__kpi-bench-lbl"><TextSwap text={k.benchmarkLabel} /></div>
+              <div className="tourism__kpi-nums">
+                <div className="tourism__kpi-pair">
+                  <NumberPopIn className="tourism__kpi-val" value={k.value} delayMs={i * 90} />
+                  <div className="tourism__kpi-year">{k.year}</div>
+                </div>
+                <div className="tourism__kpi-pair">
+                  <div className="tourism__kpi-bench">{k.benchmark}</div>
+                  <div className="tourism__kpi-bench-lbl"><TextSwap text={k.benchmarkLabel} /></div>
+                </div>
+              </div>
+              {i === 0 ? <div className="tourism__dash" /> : null}
             </div>
           ))}
-          <div className="tourism__dash" />
           <footer className="tourism__source tourism__source--right"><TextSwap text={source} /></footer>
         </div>
       </div>

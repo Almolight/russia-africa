@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import {
   Bar,
   BarChart,
@@ -10,6 +11,7 @@ import {
 import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { ChartNumberSvg } from '../motion/ChartNumber'
 import { useChartEnter } from '../motion/useChartEnter'
+import { axisLine, plotFoot, tickLine } from './shared/chartAxis'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './FoodBlock.css'
 import { TextSwap } from '../motion/TextSwap'
@@ -66,9 +68,7 @@ function BarTotalLabel({
   width: w,
   value,
   text,
-  light,
-}: LabelProps & { text: number; light?: boolean }) {
-  const u = useBlockScale()
+}: LabelProps & { text: number }) {
   const px = num(x) ?? 0
   const py = num(y) ?? 0
   const pw = num(w) ?? 0
@@ -77,11 +77,11 @@ function BarTotalLabel({
   return (
     <ChartNumberSvg
       x={px + pw / 2}
-      y={py + 10 * u}
+      y={py - 8}
       value={String(text)}
-      className={light ? 'food__bar-label food__bar-label--light' : 'food__bar-label'}
-      width={Math.max(28 * u, pw)}
-      height={14 * u}
+      className="food__bar-label"
+      width={Math.max(36, pw)}
+      height={18}
     />
   )
 }
@@ -120,8 +120,29 @@ export function FoodBlock({
   const u = useBlockScale()
   const yMax = yMaxProp ?? 3000
   const yTicks = yTicksProp ?? [0, 500, 1000, 1500, 2000, 2500, 3000]
-  const { ref: chartRef, seriesHide, anim } = useChartEnter(
+  const { ref: chartRef, chartClass } = useChartEnter(
     `${countryTotal}|${africaTotal}|${segments.map((s) => s.value).join(',')}`,
+  )
+  const xTick = useMemo(
+    () =>
+      makeAxisTickPop({
+        fontSize: 15 * u,
+        fill: '#111',
+        dy: 2,
+        height: Math.round(16 * u),
+      }),
+    [u],
+  )
+  const yTick = useMemo(
+    () =>
+      makeAxisTickPop({
+        fontSize: 15 * u,
+        fill: '#111',
+        textAnchor: 'end',
+        dx: -2,
+        height: Math.round(20 * u),
+      }),
+    [u],
   )
 
   return (
@@ -138,11 +159,11 @@ export function FoodBlock({
           <p className="food__info"><TextSwap text={info} /></p>
 
           <div className="food__chart-row">
-            <div className="food__chart" ref={chartRef}>
+            <div className={`food__chart ${chartClass}`} ref={chartRef}>
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={data}
-                  margin={{ top: 8 * u, right: 4 * u, left: 0, bottom: 2 * u }}
+                  margin={{ top: 16 * u, right: 4 * u, left: 0, bottom: 2 }}
                   barCategoryGap="18%"
                   barGap={6}
                 >
@@ -153,29 +174,19 @@ export function FoodBlock({
                   />
                   <XAxis
                     dataKey="name"
-                    tick={makeAxisTickPop({
-                      fontSize: 15 * u,
-                      fill: '#111',
-                      dy: 10,
-                      height: Math.round(20 * u),
-                    })}
-                    axisLine={{ stroke: '#111', strokeWidth: 1 }}
+                    tick={xTick}
+                    height={plotFoot(u)}
+                    axisLine={axisLine}
                     tickLine={false}
-                    tickMargin={6}
+                    tickMargin={2}
                   />
                   <YAxis
                     domain={[0, yMax]}
                     ticks={yTicks}
                     interval={0}
-                    tick={makeAxisTickPop({
-                      fontSize: 15 * u,
-                      fill: '#111',
-                      textAnchor: 'end',
-                      dx: -2,
-                      height: Math.round(20 * u),
-                    })}
-                    axisLine={{ stroke: '#111', strokeWidth: 1 }}
-                    tickLine={{ stroke: '#111', strokeWidth: 1 }}
+                    tick={yTick}
+                    axisLine={axisLine}
+                    tickLine={tickLine}
                     width={40}
                     tickMargin={3}
                   />
@@ -184,16 +195,13 @@ export function FoodBlock({
                     stackId="kcal"
                     fill={africaColor}
                     maxBarSize={56 * u}
-                    hide={seriesHide}
-                    {...anim}
+                    isAnimationActive={false}
                   >
-                    {!seriesHide ? (
-                      <LabelList
-                        content={(props) => (
-                          <BarTotalLabel {...props} text={africaTotal} />
-                        )}
-                      />
-                    ) : null}
+                    <LabelList
+                      content={(props) => (
+                        <BarTotalLabel {...props} text={africaTotal} />
+                      )}
+                    />
                   </Bar>
                   {stackBottomToTop.map((s, i) => {
                     const isTop = i === stackBottomToTop.length - 1
@@ -204,13 +212,12 @@ export function FoodBlock({
                         stackId="kcal"
                         fill={s.color}
                         maxBarSize={56 * u}
-                        hide={seriesHide}
-                        {...anim}
+                        isAnimationActive={false}
                       >
-                        {!seriesHide && isTop ? (
+                        {isTop ? (
                           <LabelList
                             content={(props) => (
-                              <BarTotalLabel {...props} text={countryTotal} light />
+                              <BarTotalLabel {...props} text={countryTotal} />
                             )}
                           />
                         ) : null}

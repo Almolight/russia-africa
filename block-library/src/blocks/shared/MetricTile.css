@@ -10,7 +10,7 @@
 
 .metric-tile__value {
   font-size: calc(18px * var(--u, 1));
-  font-weight: 700;
+  font-weight: 400;
   color: var(--navy);
   line-height: 1.05;
 }
@@ -28,7 +28,7 @@
 }
 
 .metric-tile__rank {
-  font-weight: 700;
+  font-weight: 400;
   color: var(--green);
 }
 
@@ -45,7 +45,7 @@
 
 .metric-tile__bench-val {
   font-size: calc(10px * var(--u, 1));
-  font-weight: 700;
+  font-weight: 400;
   color: var(--danger);
 }
 

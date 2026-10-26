@@ -2,7 +2,7 @@
 
 :root {
   --chart-grow-dur: 720ms;
-  --chart-grow-ease: cubic-bezier(0.22, 0.82, 0.2, 1);
+  --chart-grow-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --chart-grow-stagger: 70ms;
 }
 
@@ -39,6 +39,45 @@
   opacity: 1;
 }
 
+@keyframes t-clip-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes t-clip-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Весь слой столбцов целиком — не каждый path (fill-box на path даёт запинку). */
+.food__chart.t-chart-grow g:has(> .recharts-bar),
+.water__chart.t-chart-grow g:has(> .recharts-bar),
+.pop__chart.t-chart-grow g:has(> .recharts-bar) {
+  clip-path: inset(100% 0 0 0);
+}
+
+.agro__chart.t-chart-grow g:has(> .recharts-bar) {
+  clip-path: inset(0 100% 0 0);
+}
+
+.food__chart.t-chart-grow.is-chart-in g:has(> .recharts-bar),
+.water__chart.t-chart-grow.is-chart-in g:has(> .recharts-bar),
+.pop__chart.t-chart-grow.is-chart-in g:has(> .recharts-bar) {
+  animation: t-clip-up var(--chart-grow-dur) var(--chart-grow-ease) both;
+}
+
+.agro__chart.t-chart-grow.is-chart-in g:has(> .recharts-bar) {
+  animation: t-clip-right var(--chart-grow-dur) var(--chart-grow-ease) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .t-chart-grow .energy__bar,
   .t-chart-grow .topcom__bar,
@@ -49,5 +88,13 @@
     transform: none !important;
     opacity: 1 !important;
     transition: none !important;
+  }
+
+  .food__chart.t-chart-grow g:has(> .recharts-bar),
+  .water__chart.t-chart-grow g:has(> .recharts-bar),
+  .pop__chart.t-chart-grow g:has(> .recharts-bar),
+  .agro__chart.t-chart-grow g:has(> .recharts-bar) {
+    clip-path: none !important;
+    animation: none !important;
   }
 }

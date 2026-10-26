@@ -97,6 +97,7 @@ export function TopComBlock({
             })}
           </div>
           <div className="topcom__axis">
+            <div className="topcom__axis-track">
             {ticks.map((t, i) => (
               <span key={t} style={{ left: `${xMax > 0 ? (t / xMax) * 100 : 0}%` }}>
                 <i />
@@ -107,6 +108,7 @@ export function TopComBlock({
                 />
               </span>
             ))}
+            </div>
           </div>
         </div>
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type TransitionEvent } from 'react'
 import { EmbedProvider } from '../embed/EmbedContext'
-import { MOTION_BLOCK_RISE, MOTION_DASH_EXIT } from '../motion/enabled'
+import { CHART_ANIM_MS, MOTION_BLOCK_RISE, MOTION_DASH_EXIT } from '../motion/enabled'
 import { SlideMotionContext } from '../motion/SlideMotionContext'
 import { readMs } from '../motion/timing'
 import { TextSwap } from '../motion/TextSwap'
@@ -33,9 +33,18 @@ const SEPY = [128, 403, 677, 952]
 const SEP_LEFT = 40
 const SEP_WIDTH = 1410
 const LANE_PAD_Y = 12
-const LANE_PAD_X = 8
-const CELL_GAP = 14
+const LANE_PAD_BOTTOM = 6
+const LANE_PAD_X = 16
+const CELL_GAP = 40
 const MAP_CHART_GAP = 24
+/** Full-grid: 3 колонки, широкие блоки на 2, digit на всю строку. */
+const GRID_COLS = 3
+const SPAN2_TYPES = new Set(['energy', 'tourism'])
+const SPAN2_IN = 4.8
+/** Один блок шире двух колонок (digit ~10″) занимает всю строку. */
+const SPAN3_IN = 7.2
+/** Только эти блоки тянем на высоту ячейки — KPI (edu/health) не трогаем. */
+const STRETCH_CHARTS = new Set(['food', 'water', 'agro', 'tourism'])
 /** Map occupies at most this fraction of content width. */
 const MAX_MAP_FRAC = 0.4
 /** Cluster blocks into the same row when Y is within this (inches). */
@@ -142,6 +151,29 @@ export function DirsColumn({
   )
 }
 
+function blockColSpan(block: DeckBlock): 1 | 2 {
+  if (SPAN2_TYPES.has(block.type) || block.w >= SPAN2_IN) return 2
+  return 1
+}
+
+function rowColSpans(blocks: DeckBlock[]): number[] {
+  if (blocks.length === 1 && blocks[0]!.w >= SPAN3_IN) return [3]
+  const spans = blocks.map(blockColSpan)
+  const sum = spans.reduce((a, b) => a + b, 0)
+  if (sum <= GRID_COLS) return spans
+  if (blocks.length >= 3) return blocks.map(() => 1)
+  if (blocks.length === 2) {
+    const wide = spans[0] === 2 ? 0 : 1
+    return wide === 0 ? [2, 1] : [1, 2]
+  }
+  return [1]
+}
+
+function spanWidths(spans: number[], innerW: number): number[] {
+  const unit = (innerW - CELL_GAP * (GRID_COLS - 1)) / GRID_COLS
+  return spans.map((s) => Math.floor(s * unit + (s - 1) * CELL_GAP))
+}
+
 function clusterRows(blocks: DeckBlock[]): DeckBlock[][] {
   const sorted = [...blocks].sort((a, b) => a.y - b.y || a.x - b.x)
   const rows: DeckBlock[][] = []
@@ -187,16 +219,19 @@ function FittedBlock({
   /** Доля к 166×258, чтобы плашки food/water совпали после разного fit-scale. */
   commentK?: number
 }) {
-  const { designW, designH, scale: fit } = blockFit(block.type, boxW, boxH, {
+  const stretch = STRETCH_CHARTS.has(block.type)
+  // digit уже вписан в полосу (padding ленты); --u от полной ячейки, иначе холст не доходит до краёв.
+  const fitH = stretch || block.type === 'digit' ? boxH : Math.max(80, boxH - LANE_PAD_Y)
+  const { scale: fit } = blockFit(block.type, boxW, fitH, {
     w: block.w,
     h: block.h,
   })
-  // Пиксели макета × доля ячейки, без zoom/transform — иначе ClearType мылит жирный.
-  const visualW = Math.max(1, Math.floor(designW * fit))
-  const visualH = Math.max(1, Math.floor(designH * fit))
+  // Ячейка сетки — и есть размер блока (1 или 2 колонки). --u только для кегля.
+  const visualW = Math.max(1, Math.round(boxW))
+  const visualH = Math.max(1, Math.round(boxH))
   const fitStyle = {
-    width: visualW,
-    height: visualH,
+    width: '100%',
+    height: '100%',
     ['--u' as string]: String(fit),
     ['--comment-k' as string]: commentK,
   }
@@ -207,8 +242,8 @@ function FittedBlock({
         position: 'relative',
         left: 'auto',
         top: 'auto',
-        width: boxW,
-        height: boxH,
+        width: '100%',
+        height: '100%',
         zIndex: block.type === 'treemap-cell' ? 2 : 1,
         ['--block-rise-i' as string]: riseI,
       }}
@@ -242,6 +277,7 @@ function LaneRow({
   riseStart,
   width,
   left,
+  useGrid,
 }: {
   band: Band
   blocks: DeckBlock[]
@@ -250,19 +286,24 @@ function LaneRow({
   riseStart: number
   width: number
   left: number
+  useGrid: boolean
 }) {
-  const maxH = Math.max(band.height - LANE_PAD_Y * 2, 80)
+  const maxH = Math.max(band.height - LANE_PAD_Y - LANE_PAD_BOTTOM, 80)
   const innerW = Math.max(width - LANE_PAD_X * 2, 100)
-  const colGap = CELL_GAP * Math.max(0, blocks.length - 1)
-  const usableW = Math.max(innerW - colGap, 100)
-  const sumW = blocks.reduce((a, b) => a + b.w, 0) || 1
-  const widths = blocks.map((b) => Math.floor((usableW * b.w) / sumW))
-  // Prefer width-driven height so blocks keep design proportions; clamp to lane.
+  const spans = useGrid ? rowColSpans(blocks) : blocks.map(() => 1)
+  const widths = useGrid
+    ? spanWidths(spans, innerW)
+    : (() => {
+        const colGap = CELL_GAP * Math.max(0, blocks.length - 1)
+        const usableW = Math.max(innerW - colGap, 100)
+        const sumW = blocks.reduce((a, b) => a + b.w, 0) || 1
+        return blocks.map((b) => Math.floor((usableW * b.w) / sumW))
+      })()
   const naturalH = Math.max(
     ...blocks.map((b, i) => naturalBlockH(b.type, widths[i]!, b.h)),
     80,
   )
-  const rowH = Math.min(Math.round(naturalH), maxH)
+  const rowH = useGrid ? maxH : Math.min(Math.round(naturalH), maxH)
   const underSection = blocks.some(
     (b) => b.type === 'food' && Boolean(b.props.sectionTitle),
   )
@@ -279,7 +320,6 @@ function LaneRow({
     if (sf > 0) commentK[foodI] = s / sf
     if (sw > 0) commentK[waterI] = s / sw
   }
-
   return (
     <div
       className="ra-lane"
@@ -290,14 +330,18 @@ function LaneRow({
         height: band.height,
       }}
     >
-      <div className="ra-lane__row" style={{ gap: CELL_GAP, height: rowH }}>
+      <div
+        className={`ra-lane__row${useGrid ? ' ra-lane__row--grid' : ''}`}
+        style={{ gap: CELL_GAP, height: rowH }}
+      >
         {blocks.map((block, ci) => {
           const boxW = widths[ci]!
+          const span = spans[ci] ?? 1
           return (
             <div
               key={`${block.type}-${block.x}-${block.y}`}
-              className="ra-lane__cell"
-              style={{ width: boxW, height: rowH }}
+              className={`ra-lane__cell${useGrid && span === 3 ? ' ra-lane__cell--span3' : useGrid && span === 2 ? ' ra-lane__cell--span2' : ''}`}
+              style={useGrid ? undefined : { width: boxW, height: rowH }}
             >
               <FittedBlock
                 block={block}
@@ -433,7 +477,7 @@ export function CountrySlide({
         doneTimer = window.setTimeout(() => {
           setMotionPlay(false)
           onEntranceDone?.()
-        }, riseDoneMs + 720 + 80)
+        }, riseDoneMs + CHART_ANIM_MS + 500 + 160)
       })
     })
     return () => {
@@ -568,6 +612,7 @@ export function CountrySlide({
                       riseStart={start}
                       width={chartsWidth}
                       left={chartsLeft}
+                      useGrid={!isMapPage}
                     />
                   )
                 })}

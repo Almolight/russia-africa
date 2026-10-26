@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import {
   Bar,
   BarChart,
@@ -9,6 +10,7 @@ import {
 import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { ChartNumberSvg } from '../motion/ChartNumber'
 import { useChartEnter } from '../motion/useChartEnter'
+import { axisLine, plotFoot, tickLine } from './shared/chartAxis'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './AgroBlock.css'
 import { TextSwap } from '../motion/TextSwap'
@@ -37,6 +39,7 @@ export type AgroBlockProps = {
   series?: AgroSeries[]
   source: string
   width?: number | string
+  height?: number | string
   xMax?: number
   /** Деления оси из valAx (Бурунди 0…4, Египет 0…60 шаг 10). */
   xTicks?: number[]
@@ -86,15 +89,15 @@ function SegmentLabel({ x, y, width, height, value, payload, dataKey }: LabelPro
   const h = num(height) ?? 0
   if (n == null || n < 0.5) return null
   const shown = Math.round(n)
-  if (shown <= 0 || w < 8) return null
+  if (shown <= 0 || w < 4) return null
   return (
     <ChartNumberSvg
       x={(num(x) ?? 0) + w / 2}
       y={(num(y) ?? 0) + h / 2}
       value={String(shown)}
       className="agro__seg-label"
-      width={Math.max(14, Math.min(w, 40))}
-      height={Math.max(14, Math.min(h, 20))}
+      width={Math.max(22, Math.min(w, 48))}
+      height={Math.max(16, Math.min(h, 22))}
     />
   )
 }
@@ -107,6 +110,7 @@ export function AgroBlock({
   series = DEFAULT_SERIES,
   source,
   width = 600,
+  height,
   xMax = 4,
   xTicks,
 }: AgroBlockProps) {
@@ -122,12 +126,22 @@ export function AgroBlock({
       ? xTicks
       : Array.from({ length: 5 }, (_, i) => Math.round((xMax * i) / 4))
   const u = useBlockScale()
-  const { ref: chartRef, seriesHide, anim } = useChartEnter(
+  const { ref: chartRef, chartClass } = useChartEnter(
     crops.map((c) => `${c.consumption}|${c.processing ?? 0}|${c.export ?? 0}`).join(';'),
+  )
+  const xTick = useMemo(
+    () =>
+      makeAxisTickPop({
+        fontSize: 15 * u,
+        fill: '#111',
+        dy: 2,
+        height: Math.round(16 * u),
+      }),
+    [u],
   )
 
   return (
-    <BlockShell id="agro" status={status} width={width} className="agro-block">
+    <BlockShell id="agro" status={status} width={width} height={height} className="agro-block">
       <div className="agro">
         <h3 className="agro__title"><TextSwap text={title} /></h3>
         <p className="agro__subtitle"><TextSwap text={subtitle} /></p>
@@ -141,12 +155,12 @@ export function AgroBlock({
             ))}
           </ul>
 
-          <div className="agro__chart" ref={chartRef}>
+          <div className={`agro__chart ${chartClass}`} ref={chartRef}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 layout="vertical"
                 data={data}
-                margin={{ top: 4 * u, right: 16 * u, left: 12 * u, bottom: 22 * u }}
+                margin={{ top: 4 * u, right: 16 * u, left: 12 * u, bottom: 2 }}
                 barCategoryGap="12%"
               >
                 <XAxis
@@ -154,15 +168,11 @@ export function AgroBlock({
                   domain={[0, xMax]}
                   ticks={ticks}
                   interval={0}
-                  tick={makeAxisTickPop({
-                    fontSize: 15 * u,
-                    fill: '#111',
-                    dy: 8,
-                    height: Math.round(20 * u),
-                  })}
-                  axisLine={{ stroke: '#111', strokeWidth: 1 }}
-                  tickLine={{ stroke: '#111', strokeWidth: 1 }}
-                  tickMargin={4}
+                  tick={xTick}
+                  height={plotFoot(u)}
+                  axisLine={axisLine}
+                  tickLine={tickLine}
+                  tickMargin={2}
                   padding={{ left: 0, right: 0 }}
                 />
                 <YAxis
@@ -170,7 +180,7 @@ export function AgroBlock({
                   dataKey="name"
                   width={1}
                   tick={false}
-                  axisLine={{ stroke: '#111', strokeWidth: 1.25 }}
+                  axisLine={axisLine}
                   tickLine={false}
                 />
                 {series.map((s) => (
@@ -180,15 +190,12 @@ export function AgroBlock({
                     stackId="crop"
                     fill={s.color}
                     maxBarSize={36 * u}
-                    hide={seriesHide}
-                    {...anim}
+                    isAnimationActive={false}
                   >
-                    {!seriesHide ? (
-                      <LabelList
-                        dataKey={s.key}
-                        content={(props) => <SegmentLabel {...props} dataKey={s.key} />}
-                      />
-                    ) : null}
+                    <LabelList
+                      dataKey={s.key}
+                      content={(props) => <SegmentLabel {...props} dataKey={s.key} />}
+                    />
                   </Bar>
                 ))}
               </BarChart>

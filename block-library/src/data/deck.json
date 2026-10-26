@@ -9698,7 +9698,11 @@
             },
             "tiles": [
               {
-                "value": "91%",
+                "value": {
+                  "ru": "91%",
+                  "en": "91%",
+                  "fr": "91%"
+                },
                 "label": {
                   "ru": "Моб. подключения 3G+, % моб. подключений",
                   "en": "3G+ connections, % of mobile connections",
@@ -9710,7 +9714,11 @@
                 "labelX": 3.5014,
                 "labelY": 1.1216,
                 "labelSizePt": 5.0,
-                "rank": "22/54",
+                "rank": {
+                  "ru": "22/54",
+                  "en": "22/54",
+                  "fr": "22/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 1.301,
                 "year": {
@@ -9722,7 +9730,11 @@
                 "yearY": 1.4616
               },
               {
-                "value": "42",
+                "value": {
+                  "ru": "42",
+                  "en": "42",
+                  "fr": "42"
+                },
                 "label": {
                   "ru": "Медианная скорость загрузки по ШПД, Мбит/с*",
                   "en": "Median fixed broadband download speed, Mbps*",
@@ -9741,7 +9753,11 @@
                 },
                 "yearX": 5.6255,
                 "yearY": 1.4616,
-                "benchmark": "128",
+                "benchmark": {
+                  "ru": "128",
+                  "en": "128",
+                  "fr": "128"
+                },
                 "benchX": 5.9987,
                 "benchY": 1.301,
                 "benchmarkLabel": {
@@ -9753,7 +9769,11 @@
                 "benchLabelY": 1.4616
               },
               {
-                "value": "89%",
+                "value": {
+                  "ru": "89%",
+                  "en": "89%",
+                  "fr": "89%"
+                },
                 "label": {
                   "ru": "Моб. подключения, % населения",
                   "en": "Mobile connections, % of population",
@@ -9765,7 +9785,11 @@
                 "labelX": 5.6255,
                 "labelY": 0.604,
                 "labelSizePt": 5.0,
-                "rank": "32/54",
+                "rank": {
+                  "ru": "32/54",
+                  "en": "32/54",
+                  "fr": "32/54"
+                },
                 "rankX": 5.9987,
                 "rankY": 0.7775,
                 "year": {
@@ -9793,7 +9817,11 @@
                 "labelX": 3.5014,
                 "labelY": 0.604,
                 "labelSizePt": 5.0,
-                "rank": "6/54",
+                "rank": {
+                  "ru": "6/54",
+                  "en": "6/54",
+                  "fr": "6/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 0.7775,
                 "year": {
@@ -9805,7 +9833,11 @@
                 "yearY": 0.9528
               },
               {
-                "value": "32%",
+                "value": {
+                  "ru": "32%",
+                  "en": "32%",
+                  "fr": "32%"
+                },
                 "label": {
                   "ru": "Пользователи интернета, % населения",
                   "en": "Internet users, % of population",
@@ -9817,7 +9849,11 @@
                 "labelX": 3.5014,
                 "labelY": 0.0469,
                 "labelSizePt": 5.0,
-                "rank": "35/54",
+                "rank": {
+                  "ru": "35/54",
+                  "en": "35/54",
+                  "fr": "35/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 0.2291,
                 "year": {
@@ -9879,7 +9915,11 @@
                 "yearY": 1.5343
               },
               {
-                "value": "3",
+                "value": {
+                  "ru": "3",
+                  "en": "3",
+                  "fr": "3"
+                },
                 "label": {
                   "ru": "Количество\nЦОДов",
                   "en": "Number\nof data centers",
@@ -9893,7 +9933,11 @@
                 "labelSizePt": 5.0
               },
               {
-                "value": "9%",
+                "value": {
+                  "ru": "9%",
+                  "en": "9%",
+                  "fr": "9%"
+                },
                 "label": {
                   "ru": "Активные пользователи соц. сетей, % населения",
                   "en": "Active social media users, % of population",
@@ -9905,7 +9949,11 @@
                 "labelX": 5.6255,
                 "labelY": 0.0469,
                 "labelSizePt": 5.0,
-                "rank": "44/54",
+                "rank": {
+                  "ru": "44/54",
+                  "en": "44/54",
+                  "fr": "44/54"
+                },
                 "rankX": 5.9987,
                 "rankY": 0.2291,
                 "year": {
@@ -10798,7 +10846,11 @@
             },
             "tiles": [
               {
-                "value": "94%",
+                "value": {
+                  "ru": "94%",
+                  "en": "94%",
+                  "fr": "94%"
+                },
                 "label": {
                   "ru": "Моб. подключения 3G+, % моб. подключений",
                   "en": "3G+ connections, % of mobile connections",
@@ -10810,7 +10862,11 @@
                 "labelX": 3.5014,
                 "labelY": 1.1216,
                 "labelSizePt": 5.0,
-                "rank": "12/54",
+                "rank": {
+                  "ru": "12/54",
+                  "en": "12/54",
+                  "fr": "12/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 1.301,
                 "year": {
@@ -10822,7 +10878,11 @@
                 "yearY": 1.4616
               },
               {
-                "value": "26",
+                "value": {
+                  "ru": "26",
+                  "en": "26",
+                  "fr": "26"
+                },
                 "label": {
                   "ru": "Медианная скорость загрузки по ШПД, Мбит/с*",
                   "en": "Median fixed broadband download speed, Mbps*",
@@ -10841,7 +10901,11 @@
                 },
                 "yearX": 5.6255,
                 "yearY": 1.4616,
-                "benchmark": "128",
+                "benchmark": {
+                  "ru": "128",
+                  "en": "128",
+                  "fr": "128"
+                },
                 "benchX": 6.0759,
                 "benchY": 1.301,
                 "benchmarkLabel": {
@@ -10853,7 +10917,11 @@
                 "benchLabelY": 1.4616
               },
               {
-                "value": "167%",
+                "value": {
+                  "ru": "167%",
+                  "en": "167%",
+                  "fr": "167%"
+                },
                 "label": {
                   "ru": "Моб. подключения, % населения",
                   "en": "Mobile connections, % of population",
@@ -10865,7 +10933,11 @@
                 "labelX": 5.6255,
                 "labelY": 0.604,
                 "labelSizePt": 5.0,
-                "rank": "4/54",
+                "rank": {
+                  "ru": "4/54",
+                  "en": "4/54",
+                  "fr": "4/54"
+                },
                 "rankX": 6.0759,
                 "rankY": 0.7775,
                 "year": {
@@ -10893,7 +10965,11 @@
                 "labelX": 3.5014,
                 "labelY": 0.604,
                 "labelSizePt": 5.0,
-                "rank": "49/54",
+                "rank": {
+                  "ru": "49/54",
+                  "en": "49/54",
+                  "fr": "49/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 0.7775,
                 "year": {
@@ -10905,7 +10981,11 @@
                 "yearY": 0.9528
               },
               {
-                "value": "88%",
+                "value": {
+                  "ru": "88%",
+                  "en": "88%",
+                  "fr": "88%"
+                },
                 "label": {
                   "ru": "Пользователи интернета, % населения",
                   "en": "Internet users, % of population",
@@ -10917,7 +10997,11 @@
                 "labelX": 3.5014,
                 "labelY": 0.0469,
                 "labelSizePt": 5.0,
-                "rank": "2/54",
+                "rank": {
+                  "ru": "2/54",
+                  "en": "2/54",
+                  "fr": "2/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 0.2291,
                 "year": {
@@ -10979,7 +11063,11 @@
                 "yearY": 1.5343
               },
               {
-                "value": "1",
+                "value": {
+                  "ru": "1",
+                  "en": "1",
+                  "fr": "1"
+                },
                 "label": {
                   "ru": "Количество\nЦОДов",
                   "en": "Number\nof data centers",
@@ -10993,7 +11081,11 @@
                 "labelSizePt": 5.0
               },
               {
-                "value": "54%",
+                "value": {
+                  "ru": "54%",
+                  "en": "54%",
+                  "fr": "54%"
+                },
                 "label": {
                   "ru": "Активные пользователи соц. сетей, % населения",
                   "en": "Active social media users, % of population",
@@ -11005,7 +11097,11 @@
                 "labelX": 5.6255,
                 "labelY": 0.0469,
                 "labelSizePt": 5.0,
-                "rank": "7/54",
+                "rank": {
+                  "ru": "7/54",
+                  "en": "7/54",
+                  "fr": "7/54"
+                },
                 "rankX": 6.0759,
                 "rankY": 0.2291,
                 "year": {
@@ -20153,7 +20249,11 @@
             },
             "tiles": [
               {
-                "value": "95%",
+                "value": {
+                  "ru": "95%",
+                  "en": "95%",
+                  "fr": "95%"
+                },
                 "label": {
                   "ru": "Моб. подключения 3G+, % моб. подключений",
                   "en": "3G+ connections, % of mobile connections",
@@ -20165,7 +20265,11 @@
                 "labelX": 3.5014,
                 "labelY": 1.1216,
                 "labelSizePt": 5.0,
-                "rank": "7/54",
+                "rank": {
+                  "ru": "7/54",
+                  "en": "7/54",
+                  "fr": "7/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 1.301,
                 "year": {
@@ -20177,7 +20281,11 @@
                 "yearY": 1.4616
               },
               {
-                "value": "22",
+                "value": {
+                  "ru": "22",
+                  "en": "22",
+                  "fr": "22"
+                },
                 "label": {
                   "ru": "Медианная скорость загрузки по ШПД, Мбит/с*",
                   "en": "Median fixed broadband download speed, Mbps*",
@@ -20196,7 +20304,11 @@
                 },
                 "yearX": 5.6255,
                 "yearY": 1.4616,
-                "benchmark": "128",
+                "benchmark": {
+                  "ru": "128",
+                  "en": "128",
+                  "fr": "128"
+                },
                 "benchX": 5.9987,
                 "benchY": 1.301,
                 "benchmarkLabel": {
@@ -20208,7 +20320,11 @@
                 "benchLabelY": 1.4616
               },
               {
-                "value": "78%",
+                "value": {
+                  "ru": "78%",
+                  "en": "78%",
+                  "fr": "78%"
+                },
                 "label": {
                   "ru": "Моб. подключения, % населения",
                   "en": "Mobile connections, % of population",
@@ -20220,7 +20336,11 @@
                 "labelX": 5.6255,
                 "labelY": 0.604,
                 "labelSizePt": 5.0,
-                "rank": "37/54",
+                "rank": {
+                  "ru": "37/54",
+                  "en": "37/54",
+                  "fr": "37/54"
+                },
                 "rankX": 5.9987,
                 "rankY": 0.7775,
                 "year": {
@@ -20248,7 +20368,11 @@
                 "labelX": 3.5014,
                 "labelY": 0.604,
                 "labelSizePt": 5.0,
-                "rank": "18/54",
+                "rank": {
+                  "ru": "18/54",
+                  "en": "18/54",
+                  "fr": "18/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 0.7775,
                 "year": {
@@ -20260,7 +20384,11 @@
                 "yearY": 0.9528
               },
               {
-                "value": "41%",
+                "value": {
+                  "ru": "41%",
+                  "en": "41%",
+                  "fr": "41%"
+                },
                 "label": {
                   "ru": "Пользователи интернета, % населения",
                   "en": "Internet users, % of population",
@@ -20272,7 +20400,11 @@
                 "labelX": 3.5014,
                 "labelY": 0.0469,
                 "labelSizePt": 5.0,
-                "rank": "27/54",
+                "rank": {
+                  "ru": "27/54",
+                  "en": "27/54",
+                  "fr": "27/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 0.2291,
                 "year": {
@@ -20334,7 +20466,11 @@
                 "yearY": 1.5343
               },
               {
-                "value": "10",
+                "value": {
+                  "ru": "10",
+                  "en": "10",
+                  "fr": "10"
+                },
                 "label": {
                   "ru": "Количество\nЦОДов",
                   "en": "Number\nof data centers",
@@ -20348,7 +20484,11 @@
                 "labelSizePt": 5.0
               },
               {
-                "value": "14%",
+                "value": {
+                  "ru": "14%",
+                  "en": "14%",
+                  "fr": "14%"
+                },
                 "label": {
                   "ru": "Активные пользователи соц. сетей, % населения",
                   "en": "Active social media users, % of population",
@@ -20360,7 +20500,11 @@
                 "labelX": 5.6255,
                 "labelY": 0.0469,
                 "labelSizePt": 5.0,
-                "rank": "36/54",
+                "rank": {
+                  "ru": "36/54",
+                  "en": "36/54",
+                  "fr": "36/54"
+                },
                 "rankX": 5.9987,
                 "rankY": 0.2291,
                 "year": {
@@ -29605,7 +29749,11 @@
             },
             "tiles": [
               {
-                "value": "91%",
+                "value": {
+                  "ru": "91%",
+                  "en": "91%",
+                  "fr": "91%"
+                },
                 "label": {
                   "ru": "Моб. подключения 3G+, % моб. подключений",
                   "en": "3G+ connections, % of mobile connections",
@@ -29617,7 +29765,11 @@
                 "labelX": 3.5014,
                 "labelY": 1.1216,
                 "labelSizePt": 5.0,
-                "rank": "22/54",
+                "rank": {
+                  "ru": "22/54",
+                  "en": "22/54",
+                  "fr": "22/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 1.301,
                 "year": {
@@ -29629,7 +29781,11 @@
                 "yearY": 1.4616
               },
               {
-                "value": "44",
+                "value": {
+                  "ru": "44",
+                  "en": "44",
+                  "fr": "44"
+                },
                 "label": {
                   "ru": "Медианная скорость загрузки по ШПД, Мбит/с*",
                   "en": "Median fixed broadband download speed, Mbps*",
@@ -29648,7 +29804,11 @@
                 },
                 "yearX": 5.6255,
                 "yearY": 1.4616,
-                "benchmark": "128",
+                "benchmark": {
+                  "ru": "128",
+                  "en": "128",
+                  "fr": "128"
+                },
                 "benchX": 6.0759,
                 "benchY": 1.301,
                 "benchmarkLabel": {
@@ -29660,7 +29820,11 @@
                 "benchLabelY": 1.4616
               },
               {
-                "value": "122%",
+                "value": {
+                  "ru": "122%",
+                  "en": "122%",
+                  "fr": "122%"
+                },
                 "label": {
                   "ru": "Моб. подключения, % населения",
                   "en": "Mobile connections, % of population",
@@ -29672,7 +29836,11 @@
                 "labelX": 5.6255,
                 "labelY": 0.604,
                 "labelSizePt": 5.0,
-                "rank": "13/54",
+                "rank": {
+                  "ru": "13/54",
+                  "en": "13/54",
+                  "fr": "13/54"
+                },
                 "rankX": 6.0759,
                 "rankY": 0.7775,
                 "year": {
@@ -29700,7 +29868,11 @@
                 "labelX": 3.5014,
                 "labelY": 0.604,
                 "labelSizePt": 5.0,
-                "rank": "32/54",
+                "rank": {
+                  "ru": "32/54",
+                  "en": "32/54",
+                  "fr": "32/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 0.7775,
                 "year": {
@@ -29712,7 +29884,11 @@
                 "yearY": 0.9528
               },
               {
-                "value": "60%",
+                "value": {
+                  "ru": "60%",
+                  "en": "60%",
+                  "fr": "60%"
+                },
                 "label": {
                   "ru": "Пользователи Интернета, % населения",
                   "en": "Internet users, % of population",
@@ -29724,7 +29900,11 @@
                 "labelX": 3.5014,
                 "labelY": 0.0469,
                 "labelSizePt": 5.0,
-                "rank": "16/54",
+                "rank": {
+                  "ru": "16/54",
+                  "en": "16/54",
+                  "fr": "16/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 0.2291,
                 "year": {
@@ -29734,6 +29914,45 @@
                 },
                 "yearX": 3.5014,
                 "yearY": 0.394
+              },
+              {
+                "value": {
+                  "ru": "57%",
+                  "en": "57%",
+                  "fr": "57%"
+                },
+                "label": {
+                  "ru": "Доля населения, исп. цифровые платежи, %",
+                  "en": "Population using digital payments, %",
+                  "fr": "Population utilisant les paiements numériques, %"
+                },
+                "x": 5.6255,
+                "y": 0.2291,
+                "sizePt": 10.0,
+                "labelX": 5.6255,
+                "labelY": 0.0469,
+                "labelSizePt": 5.0,
+                "year": {
+                  "ru": "2024 г.",
+                  "en": "2024",
+                  "fr": "2024"
+                },
+                "yearX": 5.6255,
+                "yearY": 0.394,
+                "benchmark": {
+                  "ru": "36%",
+                  "en": "36%",
+                  "fr": "36%"
+                },
+                "benchX": 6.0759,
+                "benchY": 0.2291,
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке ниже Сахары в 2024 г.",
+                  "en": "Sub-Saharan Africa average, 2024",
+                  "fr": "moyenne de l'Afrique subsaharienne en 2024"
+                },
+                "benchLabelX": 6.0759,
+                "benchLabelY": 0.394
               },
               {
                 "value": {
@@ -29786,7 +30005,11 @@
                 "yearY": 1.5343
               },
               {
-                "value": "7",
+                "value": {
+                  "ru": "7",
+                  "en": "7",
+                  "fr": "7"
+                },
                 "label": {
                   "ru": "Количество\nЦОДов",
                   "en": "Number\nof data centers",
@@ -45824,7 +46047,11 @@
             },
             "tiles": [
               {
-                "value": "72%",
+                "value": {
+                  "ru": "72%",
+                  "en": "72%",
+                  "fr": "72%"
+                },
                 "label": {
                   "ru": "Моб. подключения 3G+, % моб. подключений",
                   "en": "3G+ connections, % of mobile connections",
@@ -45836,7 +46063,11 @@
                 "labelX": 3.5014,
                 "labelY": 1.1216,
                 "labelSizePt": 5.0,
-                "rank": "47/54",
+                "rank": {
+                  "ru": "47/54",
+                  "en": "47/54",
+                  "fr": "47/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 1.301,
                 "year": {
@@ -45848,7 +46079,11 @@
                 "yearY": 1.4616
               },
               {
-                "value": "6",
+                "value": {
+                  "ru": "6",
+                  "en": "6",
+                  "fr": "6"
+                },
                 "label": {
                   "ru": "Медианная скорость загрузки по ШПД, Мбит/с*",
                   "en": "Median fixed broadband download speed, Mbps*",
@@ -45867,7 +46102,11 @@
                 },
                 "yearX": 5.6255,
                 "yearY": 1.4616,
-                "benchmark": "128",
+                "benchmark": {
+                  "ru": "128",
+                  "en": "128",
+                  "fr": "128"
+                },
                 "benchX": 5.9987,
                 "benchY": 1.301,
                 "benchmarkLabel": {
@@ -45879,7 +46118,11 @@
                 "benchLabelY": 1.4616
               },
               {
-                "value": "62%",
+                "value": {
+                  "ru": "62%",
+                  "en": "62%",
+                  "fr": "62%"
+                },
                 "label": {
                   "ru": "Моб. подключения, % населения",
                   "en": "Mobile connections, % of population",
@@ -45891,7 +46134,11 @@
                 "labelX": 5.6255,
                 "labelY": 0.604,
                 "labelSizePt": 5.0,
-                "rank": "44/54",
+                "rank": {
+                  "ru": "44/54",
+                  "en": "44/54",
+                  "fr": "44/54"
+                },
                 "rankX": 5.9987,
                 "rankY": 0.7775,
                 "year": {
@@ -45919,7 +46166,11 @@
                 "labelX": 3.5014,
                 "labelY": 0.604,
                 "labelSizePt": 5.0,
-                "rank": "32/54",
+                "rank": {
+                  "ru": "32/54",
+                  "en": "32/54",
+                  "fr": "32/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 0.7775,
                 "year": {
@@ -45931,7 +46182,11 @@
                 "yearY": 0.9528
               },
               {
-                "value": "16%",
+                "value": {
+                  "ru": "16%",
+                  "en": "16%",
+                  "fr": "16%"
+                },
                 "label": {
                   "ru": "Пользователи Интернета, % населения",
                   "en": "Internet users, % of population",
@@ -45943,7 +46198,11 @@
                 "labelX": 3.5014,
                 "labelY": 0.0469,
                 "labelSizePt": 5.0,
-                "rank": "48/54",
+                "rank": {
+                  "ru": "48/54",
+                  "en": "48/54",
+                  "fr": "48/54"
+                },
                 "rankX": 3.8329,
                 "rankY": 0.2291,
                 "year": {
@@ -45953,6 +46212,45 @@
                 },
                 "yearX": 3.5014,
                 "yearY": 0.394
+              },
+              {
+                "value": {
+                  "ru": "9%",
+                  "en": "9%",
+                  "fr": "9%"
+                },
+                "label": {
+                  "ru": "Доля населения, исп. цифровые платежи, %",
+                  "en": "Population using digital payments, %",
+                  "fr": "Population utilisant les paiements numériques, %"
+                },
+                "x": 5.6255,
+                "y": 0.2291,
+                "sizePt": 10.0,
+                "labelX": 5.6255,
+                "labelY": 0.0469,
+                "labelSizePt": 5.0,
+                "year": {
+                  "ru": "2024 г.",
+                  "en": "2024",
+                  "fr": "2024"
+                },
+                "yearX": 5.6255,
+                "yearY": 0.394,
+                "benchmark": {
+                  "ru": "36%",
+                  "en": "36%",
+                  "fr": "36%"
+                },
+                "benchX": 5.9987,
+                "benchY": 0.2291,
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке южнее Сахары в 2024 г.",
+                  "en": "Sub-Saharan Africa average, 2024",
+                  "fr": "moyenne de l'Afrique subsaharienne en 2024"
+                },
+                "benchLabelX": 5.9987,
+                "benchLabelY": 0.394
               },
               {
                 "value": {
@@ -46003,6 +46301,31 @@
                 },
                 "yearX": 7.7495,
                 "yearY": 1.5343
+              },
+              {
+                "value": {
+                  "ru": "План/пилот",
+                  "en": "Plan/pilot",
+                  "fr": "Prévu/pilote"
+                },
+                "label": {
+                  "ru": "Платформа \nгосуслуг",
+                  "en": "Public\ne-services",
+                  "fr": "Plateforme\ne-gouv"
+                },
+                "x": 7.7972,
+                "y": 0.2209,
+                "sizePt": 10.0,
+                "labelX": 7.8015,
+                "labelY": 0.0459,
+                "labelSizePt": 5.0,
+                "year": {
+                  "ru": "на 2026 г.",
+                  "en": "as of 2026",
+                  "fr": "en 2026"
+                },
+                "yearX": 7.7998,
+                "yearY": 0.3845
               }
             ],
             "notes": [

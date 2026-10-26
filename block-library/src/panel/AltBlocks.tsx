@@ -2,26 +2,38 @@ import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { Cell, Pie, PieChart } from 'recharts'
 import './AltBlocks.css'
 import { TextSwap } from '../motion/TextSwap'
+import { useBlockScale } from './blockScale'
 
 const PPI = 192
 
-function pt(size: number | undefined, fallback: number) {
-  return ((size ?? fallback) * PPI) / 72
+function pt(size: number | undefined, fallback: number, u = 1) {
+  return (((size ?? fallback) * PPI) / 72) * u
 }
 
-/** Ширина подписи: не залезать в соседнюю колонку и за край холста. */
-function labelWidthPx(tile: DigitTile, tiles: DigitTile[], canvasW?: number) {
+/** Ширина подписи: не залезать в соседнюю колонку и за край холста. `u` — fit ячейки. */
+function labelWidthPx(tile: DigitTile, tiles: DigitTile[], canvasW?: number, u = 1) {
   const x = (tile.labelX ?? tile.x) * PPI
   const y = (tile.labelY ?? tile.y) * PPI
+  const canvasNative = canvasW != null && u > 0 ? canvasW / u : canvasW
   let limit = 220
-  if (canvasW && canvasW > x + 48) limit = Math.min(limit, canvasW - x - 2)
+  if (canvasNative && canvasNative > x + 48) limit = Math.min(limit, canvasNative - x - 2)
   for (const other of tiles) {
     if (other === tile) continue
     const ox = (other.labelX ?? other.x) * PPI
     const oy = (other.labelY ?? other.y) * PPI
     if (ox > x + 16 && Math.abs(oy - y) < 28) limit = Math.min(limit, ox - x - 6)
   }
-  return Math.max(80, limit)
+  return Math.max(80, limit) * u
+}
+
+function scaleBox(style: CSSProperties, u: number): CSSProperties {
+  if (u === 1) return style
+  const next: CSSProperties = { ...style }
+  for (const key of ['left', 'top', 'width', 'height'] as const) {
+    const v = next[key]
+    if (typeof v === 'number') next[key] = v * u
+  }
+  return next
 }
 
 function asPlain(v: unknown): string {
@@ -37,16 +49,14 @@ function noteStr(n: DigitNote) {
   return asPlain(n.text)
 }
 
-/** Сдвиг легенды вправо от карты (дюймы). */
-const LEGEND_GAP_FROM_MAP_IN = 0.42
+/** Минимальный зазор легенды от карты (дюймы). PPT-координаты не двигаем, если уже есть щель. */
+const LEGEND_GAP_FROM_MAP_IN = 0.12
 
 function legendNoteX(n: DigitNote, map?: DigitMap) {
   if (!map) return n.x
+  if (n.x < 1.2) return n.x
   const mapRight = map.x + map.w
-  // подписи легенды сразу справа от карты
-  if (n.x >= mapRight - 0.05 && n.x < mapRight + 0.55) {
-    return mapRight + LEGEND_GAP_FROM_MAP_IN
-  }
+  if (n.x < mapRight + LEGEND_GAP_FROM_MAP_IN) return mapRight + LEGEND_GAP_FROM_MAP_IN
   return n.x
 }
 
@@ -109,13 +119,13 @@ function legendStyle(leg: DigitLegend, notes: DigitNote[], map?: DigitMap): CSSP
  * Центрируем value/rank между низом подписи и верхом года.
  * Год не двигаем.
  */
-function tileMetricsShiftIn(tile: DigitTile, tiles: DigitTile[], canvasW?: number) {
+function tileMetricsShiftIn(tile: DigitTile, tiles: DigitTile[], canvasW?: number, u = 1) {
   if (!tile.year) return 0
   const labelY = tile.labelY ?? tile.y
   const yearY = tile.yearY ?? tile.y + 0.18
   const labelText = asPlain(tile.label)
   const fontPx = pt(tile.labelSizePt, 8)
-  const widthPx = labelWidthPx(tile, tiles, canvasW)
+  const widthPx = labelWidthPx(tile, tiles, canvasW, u) / (u > 0 ? u : 1)
   const explicitLines = labelText.split('\n').length
   // оценка переносов по ширине плитки (avg ~0.55em на глиф)
   const charsPerLine = Math.max(8, Math.floor(widthPx / (fontPx * 0.52)))
@@ -152,6 +162,19 @@ type DigitTile = {
   benchLabelY?: number
   sizePt?: number
   labelSizePt?: number
+}
+
+const COL_X_TOL = 0.55
+
+function clusterDigitCols(tiles: DigitTile[]): DigitTile[][] {
+  const cols: DigitTile[][] = []
+  for (const t of [...tiles].sort((a, b) => a.x - b.x || a.y - b.y)) {
+    const col = cols.find((c) => Math.abs(c[0]!.x - t.x) < COL_X_TOL)
+    if (col) col.push(t)
+    else cols.push([t])
+  }
+  cols.forEach((c) => c.sort((a, b) => a.y - b.y))
+  return cols
 }
 
 type DigitMap = { src: string; x: number; y: number; w: number; h: number }
@@ -195,122 +218,189 @@ export function DigitBlock({
   width,
   height,
 }: DigitBlockProps) {
+  const u = useBlockScale()
+  const at = (inches: number) => inches * PPI * u
+  const canvasW = typeof width === 'number' ? width : undefined
+  const mapBox = map ? { ...map, x: titleX } : undefined
+  const panel = panels[0]
+  const cols = clusterDigitCols(tiles)
+  const gridPanel = Boolean(panel && cols.length >= 2)
   return (
     <div className="digit" style={{ width, height }}>
-      {panels.map((p, i) => (
+      {gridPanel ? (
         <div
-          key={`panel-${i}`}
-          className="digit__panel"
+          className="digit__panel digit__panel--grid"
           style={{
-            left: p.x * PPI,
-            top: p.y * PPI,
-            width: p.w * PPI,
-            height: p.h * PPI,
-            background: p.fill,
+            left: at(panel!.x),
+            top: at(panel!.y),
+            right: 0,
+            bottom: 0,
+            background: panel!.fill,
           }}
-        />
-      ))}
+        >
+          {cols.map((col, ci) => (
+            <div className="digit__col" key={ci}>
+              {col.map((t) => {
+                const val = asPlain(t.value)
+                const numPx = pt((t.sizePt ?? 10) * 1.35, 16, u)
+                return (
+                  <div className="digit__metric" key={`${val}-${t.x}-${t.y}`}>
+                    {t.label ? (
+                      <div className="digit__lbl" style={{ fontSize: pt(t.labelSizePt, 8, u) }}>
+                        <TextSwap text={asPlain(t.label)} />
+                      </div>
+                    ) : null}
+                    <div className="digit__metric-nums">
+                      <span className="digit__val" style={{ fontSize: numPx }}>
+                        {val}
+                      </span>
+                      {t.rank ? (
+                        <span className="digit__rank" style={{ fontSize: numPx }}>
+                          {t.rank}
+                        </span>
+                      ) : null}
+                      {t.benchmark ? (
+                        <span className="digit__bench" style={{ fontSize: numPx }}>
+                          {t.benchmark}
+                        </span>
+                      ) : null}
+                    </div>
+                    {t.year || t.benchmarkLabel ? (
+                      <div className="digit__metric-sub">
+                        {t.year ? <span className="digit__year">{asPlain(t.year)}</span> : null}
+                        {t.benchmarkLabel ? (
+                          <span className="digit__bench-lbl">
+                            <TextSwap text={asPlain(t.benchmarkLabel)} />
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </div>
+                )
+              })}
+            </div>
+          ))}
+          {source ? (
+            <footer className="digit__source">
+              <TextSwap text={source} />
+            </footer>
+          ) : null}
+        </div>
+      ) : (
+        panels.map((p, i) => (
+          <div
+            key={`panel-${i}`}
+            className="digit__panel"
+            style={{
+              left: at(p.x),
+              top: at(p.y),
+              width: at(p.w),
+              height: at(p.h),
+              background: p.fill,
+            }}
+          />
+        ))
+      )}
       <h3
         className="digit__title"
-        style={{ left: titleX * PPI, top: titleY * PPI, fontSize: pt(titleSize, 14) }}
+        style={{ left: at(titleX), top: at(titleY), fontSize: pt(titleSize, 14, u) }}
       >
         <TextSwap text={title} />
       </h3>
-      {map ? (
+      {mapBox ? (
         <img
           className="digit__map"
-          src={map.src}
+          src={mapBox.src}
           alt=""
+          draggable={false}
           style={{
-            left: map.x * PPI,
-            top: map.y * PPI,
-            width: map.w * PPI,
-            height: map.h * PPI,
+            left: at(mapBox.x),
+            top: at(mapBox.y),
+            width: at(mapBox.w),
+            height: at(mapBox.h),
           }}
         />
       ) : null}
-      {tiles.map((t) => {
-        const dy = tileMetricsShiftIn(
-          t,
-          tiles,
-          typeof width === 'number' ? width : undefined,
-        )
-        const val = asPlain(t.value)
-        return (
-          <div key={`${val}-${t.x}-${t.y}`}>
-            {t.label ? (
-              <div
-                className="digit__lbl"
-                style={{
-                  left: (t.labelX ?? t.x) * PPI,
-                  top: (t.labelY ?? t.y) * PPI,
-                  width: labelWidthPx(t, tiles, width),
-                  fontSize: pt(t.labelSizePt, 8),
-                }}
-              >
-                <TextSwap text={asPlain(t.label)} />
+      {gridPanel
+        ? null
+        : tiles.map((t) => {
+            const dy = tileMetricsShiftIn(t, tiles, canvasW, u)
+            const val = asPlain(t.value)
+            return (
+              <div key={`${val}-${t.x}-${t.y}`}>
+                {t.label ? (
+                  <div
+                    className="digit__lbl"
+                    style={{
+                      left: at(t.labelX ?? t.x),
+                      top: at(t.labelY ?? t.y),
+                      width: labelWidthPx(t, tiles, canvasW, u),
+                      fontSize: pt(t.labelSizePt, 8, u),
+                    }}
+                  >
+                    <TextSwap text={asPlain(t.label)} />
+                  </div>
+                ) : null}
+                <div
+                  className="digit__val"
+                  style={{ left: at(t.x), top: at(t.y + dy), fontSize: pt(t.sizePt, 16, u) }}
+                >
+                  {val}
+                </div>
+                {t.rank ? (
+                  <div
+                    className="digit__rank"
+                    style={{
+                      left: at(t.rankX ?? t.x + 0.35),
+                      top: at((t.rankY ?? t.y) + dy),
+                      fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16, u) : undefined,
+                    }}
+                  >
+                    {t.rank}
+                  </div>
+                ) : null}
+                {t.year ? (
+                  <div
+                    className="digit__year"
+                    style={{
+                      left: at(t.yearX ?? t.x),
+                      top: at(t.yearY ?? t.y + 0.18),
+                    }}
+                  >
+                    {t.year}
+                  </div>
+                ) : null}
+                {t.benchmark ? (
+                  <div
+                    className="digit__bench"
+                    style={{
+                      left: at(t.benchX ?? t.x + 0.55),
+                      top: at((t.benchY ?? t.y) + dy),
+                      fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16, u) : undefined,
+                    }}
+                  >
+                    {t.benchmark}
+                  </div>
+                ) : null}
+                {t.benchmarkLabel ? (
+                  <div
+                    className="digit__bench-lbl"
+                    style={{
+                      left: at(t.benchLabelX ?? t.x + 0.55),
+                      top: at(t.benchLabelY ?? t.y + 0.18),
+                    }}
+                  >
+                    <TextSwap text={asPlain(t.benchmarkLabel)} />
+                  </div>
+                ) : null}
               </div>
-            ) : null}
-            <div
-              className="digit__val"
-              style={{ left: t.x * PPI, top: (t.y + dy) * PPI, fontSize: pt(t.sizePt, 16) }}
-            >
-              {val}
-            </div>
-            {t.rank ? (
-              <div
-                className="digit__rank"
-                style={{
-                  left: (t.rankX ?? t.x + 0.35) * PPI,
-                  top: ((t.rankY ?? t.y) + dy) * PPI,
-                  fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16) : undefined,
-                }}
-              >
-                {t.rank}
-              </div>
-            ) : null}
-            {t.year ? (
-              <div
-                className="digit__year"
-                style={{
-                  left: (t.yearX ?? t.x) * PPI,
-                  top: (t.yearY ?? t.y + 0.18) * PPI,
-                }}
-              >
-                {t.year}
-              </div>
-            ) : null}
-            {t.benchmark ? (
-              <div
-                className="digit__bench"
-                style={{
-                  left: (t.benchX ?? t.x + 0.55) * PPI,
-                  top: ((t.benchY ?? t.y) + dy) * PPI,
-                  fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16) : undefined,
-                }}
-              >
-                {t.benchmark}
-              </div>
-            ) : null}
-            {t.benchmarkLabel ? (
-              <div
-                className="digit__bench-lbl"
-                style={{
-                  left: (t.benchLabelX ?? t.x + 0.55) * PPI,
-                  top: (t.benchLabelY ?? t.y + 0.18) * PPI,
-                }}
-              >
-                <TextSwap text={asPlain(t.benchmarkLabel)} />
-              </div>
-            ) : null}
-          </div>
-        )
-      })}
+            )
+          })}
       {legends.map((leg, i) =>
         leg.kind === 'line' ? (
-          <i key={`leg-${i}`} className="digit__leg-line" style={legendStyle(leg, notes, map)} />
+          <i key={`leg-${i}`} className="digit__leg-line" style={scaleBox(legendStyle(leg, notes, mapBox), u)} />
         ) : (
-          <i key={`leg-${i}`} className="digit__leg-dot" style={legendStyle(leg, notes, map)} />
+          <i key={`leg-${i}`} className="digit__leg-dot" style={scaleBox(legendStyle(leg, notes, mapBox), u)} />
         ),
       )}
       {notes.map((n) => (
@@ -318,21 +408,21 @@ export function DigitBlock({
           key={`${n.x}-${n.y}-${noteStr(n).slice(0, 12)}`}
           className="digit__note"
           style={{
-            left: legendNoteX(n, map) * PPI,
-            top: n.y * PPI,
-            width: n.w ? n.w * PPI : undefined,
-            fontSize: pt(n.sizePt, 8),
+            left: at(legendNoteX(n, mapBox)),
+            top: at(n.y),
+            width: n.w ? at(n.w) : undefined,
+            fontSize: pt(n.sizePt, 8, u),
           }}
         >
           <TextSwap text={noteStr(n)} />
         </div>
       ))}
-      {source ? (
+      {!gridPanel && source ? (
         <footer
           className="digit__source"
           style={
             sourceX != null && sourceY != null
-              ? { left: sourceX * PPI, top: sourceY * PPI, bottom: 'auto' }
+              ? { left: at(sourceX), top: at(sourceY), bottom: 'auto' }
               : undefined
           }
         >

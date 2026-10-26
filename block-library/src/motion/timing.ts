@@ -69,7 +69,7 @@ export function chartGrowMs(): number {
  * Раньше ждали полный рост + 6 шагов и цифры вспыхивали с опозданием.
  */
 export function chartNumberOffsetMs(): number {
-  return Math.round(chartGrowMs() * 0.45)
+  return Math.round(chartGrowMs() * 0.82)
 }
 
 /** @deprecated используй chartNumberOffsetMs */

@@ -80,11 +80,11 @@
   min-height: calc(210px * var(--u, 1));
   height: 100%;
   width: 100%;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .water__bar-label {
-  font-size: calc(15px * var(--u, 1));
+  font-size: max(13px, calc(15px * var(--u, 1)));
   font-weight: 700;
   fill: #111;
   color: #111;
@@ -98,9 +98,12 @@
 }
 
 .water__source {
-  margin-top: auto;
   flex: none;
-  padding-top: calc(4px * var(--u, 1));
+  height: calc(26px * var(--u, 1));
+  margin-top: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
   font-size: calc(15px * var(--u, 1));
   font-style: italic;
   color: #111;

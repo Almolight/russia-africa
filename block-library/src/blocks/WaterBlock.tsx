@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import {
   Bar,
   BarChart,
@@ -11,6 +12,7 @@ import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { ChartNumberSvg } from '../motion/ChartNumber'
 import { NumberPopIn } from '../motion/NumberPopIn'
 import { useChartEnter } from '../motion/useChartEnter'
+import { axisLine, plotFoot, tickLine } from './shared/chartAxis'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './WaterBlock.css'
 import { TextSwap } from '../motion/TextSwap'
@@ -78,38 +80,40 @@ function PctLabel({ x, y, width: w, value }: LabelProps) {
   )
 }
 
-function AxisTick({
-  x = 0,
-  y = 0,
-  payload,
-  index = 0,
-}: {
-  x?: string | number
-  y?: string | number
-  payload?: { value?: string | number }
-  index?: number
-}) {
-  const nx = typeof x === 'number' ? x : Number(x) || 0
-  const ny = typeof y === 'number' ? y : Number(y) || 0
-  const lines = String(payload?.value ?? '').split('\n').filter(Boolean)
-  if (!lines.length) return <g />
-  const lineH = 14
-  const h = lines.length * lineH + 4
-  const w = 96
-  return (
-    <foreignObject x={nx - w / 2} y={ny + 2} width={w} height={h} overflow="visible">
-      <div
-        className="water__axis-tick chart-num-fo"
-        style={{ textAlign: 'center', lineHeight: `${lineH}px` }}
-      >
-        {lines.map((line, i) => (
-          <div key={i}>
-            <NumberPopIn kind="chart" value={line} delayMs={index * 28 + i * 16} />
-          </div>
-        ))}
-      </div>
-    </foreignObject>
-  )
+function makeWaterTick(u: number) {
+  const lineH = Math.max(11, Math.round(15 * u))
+  return function AxisTick({
+    x = 0,
+    y = 0,
+    payload,
+    index = 0,
+  }: {
+    x?: string | number
+    y?: string | number
+    payload?: { value?: string | number }
+    index?: number
+  }) {
+    const nx = typeof x === 'number' ? x : Number(x) || 0
+    const ny = typeof y === 'number' ? y : Number(y) || 0
+    const lines = String(payload?.value ?? '').split('\n').filter(Boolean)
+    if (!lines.length) return <g />
+    const h = lines.length * lineH
+    const w = 96
+    return (
+      <foreignObject x={nx - w / 2} y={ny} width={w} height={h} overflow="hidden">
+        <div
+          className="water__axis-tick chart-num-fo"
+          style={{ textAlign: 'center', lineHeight: `${lineH}px` }}
+        >
+          {lines.map((line, i) => (
+            <div key={i}>
+              <NumberPopIn kind="chart" value={line} delayMs={index * 28 + i * 16} />
+            </div>
+          ))}
+        </div>
+      </foreignObject>
+    )
+  }
 }
 
 function toPercent(v: number) {
@@ -136,8 +140,21 @@ export function WaterBlock({
     color: b.color ?? (b.highlight ? highlightColor : barColor),
   }))
   const u = useBlockScale()
-  const { ref: chartRef, seriesHide, anim } = useChartEnter(
+  const { ref: chartRef, chartClass } = useChartEnter(
     bars.map((b) => b.value).join('|'),
+  )
+  const xTick = useMemo(() => makeWaterTick(u), [u])
+  const yTick = useMemo(
+    () =>
+      makeAxisTickPop({
+        fontSize: 15 * u,
+        fill: '#111',
+        textAnchor: 'end',
+        dx: -2,
+        height: Math.round(20 * u),
+        formatter: (v) => `${v}%`,
+      }),
+    [u],
   )
   const hasComment = Boolean(comment?.trim())
 
@@ -148,45 +165,38 @@ export function WaterBlock({
           <h3 className="water__headline"><TextSwap text={headline} /></h3>
           <p className="water__caption"><TextSwap text={caption} /></p>
 
-          <div className="water__chart" ref={chartRef}>
+          <div className={`water__chart ${chartClass}`} ref={chartRef}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={data}
-                margin={{ top: 28, right: 6, left: 0, bottom: 36 }}
+                margin={{ top: 16 * u, right: 6, left: 0, bottom: 2 }}
                 barCategoryGap="14%"
                 barGap={4}
               >
                 <XAxis
                   dataKey="name"
                   interval={0}
-                  tick={AxisTick}
-                  axisLine={{ stroke: '#111', strokeWidth: 1 }}
+                  tick={xTick}
+                  height={plotFoot(u)}
+                  axisLine={axisLine}
                   tickLine={false}
+                  tickMargin={1}
                 />
                 <YAxis
                   domain={[0, 100]}
                   ticks={[0, 20, 40, 60, 80, 100]}
                   interval={0}
-                  tick={makeAxisTickPop({
-                    fontSize: 15 * u,
-                    fill: '#111',
-                    textAnchor: 'end',
-                    dx: -2,
-                    height: Math.round(20 * u),
-                    formatter: (v) => `${v}%`,
-                  })}
-                  axisLine={{ stroke: '#111', strokeWidth: 1 }}
-                  tickLine={{ stroke: '#111', strokeWidth: 1 }}
+                  tick={yTick}
+                  axisLine={axisLine}
+                  tickLine={tickLine}
                   width={42}
                   tickMargin={3}
                 />
-                <Bar dataKey="value" maxBarSize={64} hide={seriesHide} {...anim}>
+                <Bar dataKey="value" maxBarSize={64} isAnimationActive={false}>
                   {data.map((d) => (
                     <Cell key={d.color + String(d.value)} fill={d.color} />
                   ))}
-                  {!seriesHide ? (
-                    <LabelList content={(props) => <PctLabel {...props} />} />
-                  ) : null}
+                  <LabelList content={PctLabel} />
                 </Bar>
               </BarChart>
             </ResponsiveContainer>

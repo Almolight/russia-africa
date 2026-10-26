@@ -75,32 +75,36 @@ Junction: `d:\Projects\russia-africa` → тот же репо. **Storybook не
 
 ```
 App.tsx
- └─ PanelApp              hash → Home | CountrySlide | ThemePage
+ └─ PanelApp              hash → Home | Country + Dirs | Theme
      ├─ HomePage          сетка 54 страны (мокup)
-     ├─ CountrySlide      ra-stage 1500×984 + ra-dirs 420px; SEPY + lanes
+     ├─ CountrySlide      ra-stage 1500×984; SEPY + lanes (dirs не внутри)
+     ├─ DirsColumn        sibling 420px; синий фон не remount при смене страны
      └─ ThemePage         экраны направлений (кропы из theme_*_{lang}.jpg)
 ```
 
 | Модуль | Путь |
 |--------|------|
-| Роутинг / футер / дропдаун стран | `src/panel/PanelApp.tsx` |
-| Страна | `src/panel/CountrySlide.tsx` |
+| Роутинг / футер / дропдаун / dirs enter-hold | `src/panel/PanelApp.tsx` |
+| Страна + `DirsColumn` | `src/panel/CountrySlide.tsx` |
 | Fit fixed-CSS блоков в ячейку | `src/panel/blockDesign.ts` + `--u` / `useBlockScale` |
+| Оси Recharts | `src/blocks/shared/chartAxis.ts` (`axisLine` / `tickLine` / `plotFoot`) |
 | Тема | `src/panel/ThemePage.tsx` + `themeLayouts.ts` (`themeLayoutImg`) |
 | Блоки | `src/panel/BlockView.tsx` + `localizeDeep` |
 | Каталог 54 | `src/panel/countryCatalog.ts` |
 | UI-строки | `src/panel/ui.ts` |
 | Стили chrome | `src/panel/panel.css` |
 | Колода | `src/data/deck.json` |
-| Motion | `src/motion/` (`enabled.ts`, `TextSwap`, `useChartEnter`, `NumberPopIn`, `*-rise/grow/swap.css`) |
+| Motion | `src/motion/` (`enabled.ts`, `timing.ts`, `TextSwap`, `useChartEnter`, `NumberPopIn`, `AxisTickPop`) |
+
+`sceneFade.css` в репо есть, в `App.tsx` не импортируется. Home↔страна — смена экрана. Страна↔страна — dash-exit стадии + slide плиток dirs.
 
 ### Навигация
 
 1. Главная → `#/c/{id}`.
-2. Правый столбец «Направления» → `#/c/{id}/t/{themeId}`.
-3. Футер: Главная · pill страны (дропдаун всех 54) · RU/EN/FR · лого.
-4. Idle-warn ~60с / 10с предупреждение.
-5. Уход с дашборда: `MOTION_DASH_EXIT`, затем роут.
+2. Правый столбец «Направления» (`DirsColumn`, sibling слайда) → `#/c/{id}/t/{themeId}`.
+3. Футер страны/темы: Главная · pill страны (дропдаун всех 54) · RU/EN/FR · `logo_russia_africa_white.png`. Главная: тот же лого слева. Росконгресс на главной **скрыт** (файлы `public/brand/logo_roscongress_*` остаются).
+4. Idle-warn ~60с / 10с предупреждение. **Сейчас выкл.:** `IDLE_ENABLED = false` в `PanelApp.tsx` (вернуть `true`).
+5. Уход со страны: fade стадии (`MOTION_DASH_EXIT`) и slide-out плиток dirs, затем роут. Синий фон колонки остаётся; `is-hold` прячет только плитки между exit и enter.
 
 Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `finance` · `info` · `urban` · `human`.  
 В каталоге ещё бывают `gov` · `tech` — без TL-layout → fallback.
@@ -109,13 +113,17 @@ Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `fi
 
 ## Страновые слайды
 
-Одинаковый chrome: заголовок, **SEPY** `[128, 403, 677, 952]`, `.ra-sep` (ромбы), `ra-dirs`.
+Одинаковый chrome: заголовок, **SEPY** `[128, 403, 677, 952]`, `.ra-sep` (ромбы, `z-index: 4`), `ra-dirs`.
 
-Контент в **3 полосы (lanes)** между SEPY; ряд **вертикально центрируется** в полосе, внутри ряда — **top-align**.
+Контент в **3 полосы (lanes)** между SEPY. Ряд **слева-сверху** (не центрировать). Сетка CSS **3 равные колонки** (`.ra-lane__row--grid`); `energy` / `tourism` (или `w ≥ 4.8″`) — `.ra-lane__cell--span2`, ровно две колонки вместе с промежутком, не ~1.5. Один блок `w ≥ 7.2″` (`digit` ~10″) — `.ra-lane__cell--span3` на всю строку. Ширины **не** из PPTX `b.w`. Буквы и `--u` — contain (`blockFit`); оболочка блока — **100% ячейки**, иначе карточка уже колонки.
 
-**Сейчас в deck:** все 54 — full-grid (без блока `map`). Код map-layout в `CountrySlide` сохранён (карта слева + lanes справа), если карта снова появится в данных.
+`STRETCH_CHARTS` (`food` `water` `agro` `tourism`) и **`digit`** — `fitH` = полная высота ячейки. Остальные считают `--u` от `boxH − LANE_PAD_Y`, но рамка всё равно на всю ячейку.
 
-Карточки направлений (`.ra-dir`) стоят в тех же полосах SEPY, что и инфо-блоки (`.ra-dir-slot` по `BANDS`), заголовок «Направления» — в зоне над первым сепом.
+Отступы: сверху **12px**, снизу **6px** (`LANE_PAD_Y` / `LANE_PAD_BOTTOM`); по бокам **16px** (`LANE_PAD_X`, padding полосы). Между колонками **40px** (`CELL_GAP`) — как на слайде PPT, не 14. Ячейки `overflow: visible` (подписи столбцов).
+
+**Сейчас в deck:** все 54 — full-grid (без блока `map`). Код map-layout в `CountrySlide` сохранён (карта слева + lanes справа), если карта снова появится в данных. Map-страницы — старые пропорциональные ширины, не 3-col.
+
+Карточки направлений (`.ra-dir`) в тех же полосах SEPY (`.ra-dir-slot` по `BANDS`), **top-align** как блоки. Заголовок «Направления» — над первым сепом.
 
 ---
 
@@ -132,10 +140,14 @@ Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `fi
 ## Fit / резкость
 
 - **Не** `transform: scale` / zoom на блок — мылит ClearType.
-- `blockFit` + CSS `calc(Npx * var(--u))` + `useBlockScale()` для Recharts.
-- `BLOCK_DESIGN` — родной холст 192 PPI. **tourism: 1260×350** (было 770 → `--u>1`, серая панель налезала на pie).
-- `BOX_NATIVE`: `map`, `digit`, `treemap-cell`, `*-alt`, `str-econ` — scale 1, геометрия от ячейки.
-- Узкий `digit` / `pop` — отдельные ветки в `blockFit`.
+- `blockFit` + CSS `calc(Npx * var(--u))` + `useBlockScale()` для Recharts. Оболочка в ячейке — `width/height: 100%`; `--u` не задаёт ширину карточки.
+- `BLOCK_DESIGN` — родной холст 192 PPI. **tourism: 1260×350** (кегль/`--u`; серая KPI-панель **не** от этого холста — стык с 3-й колонкой сетки).
+- `BOX_NATIVE`: `map`, `digit`, `treemap-cell`, `*-alt`, `str-econ` — нет `BLOCK_DESIGN`; геометрия в дюймах/`box`.
+- **`digit`:** `blockFit` всегда считает `--u` от native `w×h×192` к ячейке (не только узкие `< 6″`). `DigitBlock` масштабирует left/top/font через `useBlockScale()`. Без этого холст ~1914×352 вылезает из полосы.
+- Узкий `pop` — отдельная ветка в `blockFit`.
+- Оси: `strokeWidth: 1` + `shapeRendering: crispEdges` (`chartAxis.ts` + CSS `.recharts-cartesian-axis-line`). Не 1.25 / 1.3.
+- `plotFoot(u)` — **высота XAxis**, не дублировать в `margin.bottom` (иначе двойной зазор под осью).
+- agro / food / water: нижние оси на одной линии; source `height: 26px * --u`. food `__chart-row` — `align-items: stretch`.
 
 ---
 
@@ -143,12 +155,12 @@ Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `fi
 
 | Элемент | Как |
 |---------|-----|
-| SEPY / `.ra-sep` | `raLine`, delay `120 + i*380` ms (по очереди) |
-| Полосы контента | `.ra-lanes` / `.ra-lane` / `.ra-lane__row` / `.ra-lane__cell` |
-| Направления | `.ra-dirs` / `.ra-dirhead` / `.ra-dir-slot` / `.ra-dir` |
+| SEPY / `.ra-sep` | `raLine` 0.7s, delay `40 + i*70` ms — **вместе** с rise блоков, не после |
+| Полосы контента | `.ra-lanes` / `.ra-lane` / `.ra-lane__row--grid` / `.ra-lane__cell` / `--span2` / `--span3` |
+| Направления | Фон `.ra-dirs` стабилен. Заголовок и `.ra-dirshard` не едут. Плитки: `is-enter` → `raSlideL` 0.75s, delay `180+k*90`; `is-dir-exit` → `raSlideLOut` 0.65s, delay `40+k*80`; `is-hold` прячет слоты |
 | Декор футера | `img.ra-band` — **не** путать с `.ra-lane` |
 
-Старт выезда полосок — после всплытия блоков (`riseDoneMs + i*380`).
+`riseDoneMs` (`480 + riseMaxI * 70`, индекс блоков с 3) — часы графиков через `--block-rise-max-i`, не delay полосок.
 
 ---
 
@@ -172,31 +184,40 @@ Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `fi
 |------|--------|--------|
 | `MOTION_BLOCK_RISE` | `true` | Всплытие блоков (`translateY` + opacity) |
 | `MOTION_DASH_EXIT` | `true` | Уход дашборда |
-| `MOTION_TEXT_SWAP` | `true` | Смена языка (blur + slide) |
+| `MOTION_TEXT_SWAP` | `true` | Смена языка (opacity + slide 4px, без blur) |
 | `MOTION_CHARTS` | `true` | Рост баров / pie |
 | `MOTION_CHART_NUMBERS` | `true` | Pop-in подписей после роста |
 | `MOTION_NUMBER_POP` | `false` | KPI pop (выкл.) |
 
-**TextSwap** (`TextSwap.tsx` + `text-swap.css`, transitions.dev):  
-exit ↑blur → смена текста → enter-start ↓ → animate to rest.  
-`--text-swap-dur: 150ms`. CSS **обязан** иметь `transition` на `.t-text-swap`.
+**TextSwap** (`TextSwap.tsx` + `text-swap.css`):  
+exit ↑opacity → смена текста → enter-start ↓ → rest. **Без blur** (на киоске даёт mid-hitch).  
+`--text-swap-dur: 150ms`, сдвиг 4px. CSS **обязан** иметь `transition` на `.t-text-swap`.  
+Сетка главной: `key={lang}` — remount, плитки заново `raUp`.
 
 **Последовательность входа на страну**
 
-1. Блоки **всплывают** (`--block-rise-dur: 480ms`, distance 28px, stagger 70ms).
-2. График каждого блока стартует **после своего** rise (`blockRiseOffsetMs + CHART_AFTER_BLOCK_MS`), не все разом.
-3. Рост графика ~**720ms**, мягкий ease; CSS `--chart-grow-dur` совпадает с `CHART_ANIM_MS`.
-4. Pop-in цифр на графике — в хвосте роста **своего** блока.
-5. Полоски SEPY — после общего rise, со своим stagger.
+1. Блоки **всплывают** (`--block-rise-dur: 480ms`, distance 28px, stagger 70ms, без `filter`). Индекс с 3.
+2. SEPY — **параллельно** rise (`40 + i*70`), не после него.
+3. Плитки dirs заезжают отдельно: `bumpDirsEnter` через 120ms после смены страны. Заголовок и shard стоят.
+4. Графики **одним залпом**, ближе к концу rise всего слайда: `chartEnterOffsetMs` = `max(280, stageRiseDoneMs − 220)` + `CHART_AFTER_BLOCK_MS` (40). Не per-block `blockRiseOffsetMs`. До старта `seriesHide`: оси на месте, серии скрыты.
+5. Рост ~**720ms** (`CHART_ANIM_MS` = `--chart-grow-dur`). CSS-бары дополнительно stagger `--chart-i * 70ms`.
+6. Pop-in цифр на графике — на **82%** роста (`chartNumberOffsetMs`), не после полного хвоста. Тики осей — `AxisTickPop` (`food` `water` `agro` `pop` `gdp`), stagger 28ms, тот же `ChartNumberSvg`.
+7. `motionPlay → false` после `riseDoneMs + CHART_ANIM_MS + 660`.
+
+**Смена страны / уход на главную**
+
+- Стадия: fade + `translateY(12px)`, `--dash-exit-dur: 280ms`, без blur. После — `visibility: hidden`, чтобы слой не мигал перед unmount.
+- Плитки dirs: `DIRS_EXIT_MS = 60 + 3*80 + 650`. Свап ждёт `max(dashExit, DIRS_EXIT) + 40`. Ранний `transitionend` стадии свап не запускает, пока dirs длиннее.
+- `DirsColumn` вне `key` слайда. `is-hold` держится до кадра с `is-enter`.
 
 **Один раз на вход**
 
 - После entrance `motionPlay → false` (`SlideMotionContext`) — remount/обновления не крутят grow/pop.
 - `NumberPopIn`: registry `__popPlayed` на `.ra-lanes`; смена `value` не в deps эффекта.
-- `useChartEnter`: `startedRef` — повторный grow на том же входе не запускается.
+- `useChartEnter`: `startedRef` — повторный grow на том же входе не запускается. `skipGrowRef` не даёт снять классы роста, когда `play` гаснет.
 - `PanelApp`: `playEntrance` пока `entranceDoneFor !== catalog.id`.
 
-Ключевые файлы: `block-rise.css`, `chart-grow.css`, `text-swap.css`, `useChartEnter.ts`, `NumberPopIn.tsx`, `TextSwap.tsx`, `CountrySlide.tsx`.
+Ключевые файлы: `timing.ts`, `block-rise.css`, `chart-grow.css`, `dash-exit.css`, `text-swap.css`, `useChartEnter.ts`, `NumberPopIn.tsx`, `AxisTickPop.tsx`, `TextSwap.tsx`, `CountrySlide.tsx`, `PanelApp.tsx`.
 
 ---
 
@@ -209,12 +230,13 @@ exit ↑blur → смена текста → enter-start ↓ → animate to rest
 
 | Блок | Важно |
 |------|--------|
-| `tourism` | Design **1260**; panel `right:0`; 5 стран: comoros, mauritius, seychelles, ethiopia, cote-d-ivoire |
-| `energy` | Правая колонка flex (не absolute); africa-note с `el_losses_africa` |
+| `tourism` | Span 2. Pie: `PieChart` `margin: 0`; total по центру дырки (`translate(-50%,-50%)`, CX/CY 148/132). Серая KPI: `left: calc(50% + 20px)` (`CELL_GAP/2`) = левый край 3-й колонки (как `water` ниже), `right:0` `bottom:0`. KPI — flex, не абсолют PPT. Не возвращать `left: 718px * --u` — дыра в сетке. 5 стран: comoros, mauritius, seychelles, ethiopia, cote-d-ivoire |
+| `energy` | Span 2. График справа: `left` по холсту, `right: 0`, тянется до края ячейки. Africa-note с `el_losses_africa` |
 | `agro` | LabelList `dataKey` сегмента, не stack total |
-| `food` / `water` | Выравнивание comment/subtitle; water `--under-section` в ряду с food |
-| `digit` | BOX_NATIVE; notes match по x/y при i18n; legend не наезжает на карту |
-| `ports` | title из слайда; share/groups-шаблоны в компоненте по `lang` |
+| `food` / `water` | Выравнивание comment/subtitle; water `--under-section` в ряду с food; totals **над** столбцами; min кегль подписей 13px |
+| `gdp` | Цвета линий **не из PPTX** (три синих плохо читаются): `#C79A52` / `#1A6BB5` / `#2D7A4F` по индексу серии в `GdpBlock` |
+| `digit` | Span 3 (`w ≥ 7.2″`). `--u` от native дюймов × 192 к ячейке. Карта/title на одной левой оси. Серая KPI — flex 3 колонки (`.digit__panel--grid`), не абсолют PPT (иначе дыры после переносов). Extract: `made_rec_paym` + `status_dpi`; **Нигер** `metrics_dpi` — сиблинг `digit`. 5 стран: rwanda, seychelles, angola, senegal, niger |
+| `ports` | title из слайда; share/groups-шаблоны в компоненте по `lang`; кегль title 28 / body 18 (× `--u`) |
 | `rails` | `statusTitle` — эвристики RU/EN/FR («статусу» / status / statut) |
 
 `food`: `sectionTitle` + `headline`.  
@@ -231,9 +253,18 @@ exit ↑blur → смена текста → enter-start ↓ → animate to rest
 - **EN/FR тексты на всех 54** из PPTX (`apply_i18n_decks.py`, match по id/title).
 - **EN/FR экраны направлений**: `theme_*_{en,fr}.jpg` + `themeLayoutImg`.
 - SEPY + lanes; dirs в полосах SEPY.
-- Fit через `--u` (без zoom); tourism 1260; digit/energy/agro/food/water/ports правки.
-- Motion: rise → charts по блоку; pop-in цифр один раз; **TextSwap** при смене языка.
+- Fit через `--u` (без zoom); tourism 1260 + KPI в 3-ю колонку сетки; digit/energy/agro/food/water/ports правки.
+- Motion: rise блоков; графики одним залпом ближе к концу rise всего слайда (`seriesHide` до старта); pop-in цифр на 82% роста и тики осей (`AxisTickPop`) один раз; TextSwap и dash-exit **без blur**.
+- Dirs: синяя колонка стабильна между странами; анимируются только плитки (enter / dir-exit / hold). SEPY вместе с rise (`40 + i*70`), не после `riseDoneMs`.
+- Главная: логотип Росконгресса скрыт.
 - Киоск: `--force-device-scale-factor=1` для резкости FHD.
+- Оси графиков: единая толщина 1px + crispEdges (`chartAxis.ts`).
+- GDP: контрастные линии (золото / синий / зелёный), `deck.json` не трогать.
+- Сетка слайда: 3 равные колонки, span 2 = ровно две, span 3 = вся строка (`digit`); карточка на всю ячейку (не letterbox). Зазор колонок **40px**, боковые поля **16px**. Оси ряда food/water/agro на одной линии.
+- **tourism:** цифра donut в центре кольца; серая панель = 3-я колонка сетки (`50% + 20px`), на всю высоту ячейки (`STRETCH_CHARTS`).
+- **digit:** вписывается в полосу (`--u` + span 3); не рисовать в абсолютных px 192 PPI без scale.
+- Idle временно выкл. (`IDLE_ENABLED`).
+- LAN-dev: `npm run dev -- --host 0.0.0.0 --port 5173`.
 
 ### Открыто (по приоритету)
 

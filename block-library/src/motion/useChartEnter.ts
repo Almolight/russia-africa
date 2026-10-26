@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { CHART_AFTER_BLOCK_MS, CHART_ANIM_MS, MOTION_CHARTS } from './enabled'
 import { useSlideMotionPlay } from './SlideMotionContext'
 import { afterRevealOffset, chartEnterOffsetMs } from './timing'
@@ -12,11 +12,17 @@ export function useChartEnter(resetKey?: string | number) {
   const motion = MOTION_CHARTS && play
   const ref = useRef<HTMLDivElement>(null)
   const startedRef = useRef(false)
+  /** false = вход со слайда: классы роста нельзя снимать, когда play гаснет. */
+  const skipGrowRef = useRef(!(MOTION_CHARTS && play))
   const [on, setOn] = useState(!motion)
 
   useEffect(() => {
-    if (!motion) {
+    if (!MOTION_CHARTS) {
       setOn(true)
+      return
+    }
+    if (!play) {
+      if (startedRef.current || skipGrowRef.current) setOn(true)
       return
     }
     if (startedRef.current) {
@@ -32,22 +38,21 @@ export function useChartEnter(resetKey?: string | number) {
       })
       return () => cancelAnimationFrame(id)
     }
-    // Near end of rise (not mid), slight per-chart stagger
-    const stagger =
-      typeof resetKey === 'string' ? (resetKey.length % 6) * 45 : Number(resetKey || 0) % 6 * 45
-    const offset = chartEnterOffsetMs(el) + CHART_AFTER_BLOCK_MS + stagger
+    const offset = chartEnterOffsetMs(el) + CHART_AFTER_BLOCK_MS
     return afterRevealOffset(el, offset, () => {
       startedRef.current = true
-      startTransition(() => setOn(true))
+      setOn(true)
     })
-  }, [resetKey, motion])
+  }, [resetKey, play])
 
-  const chartClass = motion ? `t-chart-grow${on ? ' is-chart-in' : ''}` : ''
+  const chartClass = skipGrowRef.current
+    ? ''
+    : `t-chart-grow${on ? ' is-chart-in' : ''}`
   return {
     ref,
     chartClass,
     chartOn: on,
-    chartKey: motion ? (on ? 'in' : 'wait') : 'static',
+    chartKey: skipGrowRef.current ? 'static' : on ? 'in' : 'wait',
     charts: MOTION_CHARTS,
     /** Hide series until enter — axes stay mounted with the block. */
     seriesHide: Boolean(motion && !on),

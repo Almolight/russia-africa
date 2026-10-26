@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import {
   Bar,
   ComposedChart,
@@ -9,6 +10,7 @@ import {
 import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { ChartNumberSvg } from '../motion/ChartNumber'
 import { useChartEnter } from '../motion/useChartEnter'
+import { axisLine, tickLine } from './shared/chartAxis'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './PopBlock.css'
 import { TextSwap } from '../motion/TextSwap'
@@ -72,7 +74,7 @@ function axisTick(u: number, textAnchor: 'start' | 'middle' | 'end' = 'middle') 
     textAnchor,
     height: Math.round(20 * u),
     dx: textAnchor === 'end' ? -2 : textAnchor === 'start' ? 2 : 0,
-    dy: textAnchor === 'middle' ? 8 : 0,
+    dy: textAnchor === 'middle' ? 2 : 0,
   })
 }
 
@@ -101,8 +103,8 @@ function SegLabel({
       y={px(y) + h / 2}
       value={text}
       className="pop__seg-label"
-      width={decimals > 0 ? 42 : 36}
-      height={Math.max(12, Math.min(h, 20))}
+      width={decimals > 0 ? 48 : 40}
+      height={Math.max(16, Math.min(Math.max(h, 16), 22))}
     />
   )
 }
@@ -135,16 +137,21 @@ export function PopBlock({
   const legend = [...series].reverse()
   /** На слайде линия всегда чёрная (в XML часто светлый цвет серии). */
   const lineColor = '#000000'
-  const { ref: chartRef, seriesHide, anim } = useChartEnter(years.map((y) => y.year).join('|'))
+  const { ref: chartRef, seriesHide, anim, chartClass } = useChartEnter(years.map((y) => y.year).join('|'))
   const u = useBlockScale()
+  const tickX = useMemo(() => axisTick(u, 'middle'), [u])
+  const tickMln = useMemo(() => axisTick(u, 'end'), [u])
+  const tickAge = useMemo(() => axisTick(u, 'start'), [u])
   const narrow = variant === 'narrow'
   const canvasW = typeof width === 'number' ? width : Math.round(675 * u)
   const canvasH = typeof height === 'number' ? height : Math.round(346 * u)
-  const chartTop = Math.round(68 * u)
+  const chartTop = Math.round((narrow ? 62 : 88) * u)
   const sourceH = Math.round(28 * u)
   const chartH = Math.max(Math.round(140 * u), canvasH - chartTop - sourceH)
-  const legendW = narrow ? Math.round(canvasW * 0.385) : Math.round(348 * u)
-  const chartW = narrow ? canvasW - legendW : Math.round(320 * u)
+  const legendW = narrow
+    ? Math.round(canvasW * 0.385)
+    : Math.min(Math.round(348 * u), Math.round(canvasW * 0.48))
+  const chartW = Math.max(Math.round(140 * u), canvasW - legendW)
 
   return (
     <BlockShell
@@ -154,22 +161,22 @@ export function PopBlock({
       height={narrow ? height : undefined}
       className="pop-block"
     >
-      <div className={narrow ? 'pop pop--narrow' : 'pop'} style={narrow ? { width: canvasW, height: canvasH } : undefined}>
+      <div className={narrow ? 'pop pop--narrow' : 'pop'}>
         <h3 className="pop__title"><TextSwap text={title} /></h3>
         <p className="pop__sub"><TextSwap text={subtitle} /></p>
         <p className="pop__unit pop__unit--mln">{yUnit}</p>
-        <p className="pop__unit pop__unit--age" style={narrow ? { left: chartW - 70 * u } : undefined}>
+        <p className="pop__unit pop__unit--age" style={{ left: Math.max(0, chartW - 70 * u) }}>
           {ageUnit}
         </p>
 
         <div
-          className="pop__chart"
+          className={`pop__chart ${chartClass}`}
           ref={chartRef}
-          style={narrow ? { left: 0, top: chartTop, width: chartW, height: chartH } : undefined}
+          style={{ left: 0, top: chartTop, width: chartW, height: chartH }}
         >
           <ComposedChart
             width={chartW}
-            height={narrow ? chartH : Math.round(220 * u)}
+            height={chartH}
             data={data}
             margin={{ top: 20 * u, right: 2, bottom: 2, left: 16 * u }}
             barCategoryGap="14%"
@@ -177,9 +184,9 @@ export function PopBlock({
           >
             <XAxis
               dataKey="year"
-              height={Math.round(22 * u)}
-              tick={axisTick(u, 'middle')}
-              axisLine={{ stroke: '#000', strokeWidth: 1 }}
+              height={Math.max(22, Math.round(22 * u))}
+              tick={tickX}
+              axisLine={axisLine}
               tickLine={false}
               tickMargin={2}
               interval={0}
@@ -190,9 +197,9 @@ export function PopBlock({
               domain={[0, yMax]}
               ticks={yTicks}
               interval={0}
-              tick={axisTick(u, 'end')}
-              axisLine={{ stroke: '#000', strokeWidth: 1 }}
-              tickLine={{ stroke: '#000', strokeWidth: 1 }}
+              tick={tickMln}
+              axisLine={axisLine}
+              tickLine={tickLine}
               tickMargin={2}
             />
             <YAxis
@@ -202,9 +209,9 @@ export function PopBlock({
               domain={[0, ageMax]}
               ticks={ageTicks}
               interval={0}
-              tick={axisTick(u, 'start')}
-              axisLine={{ stroke: '#000', strokeWidth: 1 }}
-              tickLine={{ stroke: '#000', strokeWidth: 1 }}
+              tick={tickAge}
+              axisLine={axisLine}
+              tickLine={tickLine}
               tickMargin={2}
             />
             {series.map((s) => (
@@ -215,10 +222,9 @@ export function PopBlock({
                 stackId="age"
                 fill={s.color}
                 maxBarSize={narrow ? 64 : 78}
-                hide={seriesHide}
-                {...anim}
+                isAnimationActive={false}
               >
-                {!seriesHide && s.showLabel ? (
+                {s.showLabel ? (
                   <LabelList dataKey={s.key} content={(p) => <SegLabel {...p} decimals={s.decimals ?? 0} />} />
                 ) : null}
               </Bar>
@@ -239,11 +245,7 @@ export function PopBlock({
 
         <ul
           className="pop__legend"
-          style={
-            narrow
-              ? { left: chartW, top: chartTop, width: legendW, height: chartH }
-              : undefined
-          }
+          style={{ left: chartW, top: chartTop, width: legendW, height: chartH }}
         >
           {legend.map((s) => (
             <li key={s.key}>

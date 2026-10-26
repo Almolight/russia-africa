@@ -16,6 +16,7 @@ import { UI } from './ui'
 import './fonts.css'
 import './panel.css'
 
+const IDLE_ENABLED = false
 const IDLE_SECONDS = 60
 const WARN_SECONDS = 10
 
@@ -186,6 +187,7 @@ export function PanelApp({ hash }: { hash: string }) {
 
   // Idle auto-return
   useEffect(() => {
+    if (!IDLE_ENABLED) return
     const bump = () => {
       lastTouchRef.current = Date.now()
       setWarnSec(0)

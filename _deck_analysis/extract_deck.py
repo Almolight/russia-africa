@@ -2055,14 +2055,26 @@ def _rel(group, s):
 
 def map_digit(shapes, group, social_groups, warnings):
     tx_shapes = inside(shapes, group["path"])
+    # Нигер: metrics_dpi — сиблинг digit, не потомок (платформа госуслуг).
+    gx, gy, gw, gh = group["x"], group["y"], group["w"], group["h"]
+    for s in shapes:
+        if not s.get("path") or s["path"][0] != "metrics_dpi":
+            continue
+        if s["x"] < gx - 0.1 or s["y"] < gy - 0.1:
+            continue
+        if s["x"] > gx + gw + 0.1 or s["y"] > gy + gh + 0.1:
+            continue
+        tx_shapes.append(s)
     specs = [
         "broad_mob_conn",
         "median_speed_fixed_internet_ookla",
         "ind_mob",
         "price_mob_internet",
         "ind_internet",
+        "made_rec_paym",
         "mode_IPS_ru",
         "status_id",
+        "status_dpi",
         "datacenters",
     ]
     tiles = []
@@ -2124,6 +2136,8 @@ def map_digit(shapes, group, social_groups, warnings):
             return s["name"].endswith("_rank") or bool(re.fullmatch(r"\d+/\d+", s["text"].replace(" ", "")))
 
         def is_bench_num(s):
+            if s["name"].startswith("benchmark_"):
+                return True
             return s["text"] == "128" or (
                 s["text"].replace(",", ".").replace(" ", "").isdigit()
                 and s["name"].startswith("TextBox")
@@ -2149,12 +2163,12 @@ def map_digit(shapes, group, social_groups, warnings):
         if year_s:
             tile["year"] = year_s["text"]
             tile["yearX"], tile["yearY"] = _rel(group, year_s)
-        if value_name.startswith("median"):
+        if value_name.startswith("median") or value_name == "made_rec_paym":
             bench_s = closest(is_bench_num, 0.8, 0.15)
             if bench_s:
                 tile["benchmark"] = bench_s["text"]
                 tile["benchX"], tile["benchY"] = _rel(group, bench_s)
-            cap_s = closest(is_bench_caption, 0.8, 0.3)
+            cap_s = closest(is_bench_caption, 0.8, 0.35)
             if cap_s:
                 tile["benchmarkLabel"] = cap_s["text"]
                 tile["benchLabelX"], tile["benchLabelY"] = _rel(group, cap_s)

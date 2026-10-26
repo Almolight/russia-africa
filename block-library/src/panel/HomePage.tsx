@@ -15,15 +15,6 @@ export function HomePage({ lang, onOpen }: { lang: Lang; onOpen: (id: string) =>
         src="/brand/logo_russia_africa_white.png"
         alt="Россия — Африка. Москва 2026"
       />
-      <img
-        className="ra-roscongress"
-        src={
-          lang === 'ru'
-            ? '/brand/logo_roscongress_rus_white.png'
-            : '/brand/logo_roscongress_eng_white.png'
-        }
-        alt={lang === 'ru' ? 'Росконгресс' : 'Roscongress'}
-      />
       <h1 className="ra-sr"><TextSwap text={ui.choose} /></h1>
       {/* key=lang — полный remount сетки, все плитки заново raUp в новом A–Z */}
       <div className="ra-grid" key={lang}>

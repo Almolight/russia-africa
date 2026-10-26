@@ -74,7 +74,7 @@ export function BlockView({
         />
       )
     case 'agro':
-      return <AgroBlock {...asProps<AgroBlockProps>(p)} status="approved" width={width} />
+      return <AgroBlock {...asProps<AgroBlockProps>(p)} status="approved" width={width} height={height} />
     case 'energy':
       return <EnergyBlock {...asProps<EnergyBlockProps>(p)} status="approved" width={width} />
     case 'pop':
@@ -108,7 +108,7 @@ export function BlockView({
     case 'investors':
       return <InvestorsBlock {...asProps<InvestorsBlockProps>(p)} status="approved" width={width} />
     case 'gdp':
-      return <GdpBlock {...asProps<GdpBlockProps>(p)} status="approved" width={width} />
+      return <GdpBlock {...asProps<GdpBlockProps>(p)} status="approved" width={width} height={height} />
     case 'debt':
       return (
         <DebtBlock

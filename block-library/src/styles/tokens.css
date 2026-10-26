@@ -28,3 +28,15 @@ body {
   color: var(--ink);
   background: #e8ecef;
 }
+
+/* Оси графиков: одна толщина, горизонталь = вертикаль */
+.recharts-surface {
+  overflow: visible;
+}
+
+.recharts-cartesian-axis-line,
+.recharts-cartesian-axis-tick-line {
+  stroke: #111;
+  stroke-width: 1px;
+  shape-rendering: crispEdges;
+}

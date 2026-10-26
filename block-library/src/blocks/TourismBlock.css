@@ -25,7 +25,7 @@
 .tourism {
   position: relative;
   width: 100%;
-  height: calc(350px * var(--u, 1));
+  height: 100%;
   background: #fff;
   color: #000;
   font-family: Arial, Helvetica, sans-serif;
@@ -36,12 +36,7 @@
 .tourism__headline,
 .tourism__sub,
 .tourism__note,
-.tourism__source,
-.tourism__kpi-label,
-.tourism__kpi-val,
-.tourism__kpi-year,
-.tourism__kpi-bench,
-.tourism__kpi-bench-lbl {
+.tourism__source {
   position: absolute;
   margin: 0;
   box-sizing: border-box;
@@ -72,11 +67,11 @@
   z-index: 2;
 }
 
-/* inbound_arrivals_title: PPTX ~3.03″ — шире calc(457px * var(--u, 1)), иначе длинные строки (Маврикий) лезут в subtitle */
+/* inbound_arrivals_title: не заходить под серую панель */
 .tourism__headline {
   left: 0;
   top: calc(47px * var(--u, 1));
-  width: calc(582px * var(--u, 1));
+  width: calc(560px * var(--u, 1));
   min-height: calc(32px * var(--u, 1));
   height: auto;
   padding: calc(4px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
@@ -118,19 +113,20 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
-/* total_visitors_mln */
+/* центр дырки: chart(-8,66) + pie(148,132); box = 2×innerRadius */
 .tourism__total {
   position: absolute;
-  left: calc(75px * var(--u, 1));
-  top: calc(165px * var(--u, 1));
-  width: calc(131px * var(--u, 1));
-  height: calc(65px * var(--u, 1));
+  left: calc(140px * var(--u, 1));
+  top: calc(198px * var(--u, 1));
+  width: calc(100px * var(--u, 1));
+  height: calc(100px * var(--u, 1));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   line-height: 1.05;
+  transform: translate(-50%, -50%);
   z-index: 2;
   pointer-events: none;
 }
@@ -140,9 +136,11 @@
   font-size: calc(13px * var(--u, 1));
 }
 
-.tourism__total-n {
+.tourism__total-n,
+.tourism__total .t-digit-group {
   font-size: calc(27px * var(--u, 1));
   line-height: 1;
+  justify-content: center;
 }
 
 /* легенда chart: 2 колонки сверху вниз, 5pt */
@@ -206,58 +204,78 @@
 
 .tourism__source--left {
   left: 0;
-  top: calc(317px * var(--u, 1));
+  top: auto;
+  bottom: 0;
   width: calc(325px * var(--u, 1));
 }
 
 .tourism__source--right {
-  left: calc(18px * var(--u, 1));
-  top: calc(276px * var(--u, 1));
-  width: calc(436px * var(--u, 1));
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  flex: none;
+  padding: calc(6px * var(--u, 1)) 0 0;
 }
 
-/* Прямоугольник 77: bg1 lumMod 95%, прижат к правому краю */
+/* Левый край = 3-я колонка сетки (CELL_GAP 40 → 50% + 20px в span2) */
 .tourism__panel {
   position: absolute;
   right: 0;
   top: calc(41px * var(--u, 1));
-  width: calc(542px * var(--u, 1));
-  height: calc(309px * var(--u, 1));
+  bottom: 0;
+  left: calc(50% + 20px);
+  width: auto;
+  height: auto;
   background: #f2f2f2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: calc(16px * var(--u, 1)) calc(18px * var(--u, 1)) calc(8px * var(--u, 1));
+  overflow: hidden;
+  z-index: 1;
+}
+
+.tourism__kpi {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .tourism__kpi-label {
-  left: calc(18px * var(--u, 1));
-  width: calc(420px * var(--u, 1));
-  height: calc(29px * var(--u, 1));
-  padding: calc(6px * var(--u, 1)) 0 0;
+  margin: 0;
+  padding: 0 0 calc(6px * var(--u, 1));
   font-size: calc(13px * var(--u, 1));
-  line-height: 1.1;
-  z-index: 1;
+  line-height: 1.15;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.tourism__kpi[data-i='0'] .tourism__kpi-label {
-  top: calc(19px * var(--u, 1));
+.tourism__kpi-nums {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: calc(16px * var(--u, 1));
 }
 
-.tourism__kpi[data-i='1'] .tourism__kpi-label {
-  top: calc(153px * var(--u, 1));
-  width: calc(430px * var(--u, 1));
+.tourism__kpi-pair {
+  display: flex;
+  flex-direction: column;
+  gap: calc(2px * var(--u, 1));
+  min-width: 0;
 }
 
-/* 12pt */
 .tourism__kpi-val,
 .tourism__kpi-bench {
-  height: calc(40px * var(--u, 1));
   font-size: calc(32px * var(--u, 1));
   font-weight: 400;
   line-height: 1;
-  z-index: 1;
-}
-
-.tourism__kpi-val {
-  left: calc(18px * var(--u, 1));
-  width: calc(148px * var(--u, 1));
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .tourism__kpi-bench,
@@ -265,56 +283,20 @@
   color: #9a4937;
 }
 
-.tourism__kpi-bench {
-  left: calc(120px * var(--u, 1));
-  width: calc(148px * var(--u, 1));
-}
-
-/* 7pt */
 .tourism__kpi-year,
 .tourism__kpi-bench-lbl {
-  height: calc(28px * var(--u, 1));
   font-size: calc(19px * var(--u, 1));
   line-height: 1.05;
-  z-index: 1;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .tourism__kpi-year {
-  left: calc(18px * var(--u, 1));
-  width: calc(135px * var(--u, 1));
+  color: #000;
 }
 
-.tourism__kpi-bench-lbl {
-  left: calc(120px * var(--u, 1));
-  width: calc(245px * var(--u, 1));
-}
-
-.tourism__kpi[data-i='0'] .tourism__kpi-val,
-.tourism__kpi[data-i='0'] .tourism__kpi-bench {
-  top: calc(43px * var(--u, 1));
-}
-
-.tourism__kpi[data-i='0'] .tourism__kpi-year,
-.tourism__kpi[data-i='0'] .tourism__kpi-bench-lbl {
-  top: calc(81px * var(--u, 1));
-}
-
-.tourism__kpi[data-i='1'] .tourism__kpi-val,
-.tourism__kpi[data-i='1'] .tourism__kpi-bench {
-  top: calc(177px * var(--u, 1));
-}
-
-.tourism__kpi[data-i='1'] .tourism__kpi-year,
-.tourism__kpi[data-i='1'] .tourism__kpi-bench-lbl {
-  top: calc(215px * var(--u, 1));
-}
-
-/* bg1 lumMod 65%, lgDash */
 .tourism__dash {
-  position: absolute;
-  left: calc(32px * var(--u, 1));
-  top: calc(133px * var(--u, 1));
-  width: calc(466px * var(--u, 1));
+  flex: none;
+  width: 100%;
+  margin: calc(10px * var(--u, 1)) 0 0;
   border-top: 1px dashed #a6a6a6;
-  z-index: 1;
 }

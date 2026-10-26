@@ -1,4 +1,4 @@
-/* gdp, Малави, 192 dpi. Группа 527×350. */
+/* gdp: плот | легенда | note. PPTX-группа 527×350 @ 192 dpi. */
 
 .gdp-block {
   padding: 0;
@@ -15,81 +15,91 @@
   overflow: visible;
 }
 
-.block-shell.gdp-block {
+.block-shell.gdp-block,
+.block-shell.gdp-block .block-shell__body {
   overflow: visible;
   padding: 0;
   background: #fff;
+  height: 100%;
+}
+
+.block-shell.gdp-block {
   border-color: #d5dce0;
 }
 
 .gdp {
-  position: relative;
-  width: calc(527px * var(--u, 1));
-  height: calc(350px * var(--u, 1));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(166px * var(--u, 1));
+  grid-template-rows: calc(42px * var(--u, 1)) minmax(0, 1fr);
+  column-gap: calc(8px * var(--u, 1));
+  align-items: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: calc(350px * var(--u, 1));
+  padding: 0 0 0 calc(4px * var(--u, 1));
   background: #fff;
   color: #000;
   font-family: Arial, Helvetica, sans-serif;
   overflow: visible;
 }
 
-.gdp__title,
-.gdp__source {
-  position: absolute;
+.gdp__title {
+  grid-column: 1;
+  grid-row: 1;
   margin: 0;
+  height: calc(42px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) calc(8px * var(--u, 1)) 0 0;
   box-sizing: border-box;
+  font-size: calc(24px * var(--u, 1));
+  font-weight: 700;
+  line-height: 1.05;
   font-family: Arial, Helvetica, sans-serif;
   color: #000;
 }
 
-/* gdp_title: 9pt bold */
-.gdp__title {
-  left: 0;
-  top: 0;
-  width: calc(261px * var(--u, 1));
-  height: calc(42px * var(--u, 1));
-  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
-  font-size: calc(24px * var(--u, 1));
-  font-weight: 700;
-  line-height: 1.05;
-  z-index: 1;
+.gdp__main {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
 }
 
-.gdp__band {
-  position: absolute;
-  z-index: 0;
+.gdp__chart-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(104px * var(--u, 1));
+  column-gap: calc(6px * var(--u, 1));
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
 }
 
-/* gdp_chart */
 .gdp__chart {
-  position: absolute;
-  left: calc(4px * var(--u, 1));
-  top: calc(52px * var(--u, 1));
-  width: calc(341px * var(--u, 1));
-  height: calc(270px * var(--u, 1));
+  position: relative;
+  min-width: 0;
+  min-height: calc(210px * var(--u, 1));
+  height: 100%;
   overflow: visible;
-  z-index: 1;
 }
 
 .gdp__chart .recharts-surface {
   overflow: visible;
 }
 
-/* легенда chart, 5pt, справа от плота */
 .gdp__legend {
-  position: absolute;
-  left: calc(208px * var(--u, 1));
-  top: calc(80px * var(--u, 1));
-  width: calc(148px * var(--u, 1));
-  height: calc(178px * var(--u, 1));
-  margin: 0;
-  padding: 0;
   list-style: none;
+  margin: 0;
+  padding: 0 0 calc(32px * var(--u, 1)) 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-evenly;
-  z-index: 2;
+  justify-content: center;
+  gap: calc(10px * var(--u, 1));
   font-size: calc(13px * var(--u, 1));
   line-height: 1.15;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .gdp__legend li {
@@ -111,17 +121,15 @@
   white-space: pre-line;
 }
 
-/* gdp_note: tx2 lumMod 20% lumOff 80% = #CDDEEF, 5pt */
 .gdp__note {
-  position: absolute;
-  left: calc(361px * var(--u, 1));
-  top: calc(40px * var(--u, 1));
-  width: calc(166px * var(--u, 1));
-  height: calc(272px * var(--u, 1));
+  grid-column: 2;
+  grid-row: 2;
+  align-self: stretch;
   box-sizing: border-box;
-  padding: calc(14px * var(--u, 1)) calc(11px * var(--u, 1)) calc(8px * var(--u, 1)) calc(14px * var(--u, 1));
+  padding: calc(14px * var(--u, 1)) calc(11px * var(--u, 1)) calc(8px * var(--u, 1))
+    calc(14px * var(--u, 1));
   background: #cddeef;
-  z-index: 1;
+  overflow: hidden;
 }
 
 .gdp__note p {
@@ -135,15 +143,16 @@
   margin-top: calc(10px * var(--u, 1));
 }
 
-/* gdp_source: 5pt italic */
 .gdp__source {
-  left: 0;
-  top: calc(321px * var(--u, 1));
-  width: calc(457px * var(--u, 1));
-  height: calc(29px * var(--u, 1));
-  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  flex: none;
+  height: calc(26px * var(--u, 1));
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
   font-size: calc(13px * var(--u, 1));
   font-style: italic;
   line-height: 1.1;
-  z-index: 1;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #000;
 }

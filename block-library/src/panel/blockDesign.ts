@@ -16,7 +16,8 @@ export const BLOCK_DESIGN: Record<string, { w: number; h: number }> = {
   ports: { w: 606, h: 371 },
   /** CSS-холст ~1260 (Коморы/Кот-д’Ивуар); 770 давало --u>1 и панель налезала на pie */
   tourism: { w: 1260, h: 350 },
-  gdp: { w: 606, h: 350 },
+  /** CSS-холст Малави/Габон 527×350, не 606 как agro/health */
+  gdp: { w: 527, h: 350 },
   debt: { w: 606, h: 350 },
   import: { w: 606, h: 350 },
   investors: { w: 606, h: 350 },
@@ -41,8 +42,6 @@ const BOX_NATIVE = new Set([
  * и ширине, которая после fit заполняет ячейку.
  */
 const NARROW_POP_IN = 2.6
-/** Узкая «цифра» стран с картой (~4″×1.62″). В полосу 250px холст 192 PPI не входит. */
-const NARROW_DIGIT_IN = 6
 
 export function blockFit(
   type: string,
@@ -50,7 +49,8 @@ export function blockFit(
   boxH: number,
   native?: { w: number; h: number },
 ): { designW: number; designH: number; scale: number } {
-  if (type === 'digit' && native && native.w > 0 && native.w < NARROW_DIGIT_IN && native.h > 0 && boxW > 0 && boxH > 0) {
+  // Координаты digit — дюймы × 192 PPI. Ячейка уже холста, без scale контент вылезает.
+  if (type === 'digit' && native && native.w > 0 && native.h > 0 && boxW > 0 && boxH > 0) {
     const designW = Math.max(1, Math.round(native.w * 192))
     const designH = Math.max(1, Math.round(native.h * 192))
     const scale = Math.min(boxW / designW, boxH / designH)

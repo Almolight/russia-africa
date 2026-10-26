@@ -24,7 +24,8 @@
 
 .energy {
   position: relative;
-  height: calc(350px * var(--u, 1));
+  width: 100%;
+  height: 100%;
   background: #fff;
   font-family: Arial, Helvetica, sans-serif;
   color: #000;
@@ -82,7 +83,7 @@
 .energy__pct,
 .energy__rank {
   font-size: calc(31px * var(--u, 1));
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1;
   padding: calc(4px * var(--u, 1)) calc(8px * var(--u, 1)) 0 calc(11px * var(--u, 1));
 }
@@ -222,7 +223,8 @@
 .energy__gen {
   left: calc(632px * var(--u, 1));
   top: calc(40px * var(--u, 1));
-  width: calc(530px * var(--u, 1));
+  right: calc(8px * var(--u, 1));
+  width: auto;
   bottom: calc(36px * var(--u, 1));
   display: flex;
   flex-direction: column;
@@ -341,14 +343,17 @@
 
 .energy__source--left {
   left: calc(15px * var(--u, 1));
-  top: calc(317px * var(--u, 1));
+  top: auto;
+  bottom: 0;
   width: calc(260px * var(--u, 1));
   height: calc(29px * var(--u, 1));
 }
 
 .energy__source--right {
   left: calc(633px * var(--u, 1));
-  top: calc(322px * var(--u, 1));
-  width: calc(426px * var(--u, 1));
+  right: calc(8px * var(--u, 1));
+  top: auto;
+  bottom: 0;
+  width: auto;
   height: calc(29px * var(--u, 1));
 }

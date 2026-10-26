@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { MOTION_CHART_NUMBERS, MOTION_NUMBER_POP, CHART_AFTER_BLOCK_MS } from './enabled'
 import { useSlideMotionPlay } from './SlideMotionContext'
-import { afterRevealOffset, chartEnterOffsetMs, chartNumberOffsetMs } from './timing'
+import {
+  afterRevealOffset,
+  chartEnterOffsetMs,
+  chartNumberOffsetMs,
+  msUntilRevealOffset,
+} from './timing'
 
 export type NumberPopInProps = {
   value: string
@@ -45,16 +50,26 @@ export function NumberPopIn({
   const key = popKey(kind, className, value, delayMs)
   const [animating, setAnimating] = useState(false)
   const [pending, setPending] = useState(enabled)
+  const [refTick, setRefTick] = useState(0)
+
+  const sawMotion = useRef(enabled)
 
   useEffect(() => {
+    if (enabled) sawMotion.current = true
     if (!enabled) {
       setPending(false)
-      setAnimating(false)
       return
     }
 
     const el = ref.current
-    if (!el) return
+    if (!el) {
+      if (refTick > 12) {
+        setPending(false)
+        return
+      }
+      const id = requestAnimationFrame(() => setRefTick((n) => n + 1))
+      return () => cancelAnimationFrame(id)
+    }
 
     // уже сыграли в этом входе (в т.ч. после remount LabelList)
     if (playedRef.current || playedSet(el).has(key)) {
@@ -64,34 +79,33 @@ export function NumberPopIn({
       return
     }
 
-    setAnimating(false)
-    setPending(true)
-
-    const play = () => {
-      playedRef.current = true
-      playedSet(el).add(key)
-      setAnimating(false)
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          void ref.current?.offsetHeight
-          setPending(false)
-          setAnimating(true)
-        })
-      })
-    }
-
-    // Синхронно с useChartEnter: ближе к концу rise + рост графика
     const offset =
       kind === 'chart'
         ? chartEnterOffsetMs(el) + CHART_AFTER_BLOCK_MS + chartNumberOffsetMs() + delayMs
         : chartEnterOffsetMs(el) + 32 + delayMs
 
+    const play = () => {
+      playedRef.current = true
+      playedSet(el).add(key)
+      setPending(false)
+      setAnimating(true)
+    }
+
+    // LabelList монтируется после роста — не держать opacity:0 до motionPlay=false
+    if (msUntilRevealOffset(el, offset) <= 32) {
+      play()
+      return
+    }
+
+    setAnimating(false)
+    setPending(true)
+
     return afterRevealOffset(el, offset, play)
     // value НЕ в deps — смена языка/формата только меняет текст, без повторного pop-in
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [delayMs, kind, enabled, className])
+  }, [delayMs, kind, enabled, className, refTick])
 
-  if (!enabled) {
+  if (!enabled && !sawMotion.current && !playedRef.current) {
     return <span className={className}>{value}</span>
   }
 

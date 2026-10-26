@@ -1,6 +1,7 @@
-import { Line, LineChart, XAxis, YAxis } from 'recharts'
+import { Line, LineChart, ReferenceArea, ResponsiveContainer, XAxis, YAxis } from 'recharts'
 import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { useChartEnter } from '../motion/useChartEnter'
+import { axisLine, plotFoot, tickLine } from './shared/chartAxis'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './GdpBlock.css'
 import { TextSwap } from '../motion/TextSwap'
@@ -32,10 +33,55 @@ export type GdpBlockProps = {
   source: string
   yMax?: number
   width?: number | string
+  height?: number | string
 }
 
-const CHART_W = 341
-const CHART_H = 270
+/** PPTX даёт три близких синих; на экране — золото / синий / зелёный. */
+const LINE_COLORS = ['#C79A52', '#1A6BB5', '#2D7A4F'] as const
+
+function lineColor(i: number, fallback: string) {
+  return LINE_COLORS[i] ?? fallback
+}
+
+function GdpYearTick({
+  x,
+  y,
+  payload,
+  fontSize,
+}: {
+  x?: number
+  y?: number
+  payload?: { value?: string | number }
+  fontSize: number
+}) {
+  if (x == null || y == null || payload?.value == null) return null
+  return (
+    <text
+      x={x}
+      y={y}
+      dy={5}
+      textAnchor="end"
+      transform={`rotate(-90 ${x} ${y})`}
+      fill="#000"
+      fontSize={fontSize}
+      fontFamily="Arial, Helvetica, sans-serif"
+    >
+      {payload.value}
+    </text>
+  )
+}
+
+/** Серая зона PPTX — прогноз 2026–2031. */
+function bandYears(years: string[]): [string, string] | null {
+  const a = years.indexOf('2026')
+  const last = years[years.length - 1]
+  const b = years.indexOf('2031')
+  const end = b >= 0 ? years[b]! : last
+  if (a >= 0 && end && years.indexOf(end) > a) return [years[a]!, end]
+  if (years.length < 2) return null
+  const i1 = Math.max(0, Math.round(years.length * 0.45))
+  return [years[i1]!, years[years.length - 1]!]
+}
 
 export function GdpBlock({
   status = 'draft',
@@ -47,6 +93,7 @@ export function GdpBlock({
   source,
   yMax = 5,
   width = 527,
+  height,
 }: GdpBlockProps) {
   const ticks = Array.from({ length: yMax + 1 }, (_, i) => i)
   const rows = years.map((year, i) => {
@@ -57,98 +104,100 @@ export function GdpBlock({
     return row
   })
   const u = useBlockScale()
+  const shade = band ? bandYears(years) : null
   const { ref: chartRef, seriesHide, anim } = useChartEnter(years.join('|'))
 
   return (
-    <BlockShell id="gdp" status={status} width={width} className="gdp-block">
+    <BlockShell id="gdp" status={status} width={width} height={height} className="gdp-block">
       <div className="gdp">
         <h3 className="gdp__title"><TextSwap text={title} /></h3>
-        {band ? (
-          <div
-            className="gdp__band"
-            style={{
-              left: band.x * u,
-              top: band.y * u,
-              width: band.w * u,
-              height: band.h * u,
-              background: band.color ?? '#F4F4F4',
-            }}
-          />
-        ) : null}
 
-        <div className="gdp__chart" ref={chartRef}>
-          <LineChart
-            width={Math.round(CHART_W * u)}
-            height={Math.round(CHART_H * u)}
-            data={rows}
-            margin={{ top: 16 * u, right: 142 * u, bottom: 4 * u, left: 0 }}
-          >
-            <XAxis
-              dataKey="year"
-              interval={0}
-              tickLine={false}
-              axisLine={{ stroke: '#000', strokeWidth: 1.3 }}
-              tick={makeAxisTickPop({
-                fill: '#000',
-                fontSize: 10 * u,
-                textAnchor: 'end',
-                angle: -90,
-                dy: 4,
-                height: Math.round(14 * u),
-              })}
-              height={Math.round(36 * u)}
-              tickMargin={2}
-            />
-            <YAxis
-              domain={[0, yMax]}
-              ticks={ticks}
-              width={Math.round(22 * u)}
-              allowDecimals={false}
-              axisLine={{ stroke: '#000', strokeWidth: 1.3 }}
-              tickLine={{ stroke: '#000', strokeWidth: 1 }}
-              tick={makeAxisTickPop({
-                fill: '#000',
-                fontSize: 13 * u,
-                textAnchor: 'end',
-                dx: -2,
-                height: Math.round(18 * u),
-              })}
-            />
-            {series.map((s, si) => (
-              <Line
-                key={si}
-                type="linear"
-                dataKey={`s${si}`}
-                stroke={s.color}
-                strokeWidth={3.6}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                dot={{ r: 2.4, fill: s.color, stroke: 'none' }}
-                connectNulls={false}
-                hide={seriesHide}
-                {...anim}
-              />
-            ))}
-          </LineChart>
+        <div className="gdp__main">
+          <div className="gdp__chart-row">
+            <div className="gdp__chart" ref={chartRef}>
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart
+                  data={rows}
+                  margin={{ top: 10 * u, right: 6 * u, bottom: 2, left: 0 }}
+                >
+                  {shade ? (
+                    <ReferenceArea
+                      x1={shade[0]}
+                      x2={shade[1]}
+                      fill={band?.color ?? '#E8E8E8'}
+                      fillOpacity={1}
+                      ifOverflow="visible"
+                    />
+                  ) : null}
+                  <XAxis
+                    dataKey="year"
+                    interval={0}
+                    minTickGap={0}
+                    tickLine={false}
+                    axisLine={axisLine}
+                    tick={(props) => (
+                      <GdpYearTick {...props} fontSize={Math.max(8, 9.5 * u)} />
+                    )}
+                    height={plotFoot(u)}
+                    tickMargin={2}
+                  />
+                  <YAxis
+                    domain={[0, yMax]}
+                    ticks={ticks}
+                    width={Math.max(22, Math.round(24 * u))}
+                    allowDecimals={false}
+                    axisLine={axisLine}
+                    tickLine={tickLine}
+                    tick={makeAxisTickPop({
+                      fill: '#000',
+                      fontSize: 13 * u,
+                      textAnchor: 'end',
+                      dx: -2,
+                      height: Math.round(18 * u),
+                    })}
+                  />
+                  {series.map((s, si) => {
+                    const color = lineColor(si, s.color)
+                    return (
+                      <Line
+                        key={si}
+                        type="linear"
+                        dataKey={`s${si}`}
+                        stroke={color}
+                        strokeWidth={Math.max(2.2, 3.6 * u)}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        dot={{ r: Math.max(1.6, 2.4 * u), fill: color, stroke: 'none' }}
+                        connectNulls={false}
+                        hide={seriesHide}
+                        {...anim}
+                        isAnimationActive={false}
+                      />
+                    )
+                  })}
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+
+            <ul className="gdp__legend">
+              {series.map((s, i) => (
+                <li key={i}>
+                  <i style={{ background: lineColor(i, s.color) }} />
+                  <TextSwap text={s.name} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <footer className="gdp__source"><TextSwap text={source} /></footer>
         </div>
 
-        <ul className="gdp__legend">
-          {series.map((s, i) => (
-            <li key={i}>
-              <i style={{ background: s.color }} />
-              <TextSwap text={s.name} />
-            </li>
-          ))}
-        </ul>
-
-        <div className="gdp__note">
+        <aside className="gdp__note">
           {note.map((p, i) => (
             <p key={i}>
               <TextSwap text={p} />
             </p>
           ))}
-        </div>
-        <footer className="gdp__source"><TextSwap text={source} /></footer>
+        </aside>
       </div>
     </BlockShell>
   )
