@@ -506,6 +506,11 @@ body,
   justify-content: stretch;
 }
 
+/* agro | food-alt (два доната) | water */
+.ra-lane__row--grid.ra-lane__row--mid2 {
+  grid-template-columns: 1fr 2fr 1fr;
+}
+
 .ra-lane__cell {
   position: relative;
   flex: 0 0 auto;

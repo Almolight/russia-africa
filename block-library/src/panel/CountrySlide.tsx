@@ -44,7 +44,7 @@ const SPAN2_IN = 4.8
 /** Один блок шире двух колонок (digit ~10″) занимает всю строку. */
 const SPAN3_IN = 7.2
 /** Только эти блоки тянем на высоту ячейки — KPI (edu/health) не трогаем. */
-const STRETCH_CHARTS = new Set(['food', 'water', 'agro', 'tourism'])
+const STRETCH_CHARTS = new Set(['food', 'water', 'agro', 'tourism', 'food-alt', 'agro-alt'])
 /** Map occupies at most this fraction of content width. */
 const MAX_MAP_FRAC = 0.4
 /** Cluster blocks into the same row when Y is within this (inches). */
@@ -291,8 +291,18 @@ function LaneRow({
   const maxH = Math.max(band.height - LANE_PAD_Y - LANE_PAD_BOTTOM, 80)
   const innerW = Math.max(width - LANE_PAD_X * 2, 100)
   const spans = useGrid ? rowColSpans(blocks) : blocks.map(() => 1)
+  const mid2 =
+    useGrid &&
+    blocks.length === 3 &&
+    blocks.some((b) => b.type === 'food-alt')
   const widths = useGrid
-    ? spanWidths(spans, innerW)
+    ? mid2
+      ? (() => {
+          const rest = innerW - CELL_GAP * 2
+          const u = rest / 4
+          return [Math.floor(u), Math.floor(u * 2), Math.floor(u)]
+        })()
+      : spanWidths(spans, innerW)
     : (() => {
         const colGap = CELL_GAP * Math.max(0, blocks.length - 1)
         const usableW = Math.max(innerW - colGap, 100)
@@ -305,7 +315,7 @@ function LaneRow({
   )
   const rowH = useGrid ? maxH : Math.min(Math.round(naturalH), maxH)
   const underSection = blocks.some(
-    (b) => b.type === 'food' && Boolean(b.props.sectionTitle),
+    (b) => (b.type === 'food' || b.type === 'food-alt') && Boolean(b.props.sectionTitle),
   )
   const fits = blocks.map((block, i) =>
     blockFit(block.type, widths[i]!, rowH, { w: block.w, h: block.h }),
@@ -331,12 +341,12 @@ function LaneRow({
       }}
     >
       <div
-        className={`ra-lane__row${useGrid ? ' ra-lane__row--grid' : ''}`}
+        className={`ra-lane__row${useGrid ? ' ra-lane__row--grid' : ''}${mid2 ? ' ra-lane__row--mid2' : ''}`}
         style={{ gap: CELL_GAP, height: rowH }}
       >
         {blocks.map((block, ci) => {
           const boxW = widths[ci]!
-          const span = spans[ci] ?? 1
+          const span = mid2 ? 1 : (spans[ci] ?? 1)
           return (
             <div
               key={`${block.type}-${block.x}-${block.y}`}

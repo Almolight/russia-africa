@@ -66,8 +66,16 @@ Junction: `d:\Projects\russia-africa` → тот же репо. **Storybook не
 | `export_theme_lang_jpgs.py` | PPTX тем → `public/theme/theme_{1–7}_{en,fr}.jpg` (2200×1238) |
 
 Сопоставление стран — **по id/имени** (`country_meta_by_title` + aliases).  
+`extract_deck.COUNTRIES` — неполный список; полные 54 — `CATALOG` в `_probe_titles.py` (apply_ru / apply_i18n подставляют его).  
 Не править цифры «на глаз» против XML/PPTX без запроса.  
 Повторный i18n: `python _deck_analysis/apply_i18n_decks.py` (сначала unwrap LString→RU, потом свежий overlay).
+
+Extract легко теряет **боковые бенчмарки**, если шейп не в metrics-кластере или имя совпадает со значением страны:
+
+| PPT-шейп | Куда в deck | UI |
+|----------|-------------|-----|
+| `el_losses_africa` (`16%` + «среднее по Африке…») | losses: `rank` + `note` (`split_el_africa`) | `EnergyBlock` metric--1 |
+| второй `beds_per_10000` (обычно `12`) + ближайшая avg-подпись | beds: `benchmark` + `benchmarkLabel` (`attach_beds_africa`) | `HealthBlock` |
 
 ---
 
@@ -231,13 +239,15 @@ exit ↑opacity → смена текста → enter-start ↓ → rest. **Бе
 | Блок | Важно |
 |------|--------|
 | `tourism` | Span 2. Pie: `PieChart` `margin: 0`; total по центру дырки (`translate(-50%,-50%)`, CX/CY 148/132). Серая KPI: `left: calc(50% + 20px)` (`CELL_GAP/2`) = левый край 3-й колонки (как `water` ниже), `right:0` `bottom:0`. KPI — flex, не абсолют PPT. Не возвращать `left: 718px * --u` — дыра в сетке. 5 стран: comoros, mauritius, seychelles, ethiopia, cote-d-ivoire |
-| `energy` | Span 2. График справа: `left` по холсту, `right: 0`, тянется до края ячейки. Africa-note с `el_losses_africa` |
+| `energy` | Span 2. График справа: `left` по холсту, `right: 0`, тянется до края ячейки. Потери: `rank` = `16%` (не N/54), `note` = подпись Африки. Без `el_losses_africa` в PPT ряд потерь может отсутствовать (Бурунди, Коморы…) |
 | `agro` | LabelList `dataKey` сегмента, не stack total |
 | `food` / `water` | Выравнивание comment/subtitle; water `--under-section` в ряду с food; totals **над** столбцами; min кегль подписей 13px |
 | `gdp` | Цвета линий **не из PPTX** (три синих плохо читаются): `#C79A52` / `#1A6BB5` / `#2D7A4F` по индексу серии в `GdpBlock` |
 | `digit` | Span 3 (`w ≥ 7.2″`). `--u` от native дюймов × 192 к ячейке. Карта/title на одной левой оси. Серая KPI — flex 3 колонки (`.digit__panel--grid`), не абсолют PPT (иначе дыры после переносов). Extract: `made_rec_paym` + `status_dpi`; **Нигер** `metrics_dpi` — сиблинг `digit`. 5 стран: rwanda, seychelles, angola, senegal, niger |
 | `ports` | title из слайда; share/groups-шаблоны в компоненте по `lang`; кегль title 28 / body 18 (× `--u`) |
+| `health` | 4–6 метрик. Младенческая смертность и **число коек** — `benchmark` + `benchmarkLabel`, не `rank`. Койки: в PPT два `beds_per_10000` (страна слева, `12` справа) + TextBox «среднее по Африке / в 2021 г.» |
 | `rails` | `statusTitle` — эвристики RU/EN/FR («статусу» / status / statut) |
+| `rails-alt` | Заголовок 24px, одна строка (`nowrap`). Серая плашка `#F2F2F2` (PPT bg1 lumMod 95%). Две колонки — `pieces` role `col`, пункты по `\n`, маркеры ▪, кегль колонок **13px**. Не `fracStyle` sizePt без override — на ячейке ~9px. 4 страны: eq-guinea, guinea-bissau, libya, mali |
 
 `food`: `sectionTitle` + `headline`.  
 `water`: `headline` на линии food.headline.
@@ -265,6 +275,9 @@ exit ↑opacity → смена текста → enter-start ↓ → rest. **Бе
 - **digit:** вписывается в полосу (`--u` + span 3); не рисовать в абсолютных px 192 PPI без scale.
 - Idle временно выкл. (`IDLE_ENABLED`).
 - LAN-dev: `npm run dev -- --host 0.0.0.0 --port 5173`.
+- **rails-alt:** как PPT — плашка, две колонки с буллетами, заголовок 24px / текст 13px (`AltBlocks.tsx` + `AltBlocks.css`).
+- **energy:** `16%` + «среднее по Африке в 2023 г.» на все 35 стран с рядом потерь (`el_losses_africa` → `rank`/`note`; extract: `split_el_africa`).
+- **health / койки:** `12` + «среднее по Африке в 2021 г.» на все 28 стран с этим рядом (второй `beds_per_10000`; extract: `attach_beds_africa`).
 
 ### Открыто (по приоритету)
 
@@ -273,6 +286,7 @@ exit ↑opacity → смена текста → enter-start ↓ → rest. **Бе
 3. `MOTION_NUMBER_POP` по запросу.
 4. Map-layout — только если карты снова попадут в extract.
 5. Senegal EN digit: на слайде нет «International fiber…» — EN падает на RU через localize fallback.
+6. `npm run build` падает на типах `GdpBlock.tsx` (ось `tick` / `x: string \| number`) — к визуалу GDP не относится; киоск пока от уже собранного `dist` или `vite` dev.
 
 ---
 

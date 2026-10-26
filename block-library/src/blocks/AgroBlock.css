@@ -138,6 +138,25 @@
   vertical-align: -1px;
 }
 
+.agro--alt .agro__title {
+  height: auto;
+  min-height: calc(52px * var(--u, 1));
+  padding-top: calc(2px * var(--u, 1));
+}
+
+.agro--alt .agro__body {
+  grid-template-columns: calc(148px * var(--u, 1)) minmax(0, 1fr);
+}
+
+.agro--alt .agro__names {
+  padding-bottom: calc(30px * var(--u, 1));
+}
+
+.agro--alt .agro__names span {
+  min-height: calc(28px * var(--u, 1));
+  font-size: calc(15px * var(--u, 1));
+}
+
 .agro__source {
   flex: none;
   height: calc(26px * var(--u, 1));

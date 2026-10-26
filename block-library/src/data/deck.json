@@ -177,9 +177,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 2.62,
-                "processing": 1.29,
-                "export": 0.08
+                "consumption": 2.38,
+                "processing": 0.18
               },
               {
                 "name": {
@@ -187,7 +186,7 @@
                   "en": "Bananas",
                   "fr": "Bananes"
                 },
-                "consumption": 0.51
+                "consumption": 1.27
               },
               {
                 "name": {
@@ -203,7 +202,7 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 1.27
+                "consumption": 0.51
               },
               {
                 "name": {
@@ -211,8 +210,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 2.38,
-                "processing": 0.18
+                "consumption": 0.55,
+                "processing": 1.29,
+                "export": 0.08
               }
             ],
             "series": [
@@ -249,13 +249,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 4.0,
+            "xMax": 5,
             "xTicks": [
               0,
               1,
               2,
               3,
-              4
+              4,
+              5
             ]
           }
         },
@@ -725,7 +726,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -1169,6 +1170,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -1356,8 +1363,8 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 1
               }
             ],
             "years": [
@@ -2051,23 +2058,12 @@
             "crops": [
               {
                 "name": {
-                  "ru": "Пшеница",
-                  "en": "Wheat",
-                  "fr": "Blé"
-                },
-                "consumption": 36.79,
-                "processing": 11.46,
-                "export": 4.47
-              },
-              {
-                "name": {
                   "ru": "Сахарный тростник",
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 5.45,
-                "processing": 6.13,
-                "export": 0.01
+                "consumption": 5.41,
+                "processing": 9.86
               },
               {
                 "name": {
@@ -2075,8 +2071,17 @@
                   "en": "Sugar beet",
                   "fr": "Betterave sucrière"
                 },
-                "consumption": 4.02,
+                "consumption": 2.3,
                 "processing": 10.5
+              },
+              {
+                "name": {
+                  "ru": "Пшеница",
+                  "en": "Wheat",
+                  "fr": "Blé"
+                },
+                "consumption": 0,
+                "processing": 9.7
               },
               {
                 "name": {
@@ -2084,8 +2089,9 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 5.41,
-                "processing": 9.86
+                "consumption": 0.99,
+                "processing": 6.13,
+                "export": 0.01
               },
               {
                 "name": {
@@ -2093,8 +2099,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 2.33,
-                "processing": 16.7
+                "consumption": 33.46,
+                "processing": 11.46,
+                "export": 4.47
               }
             ],
             "series": [
@@ -2131,15 +2138,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 60.0,
+            "xMax": 100,
             "xTicks": [
               0,
-              10,
               20,
-              30,
               40,
-              50,
-              60
+              60,
+              80,
+              100
             ]
           }
         },
@@ -2409,6 +2415,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -3071,6 +3083,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -3600,9 +3618,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 3.51,
-                "processing": 1.07,
-                "export": 0.1
+                "consumption": 2.51,
+                "processing": 3.17
               },
               {
                 "name": {
@@ -3610,8 +3627,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0.6,
-                "processing": 0.01
+                "consumption": 0,
+                "processing": 0.63
               },
               {
                 "name": {
@@ -3627,8 +3644,8 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 0.26,
-                "processing": 1.1
+                "consumption": 0.57,
+                "processing": 0.01
               },
               {
                 "name": {
@@ -3636,8 +3653,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 2.51,
-                "processing": 3.17
+                "consumption": 2.97,
+                "processing": 1.07,
+                "export": 0.1
               }
             ],
             "series": [
@@ -3674,15 +3692,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 6.0,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5,
-              6
+              6,
+              8,
+              10
             ]
           }
         },
@@ -3979,9 +3996,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 12.01,
-                "processing": 2.68,
-                "export": 0.6
+                "consumption": 1.79,
+                "processing": 3.77
               },
               {
                 "name": {
@@ -3989,9 +4005,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0.15,
-                "processing": 1.9,
-                "export": 0.56
+                "consumption": 0.88,
+                "processing": 3.4
               },
               {
                 "name": {
@@ -4007,8 +4022,9 @@
                   "en": "Tea leaves",
                   "fr": "Thé"
                 },
-                "consumption": 1.93,
-                "processing": 3.4
+                "consumption": 0.12,
+                "processing": 1.9,
+                "export": 0.56
               },
               {
                 "name": {
@@ -4016,8 +4032,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 1.79,
-                "processing": 3.77
+                "consumption": 9.02,
+                "processing": 2.68,
+                "export": 0.6
               }
             ],
             "series": [
@@ -4054,12 +4071,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20.0,
+            "xMax": 20,
             "xTicks": [
               0,
-              5,
-              10,
-              15,
+              4,
+              8,
+              12,
+              16,
               20
             ]
           }
@@ -4560,7 +4578,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -4851,6 +4869,12 @@
                   "ru": "2019 г.",
                   "en": "2019",
                   "fr": "2019"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -5340,8 +5364,8 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 1
               }
             ],
             "years": [
@@ -5695,7 +5719,8 @@
               "w": 0.3621,
               "h": 0.1215,
               "sizePt": 7.0,
-              "bold": true
+              "bold": true,
+              "color": "#80B5DC"
             },
             "cells": [
               {
@@ -6480,9 +6505,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 315.81,
-                "processing": 160.55,
-                "export": 15.83
+                "consumption": 292.41,
+                "processing": 2160.25
               },
               {
                 "name": {
@@ -6490,17 +6514,8 @@
                   "en": "Pumpkins and squash",
                   "fr": "Citrouilles et courges"
                 },
-                "consumption": 20.4
-              },
-              {
-                "name": {
-                  "ru": "Картофель",
-                  "en": "Potatoes",
-                  "fr": "P. de terre"
-                },
-                "consumption": 22.23,
-                "processing": 0.47,
-                "export": 0.06
+                "consumption": 32.89,
+                "export": 0.01
               },
               {
                 "name": {
@@ -6508,8 +6523,17 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
-                "consumption": 32.92,
-                "export": 0.01
+                "consumption": 20.38
+              },
+              {
+                "name": {
+                  "ru": "Картофель",
+                  "en": "Potatoes",
+                  "fr": "P. de terre"
+                },
+                "consumption": 13.2,
+                "processing": 0.47,
+                "export": 0.06
               },
               {
                 "name": {
@@ -6517,8 +6541,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 292.41,
-                "processing": 2160.25
+                "consumption": 0,
+                "processing": 88.37,
+                "export": 15.83
               }
             ],
             "series": [
@@ -6555,14 +6580,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2500.0,
+            "xMax": 5000,
             "xTicks": [
               0,
-              500,
               1000,
-              1500,
               2000,
-              2500
+              3000,
+              4000,
+              5000
             ]
           }
         },
@@ -6790,8 +6815,8 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 1
               }
             ],
             "years": [
@@ -7059,6 +7084,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -7187,9 +7218,7 @@
                   "en": "Sw. potato",
                   "fr": "Pat. douce"
                 },
-                "consumption": 8.03,
-                "processing": 1.54,
-                "export": 0.21
+                "consumption": 7.61
               },
               {
                 "name": {
@@ -7198,7 +7227,7 @@
                   "fr": "Manioc"
                 },
                 "consumption": 0.57,
-                "processing": 2.08
+                "processing": 5.62
               },
               {
                 "name": {
@@ -7206,7 +7235,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0.74,
+                "consumption": 0.79,
                 "processing": 2.72
               },
               {
@@ -7216,7 +7245,7 @@
                   "fr": "Canne à sucre"
                 },
                 "consumption": 0.57,
-                "processing": 5.62
+                "processing": 2.08
               },
               {
                 "name": {
@@ -7224,7 +7253,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 7.29
+                "consumption": 7.93,
+                "processing": 1.54,
+                "export": 0.21
               }
             ],
             "series": [
@@ -7261,14 +7292,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10.0,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10
+              12,
+              16,
+              20
             ]
           }
         },
@@ -8144,6 +8175,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -8378,19 +8415,8 @@
                   "en": "Wheat",
                   "fr": "Blé"
                 },
-                "consumption": 9.92,
-                "processing": 4.72,
-                "export": 1.5
-              },
-              {
-                "name": {
-                  "ru": "Сахарная свекла",
-                  "en": "Sugar beet",
-                  "fr": "Betterave sucrière"
-                },
-                "consumption": 0.67,
-                "processing": 0.12,
-                "export": 0.66
+                "consumption": 0,
+                "processing": 4.16
               },
               {
                 "name": {
@@ -8398,7 +8424,16 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 1.9
+                "consumption": 1.82
+              },
+              {
+                "name": {
+                  "ru": "Сахарная свёкла",
+                  "en": "Sugar beet",
+                  "fr": "Betterave sucrière"
+                },
+                "consumption": 0,
+                "processing": 1.47
               },
               {
                 "name": {
@@ -8406,8 +8441,9 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
-                "consumption": 0.14,
-                "processing": 2.14
+                "consumption": 0.67,
+                "processing": 0.12,
+                "export": 0.66
               },
               {
                 "name": {
@@ -8415,8 +8451,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 3.32,
-                "processing": 6.75
+                "consumption": 5.11,
+                "processing": 4.72,
+                "export": 1.5
               }
             ],
             "series": [
@@ -8453,12 +8490,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20.0,
+            "xMax": 20,
             "xTicks": [
               0,
-              5,
-              10,
-              15,
+              4,
+              8,
+              12,
+              16,
               20
             ]
           }
@@ -8751,6 +8789,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -8809,7 +8853,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -9174,6 +9218,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -9377,7 +9427,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -9669,6 +9719,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -10231,7 +10287,8 @@
               "w": 0.3621,
               "h": 0.1215,
               "sizePt": 7.0,
-              "bold": true
+              "bold": true,
+              "color": "#80B5DC"
             },
             "cells": [
               {
@@ -10260,7 +10317,8 @@
                 "y": 0.2666,
                 "w": 0.0585,
                 "h": 0.343,
-                "sizePt": 4.93
+                "sizePt": 4.93,
+                "vert": "vert270"
               },
               {
                 "text": {
@@ -10316,7 +10374,8 @@
                 "y": 0.2709,
                 "w": 0.0497,
                 "h": 0.4034,
-                "sizePt": 4.93
+                "sizePt": 4.93,
+                "vert": "vert270"
               },
               {
                 "text": {
@@ -10358,7 +10417,8 @@
                 "y": 0.6744,
                 "w": 0.0497,
                 "h": 0.2523,
-                "sizePt": 4.93
+                "sizePt": 4.93,
+                "vert": "vert270"
               },
               {
                 "text": {
@@ -10568,9 +10628,8 @@
                   "en": "Coconuts",
                   "fr": "Noix de coco"
                 },
-                "consumption": 20.98,
-                "processing": 2.33,
-                "export": 0.06
+                "consumption": 5.62,
+                "processing": 0.14
               },
               {
                 "name": {
@@ -10578,7 +10637,7 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 0.64
+                "consumption": 2.64
               },
               {
                 "name": {
@@ -10586,7 +10645,7 @@
                   "en": "Bananas",
                   "fr": "Bananes"
                 },
-                "consumption": 2.0
+                "consumption": 2
               },
               {
                 "name": {
@@ -10594,7 +10653,7 @@
                   "en": "Other fruit",
                   "fr": "Autres fruits"
                 },
-                "consumption": 2.83
+                "consumption": 0.49
               },
               {
                 "name": {
@@ -10602,8 +10661,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 5.62,
-                "processing": 0.14
+                "consumption": 0,
+                "processing": 1.12,
+                "export": 0.06
               }
             ],
             "series": [
@@ -10640,14 +10700,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 25.0,
+            "xMax": 10,
             "xTicks": [
               0,
-              5,
-              10,
-              15,
-              20,
-              25
+              2,
+              4,
+              6,
+              8,
+              10
             ]
           }
         },
@@ -11156,6 +11216,14 @@
                 "w": 0.08,
                 "color": "#D8A5A3",
                 "strokeW": 0.0305
+              },
+              {
+                "kind": "dot",
+                "x": 2.0129,
+                "y": 0.7477,
+                "w": 0.0509,
+                "h": 0.0509,
+                "color": "#FF0000"
               }
             ],
             "panels": [
@@ -11299,9 +11367,9 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 14.08,
-                "processing": 11.17,
-                "export": 1.31
+                "consumption": 1.82,
+                "processing": 3.4,
+                "export": 0.03
               },
               {
                 "name": {
@@ -11309,7 +11377,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 1.67
+                "consumption": 4.45
               },
               {
                 "name": {
@@ -11325,7 +11393,7 @@
                   "en": "Millet",
                   "fr": "Mil"
                 },
-                "consumption": 4.45
+                "consumption": 1.67
               },
               {
                 "name": {
@@ -11333,9 +11401,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 3.55,
-                "processing": 3.4,
-                "export": 0.03
+                "consumption": 0,
+                "processing": 8.96,
+                "export": 1.31
               }
             ],
             "series": [
@@ -11372,15 +11440,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 30.0,
+            "xMax": 20,
             "xTicks": [
               0,
-              5,
-              10,
-              15,
-              20,
-              25,
-              30
+              4,
+              8,
+              12,
+              16,
+              20
             ]
           }
         },
@@ -11640,6 +11707,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -11888,7 +11961,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -12356,6 +12429,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -12880,9 +12959,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 11.3,
-                "processing": 7.24,
-                "export": 1.17
+                "consumption": 1.3,
+                "processing": 10.4
               },
               {
                 "name": {
@@ -12890,8 +12968,9 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0.52,
-                "processing": 3.07
+                "consumption": 2.45,
+                "processing": 5.38,
+                "export": 0.17
               },
               {
                 "name": {
@@ -12909,9 +12988,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 2.76,
-                "processing": 5.38,
-                "export": 0.17
+                "consumption": 0.52,
+                "processing": 3.07
               },
               {
                 "name": {
@@ -12919,8 +12997,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 1.3,
-                "processing": 10.4
+                "consumption": 9.34,
+                "processing": 7.24,
+                "export": 1.17
               }
             ],
             "series": [
@@ -12957,12 +13036,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20.0,
+            "xMax": 20,
             "xTicks": [
               0,
-              5,
-              10,
-              15,
+              4,
+              8,
+              12,
+              16,
               20
             ]
           }
@@ -13308,6 +13388,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -13754,7 +13840,14 @@
               }
             ],
             "barColor": "#4190CB",
-            "xMax": 220.0
+            "xMax": 220.0,
+            "xTicks": [
+              0,
+              50,
+              100,
+              150,
+              200
+            ]
           }
         },
         {
@@ -13764,6 +13857,11 @@
           "w": 2.7356,
           "h": 1.6235,
           "props": {
+            "sectionTitle": {
+              "ru": "Продовольствие и вода",
+              "en": "Food and water",
+              "fr": "Alimentation et eau"
+            },
             "title": {
               "ru": "80% продовольствия импортируется",
               "en": "80% of food is imported",
@@ -14127,6 +14225,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -14532,7 +14636,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -14793,6 +14897,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -14921,9 +15031,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 0.14,
-                "processing": 0.08,
-                "export": 0.06
+                "consumption": 0.3,
+                "processing": 5.32
               },
               {
                 "name": {
@@ -14931,8 +15040,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0.01,
-                "processing": 0.05
+                "consumption": 0,
+                "processing": 0.09
               },
               {
                 "name": {
@@ -14948,8 +15057,8 @@
                   "en": "Pineapples",
                   "fr": "Ananas"
                 },
-                "consumption": 0.12,
-                "processing": 0.13
+                "consumption": 0.01,
+                "processing": 0.05
               },
               {
                 "name": {
@@ -14957,8 +15066,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0.3,
-                "processing": 5.32
+                "consumption": 0.03,
+                "processing": 0.08,
+                "export": 0.06
               }
             ],
             "series": [
@@ -14995,15 +15105,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 6.0,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5,
-              6
+              6,
+              8,
+              10
             ]
           }
         },
@@ -15263,6 +15372,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -15480,8 +15595,8 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 1
               }
             ],
             "years": [
@@ -15958,6 +16073,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -16179,18 +16300,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 9.22,
-                "processing": 7.49,
-                "export": 1.05
-              },
-              {
-                "name": {
-                  "ru": "Пшеница",
-                  "en": "Wheat",
-                  "fr": "Blé"
-                },
-                "consumption": 0.98,
-                "processing": 3.0
+                "consumption": 3.4,
+                "processing": 6.6
               },
               {
                 "name": {
@@ -16203,12 +16314,21 @@
               },
               {
                 "name": {
+                  "ru": "Пшеница",
+                  "en": "Wheat",
+                  "fr": "Blé"
+                },
+                "consumption": 0,
+                "processing": 5.8
+              },
+              {
+                "name": {
                   "ru": "Сорго",
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 0.44,
-                "processing": 6.99
+                "consumption": 1.01,
+                "processing": 3
               },
               {
                 "name": {
@@ -16216,8 +16336,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 3.26,
-                "processing": 6.6
+                "consumption": 9.22,
+                "processing": 7.49,
+                "export": 1.05
               }
             ],
             "series": [
@@ -16254,12 +16375,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20.0,
+            "xMax": 20,
             "xTicks": [
               0,
-              5,
-              10,
-              15,
+              4,
+              8,
+              12,
+              16,
               20
             ]
           }
@@ -17045,6 +17167,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -17601,9 +17729,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 4.67,
-                "processing": 8.06,
-                "export": 4.97
+                "consumption": 0.65,
+                "processing": 17.29
               },
               {
                 "name": {
@@ -17611,9 +17738,9 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 2.2,
-                "processing": 0.03,
-                "export": 0.16
+                "consumption": 6.51,
+                "processing": 5.94,
+                "export": 3.98
               },
               {
                 "name": {
@@ -17621,7 +17748,7 @@
                   "en": "Soybeans",
                   "fr": "Soja"
                 },
-                "consumption": 0.24,
+                "consumption": 0.28,
                 "processing": 1.8,
                 "export": 0.69
               },
@@ -17631,9 +17758,9 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 6.51,
-                "processing": 5.94,
-                "export": 3.98
+                "consumption": 2.23,
+                "processing": 0.03,
+                "export": 0.16
               },
               {
                 "name": {
@@ -17641,8 +17768,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0.65,
-                "processing": 17.29
+                "consumption": 1.84,
+                "processing": 8.06,
+                "export": 4.97
               }
             ],
             "series": [
@@ -17679,12 +17807,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20.0,
+            "xMax": 20,
             "xTicks": [
               0,
-              5,
-              10,
-              15,
+              4,
+              8,
+              12,
+              16,
               20
             ]
           }
@@ -18021,6 +18150,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -18214,9 +18349,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 2263.31,
-                "processing": 358.11,
-                "export": 11.96
+                "consumption": 320.61,
+                "processing": 1279
               },
               {
                 "name": {
@@ -18224,7 +18358,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 397.5
+                "consumption": 759.47
               },
               {
                 "name": {
@@ -18240,7 +18374,7 @@
                   "en": "Other fruit",
                   "fr": "Autres fruits"
                 },
-                "consumption": 759.47
+                "consumption": 397.5
               },
               {
                 "name": {
@@ -18248,8 +18382,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 320.61,
-                "processing": 1279.0
+                "consumption": 715.9,
+                "processing": 358.11,
+                "export": 11.96
               }
             ],
             "series": [
@@ -18286,15 +18421,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 3000.0,
+            "xMax": 2000,
             "xTicks": [
               0,
-              500,
-              1000,
-              1500,
-              2000,
-              2500,
-              3000
+              400,
+              800,
+              1200,
+              1600,
+              2000
             ]
           }
         },
@@ -18521,7 +18655,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -18824,6 +18958,12 @@
                   "ru": "2019 г.",
                   "en": "2019",
                   "fr": "2019"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -19021,7 +19161,7 @@
                 },
                 "rank": "16%",
                 "note": {
-                  "ru": "среднее по Африке\nв 2023 г.",
+                  "ru": "среднее по Африке\nв 2023 г.",
                   "en": "Africa average\nin 2023",
                   "fr": "moyenne africaine\nen 2023"
                 }
@@ -19253,21 +19393,11 @@
             "crops": [
               {
                 "name": {
-                  "ru": "Пшеница",
-                  "en": "Wheat",
-                  "fr": "Blé"
-                },
-                "consumption": 16.63,
-                "processing": 3.83,
-                "export": 0.16
-              },
-              {
-                "name": {
                   "ru": "Картофель",
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 1.81
+                "consumption": 4.63
               },
               {
                 "name": {
@@ -19279,11 +19409,20 @@
               },
               {
                 "name": {
+                  "ru": "Пшеница",
+                  "en": "Wheat",
+                  "fr": "Blé"
+                },
+                "consumption": 0,
+                "processing": 2.5
+              },
+              {
+                "name": {
                   "ru": "Лук",
                   "en": "Onions",
                   "fr": "Oignons"
                 },
-                "consumption": 4.71
+                "consumption": 1.81
               },
               {
                 "name": {
@@ -19291,8 +19430,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 1.88,
-                "processing": 7.95
+                "consumption": 10.12,
+                "processing": 3.83,
+                "export": 0.16
               }
             ],
             "series": [
@@ -19329,14 +19469,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 25.0,
+            "xMax": 20,
             "xTicks": [
               0,
-              5,
-              10,
-              15,
-              20,
-              25
+              4,
+              8,
+              12,
+              16,
+              20
             ]
           }
         },
@@ -19565,7 +19705,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -20033,6 +20173,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -20659,7 +20805,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -20958,6 +21104,12 @@
                   "ru": "2019 г.",
                   "en": "2019",
                   "fr": "2019"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -21422,18 +21574,17 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 65.35,
-                "processing": 71.78,
-                "export": 37.4
+                "consumption": 5.95,
+                "processing": 49.15
               },
               {
                 "name": {
                   "ru": "Арахис",
-                  "en": "Peanuts",
+                  "en": "Groundnuts",
                   "fr": "Arachide"
                 },
-                "consumption": 0.36,
-                "processing": 34.68
+                "consumption": 8.5,
+                "processing": 46.5
               },
               {
                 "name": {
@@ -21441,7 +21592,7 @@
                   "en": "Millet",
                   "fr": "Mil"
                 },
-                "consumption": 6.7,
+                "consumption": 6.46,
                 "processing": 35.54
               },
               {
@@ -21450,8 +21601,8 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 8.5,
-                "processing": 46.5
+                "consumption": 0.42,
+                "processing": 34.68
               },
               {
                 "name": {
@@ -21459,8 +21610,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 5.11,
-                "processing": 49.15
+                "consumption": 0,
+                "processing": 68.4,
+                "export": 37.4
               }
             ],
             "series": [
@@ -21497,12 +21649,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 200.0,
+            "xMax": 200,
             "xTicks": [
               0,
-              50,
-              100,
-              150,
+              40,
+              80,
+              120,
+              160,
               200
             ]
           }
@@ -21730,8 +21883,8 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 1
               }
             ],
             "years": [
@@ -22022,6 +22175,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -22216,6 +22375,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -22451,9 +22616,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 6.39,
-                "processing": 6.05,
-                "export": 1.02
+                "consumption": 17.02,
+                "processing": 9.5
               },
               {
                 "name": {
@@ -22461,8 +22625,8 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
-                "consumption": 2.63,
-                "processing": 1.1
+                "consumption": 10.47,
+                "export": 0.04
               },
               {
                 "name": {
@@ -22478,8 +22642,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 11.47,
-                "export": 0.04
+                "consumption": 2.52,
+                "processing": 1.1
               },
               {
                 "name": {
@@ -22487,8 +22651,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 17.02,
-                "processing": 9.5
+                "consumption": 5.64,
+                "processing": 6.05,
+                "export": 1.02
               }
             ],
             "series": [
@@ -22525,15 +22690,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 30.0,
+            "xMax": 50,
             "xTicks": [
               0,
-              5,
               10,
-              15,
               20,
-              25,
-              30
+              30,
+              40,
+              50
             ]
           }
         },
@@ -22761,7 +22925,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -23375,9 +23539,8 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 287.57,
-                "processing": 185.36,
-                "export": 0.35
+                "consumption": 13.9,
+                "processing": 212.5
               },
               {
                 "name": {
@@ -23385,7 +23548,8 @@
                   "en": "Groundnuts",
                   "fr": "Arachide"
                 },
-                "consumption": 87.23
+                "consumption": 7.32,
+                "processing": 136.5
               },
               {
                 "name": {
@@ -23402,8 +23566,7 @@
                   "en": "Starchy roots",
                   "fr": "Racines amylacées"
                 },
-                "consumption": 7.4,
-                "processing": 136.5
+                "consumption": 87.23
               },
               {
                 "name": {
@@ -23411,8 +23574,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 14.08,
-                "processing": 212.5
+                "consumption": 281.3,
+                "processing": 185.36,
+                "export": 0.35
               }
             ],
             "series": [
@@ -23449,7 +23613,7 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 500.0,
+            "xMax": 500,
             "xTicks": [
               0,
               100,
@@ -23683,8 +23847,8 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 1
               }
             ],
             "years": [
@@ -23970,6 +24134,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -24098,9 +24268,8 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
-                "consumption": 4.97,
-                "processing": 5.89,
-                "export": 1.79
+                "consumption": 7.94,
+                "export": 0.03
               },
               {
                 "name": {
@@ -24108,9 +24277,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 0.19,
-                "processing": 0.9,
-                "export": 1.34
+                "consumption": 5.65,
+                "processing": 1.55
               },
               {
                 "name": {
@@ -24118,7 +24286,7 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 0.51,
+                "consumption": 0.27,
                 "processing": 2.48
               },
               {
@@ -24127,8 +24295,9 @@
                   "en": "Cocoa beans",
                   "fr": "Cacao"
                 },
-                "consumption": 5.65,
-                "processing": 1.55
+                "consumption": 0.14,
+                "processing": 0.9,
+                "export": 1.34
               },
               {
                 "name": {
@@ -24136,8 +24305,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 7.94,
-                "export": 0.03
+                "consumption": 3.66,
+                "processing": 5.89,
+                "export": 1.79
               }
             ],
             "series": [
@@ -24174,16 +24344,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 14.0,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10,
               12,
-              14
+              16,
+              20
             ]
           }
         },
@@ -24411,7 +24579,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -24701,6 +24869,12 @@
                   "ru": "2024 г.",
                   "en": "2024",
                   "fr": "2024"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -25221,22 +25395,21 @@
             "crops": [
               {
                 "name": {
-                  "ru": "Кукуруза",
-                  "en": "Maize",
-                  "fr": "Maïs"
-                },
-                "consumption": 58.65,
-                "processing": 49.86,
-                "export": 0.07
-              },
-              {
-                "name": {
                   "ru": "Картофель",
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 13.12,
-                "export": 1.8
+                "consumption": 132.48
+              },
+              {
+                "name": {
+                  "ru": "Кукуруза",
+                  "en": "Maize",
+                  "fr": "Maïs"
+                },
+                "consumption": 10.03,
+                "processing": 116.92,
+                "export": 0.04
               },
               {
                 "name": {
@@ -25244,7 +25417,7 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 33.68,
+                "consumption": 32.45,
                 "processing": 0.68,
                 "export": 0.02
               },
@@ -25254,7 +25427,8 @@
                   "en": "Other fruit",
                   "fr": "Autres fruits"
                 },
-                "consumption": 135.29
+                "consumption": 13.09,
+                "export": 1.8
               },
               {
                 "name": {
@@ -25262,9 +25436,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 180.22,
-                "processing": 116.92,
-                "export": 0.04
+                "consumption": 0,
+                "processing": 21.62,
+                "export": 0.07
               }
             ],
             "series": [
@@ -25301,15 +25475,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 300.0,
+            "xMax": 200,
             "xTicks": [
               0,
-              50,
-              100,
-              150,
-              200,
-              250,
-              300
+              40,
+              80,
+              120,
+              160,
+              200
             ]
           }
         },
@@ -25551,6 +25724,12 @@
                   "ru": "2022 г.",
                   "en": "2022",
                   "fr": "2022"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -25876,8 +26055,8 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 1
               }
             ],
             "years": [
@@ -26167,6 +26346,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -26757,7 +26942,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -27045,6 +27230,12 @@
                   "ru": "2021 г.",
                   "en": "2021",
                   "fr": "2021"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -27173,9 +27364,8 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 544.05,
-                "processing": 571.69,
-                "export": 44.32
+                "consumption": 135.12,
+                "processing": 323.08
               },
               {
                 "name": {
@@ -27183,7 +27373,8 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 22.15
+                "consumption": 18.61,
+                "processing": 67.39
               },
               {
                 "name": {
@@ -27191,7 +27382,7 @@
                   "en": "Dates",
                   "fr": "Dattes"
                 },
-                "consumption": 27.94
+                "consumption": 22.21
               },
               {
                 "name": {
@@ -27199,8 +27390,7 @@
                   "en": "Other pulses",
                   "fr": "Autres légumineuses"
                 },
-                "consumption": 18.67,
-                "processing": 67.39
+                "consumption": 22.13
               },
               {
                 "name": {
@@ -27208,8 +27398,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 244.81,
-                "processing": 323.08
+                "consumption": 0,
+                "processing": 32.57,
+                "export": 44.32
               }
             ],
             "series": [
@@ -27246,15 +27437,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 1200.0,
+            "xMax": 500,
             "xTicks": [
               0,
+              100,
               200,
+              300,
               400,
-              600,
-              800,
-              1000,
-              1200
+              500
             ]
           }
         },
@@ -27695,7 +27885,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -27987,6 +28177,12 @@
                   "ru": "2024 г.",
                   "en": "2024",
                   "fr": "2024"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -28478,9 +28674,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 9.68,
-                "processing": 6.56,
-                "export": 0.2
+                "consumption": 2.65,
+                "processing": 1.25
               },
               {
                 "name": {
@@ -28488,7 +28683,7 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 1.6
+                "consumption": 2.86
               },
               {
                 "name": {
@@ -28504,7 +28699,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 2.86
+                "consumption": 1.6
               },
               {
                 "name": {
@@ -28512,8 +28707,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 8.07,
-                "processing": 1.25
+                "consumption": 1.34,
+                "processing": 6.56,
+                "export": 0.2
               }
             ],
             "series": [
@@ -28550,13 +28746,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20.0,
+            "xMax": 10,
             "xTicks": [
               0,
-              5,
-              10,
-              15,
-              20
+              2,
+              4,
+              6,
+              8,
+              10
             ]
           }
         },
@@ -29116,25 +29313,6 @@
             "crops": [
               {
                 "name": {
-                  "ru": "Просо",
-                  "en": "Millet",
-                  "fr": "Mil"
-                },
-                "consumption": 3.99,
-                "processing": 3.84,
-                "export": 0.25
-              },
-              {
-                "name": {
-                  "ru": "Арахис",
-                  "en": "Groundnuts",
-                  "fr": "Arachide"
-                },
-                "consumption": 1.47,
-                "export": 0.02
-              },
-              {
-                "name": {
                   "ru": "Рис",
                   "en": "Rice",
                   "fr": "Riz"
@@ -29144,12 +29322,30 @@
               },
               {
                 "name": {
+                  "ru": "Арахис",
+                  "en": "Groundnuts",
+                  "fr": "Arachide"
+                },
+                "consumption": 0.39,
+                "processing": 1.1
+              },
+              {
+                "name": {
                   "ru": "Арбузы",
                   "en": "Watermelons",
                   "fr": "Pastèques"
                 },
-                "consumption": 0.53,
-                "processing": 1.1
+                "consumption": 1.47,
+                "export": 0.02
+              },
+              {
+                "name": {
+                  "ru": "Просо",
+                  "en": "Millet",
+                  "fr": "Mil"
+                },
+                "consumption": 0.88,
+                "processing": 0.47
               },
               {
                 "name": {
@@ -29157,8 +29353,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 1.17,
-                "processing": 0.47
+                "consumption": 1.98,
+                "processing": 3.84,
+                "export": 0.25
               }
             ],
             "series": [
@@ -29195,7 +29392,7 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10.0,
+            "xMax": 10,
             "xTicks": [
               0,
               2,
@@ -29429,7 +29626,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -29720,6 +29917,12 @@
                   "ru": "2019 г.",
                   "en": "2019",
                   "fr": "2019"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -30283,6 +30486,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -30624,9 +30833,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 3.43,
-                "processing": 1.63,
-                "export": 0.6
+                "consumption": 1.22,
+                "processing": 0.01
               },
               {
                 "name": {
@@ -30634,7 +30842,7 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
-                "consumption": 0.28
+                "consumption": 0.98
               },
               {
                 "name": {
@@ -30650,7 +30858,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 0.98
+                "consumption": 0.28
               },
               {
                 "name": {
@@ -30658,8 +30866,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 1.49,
-                "processing": 0.01
+                "consumption": 0,
+                "processing": 0.6,
+                "export": 0.6
               }
             ],
             "series": [
@@ -30696,15 +30905,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 6.0,
+            "xMax": 2,
             "xTicks": [
               0,
-              1,
-              2,
-              3,
-              4,
-              5,
-              6
+              0.4,
+              0.8,
+              1.2,
+              1.6,
+              2
             ]
           }
         },
@@ -31001,9 +31209,9 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
-                "consumption": 3.82,
-                "processing": 3.62,
-                "export": 0.19
+                "consumption": 0.42,
+                "processing": 0.84,
+                "export": 0.03
               },
               {
                 "name": {
@@ -31011,7 +31219,8 @@
                   "en": "Olives",
                   "fr": "Olives"
                 },
-                "consumption": 0.45
+                "consumption": 0.06,
+                "processing": 1.01
               },
               {
                 "name": {
@@ -31027,8 +31236,7 @@
                   "en": "Peppers",
                   "fr": "Piments"
                 },
-                "consumption": 0.06,
-                "processing": 1.01
+                "consumption": 0.44
               },
               {
                 "name": {
@@ -31036,9 +31244,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0.42,
-                "processing": 0.84,
-                "export": 0.03
+                "consumption": 0.77,
+                "processing": 3.62,
+                "export": 0.19
               }
             ],
             "series": [
@@ -31075,13 +31283,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 8.0,
+            "xMax": 5,
             "xTicks": [
               0,
+              1,
               2,
+              3,
               4,
-              6,
-              8
+              5
             ]
           }
         },
@@ -31352,6 +31561,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -31594,7 +31809,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -31880,6 +32095,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -32008,9 +32229,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 7.6,
-                "processing": 3.03,
-                "export": 0.49
+                "consumption": 2.85,
+                "processing": 1.5
               },
               {
                 "name": {
@@ -32018,8 +32238,7 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
-                "consumption": 0.1,
-                "processing": 0.8
+                "consumption": 3.21
               },
               {
                 "name": {
@@ -32027,7 +32246,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 1.76,
+                "consumption": 1,
                 "processing": 0.61
               },
               {
@@ -32036,7 +32255,8 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 3.64
+                "consumption": 0,
+                "processing": 0.73
               },
               {
                 "name": {
@@ -32044,8 +32264,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 2.85,
-                "processing": 1.5
+                "consumption": 0,
+                "processing": 2.9,
+                "export": 0.49
               }
             ],
             "series": [
@@ -32082,15 +32303,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 12.0,
+            "xMax": 5,
             "xTicks": [
               0,
+              1,
               2,
+              3,
               4,
-              6,
-              8,
-              10,
-              12
+              5
             ]
           }
         },
@@ -32341,6 +32561,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -32486,7 +32712,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -32776,6 +33002,12 @@
                   "ru": "2021 г.",
                   "en": "2021",
                   "fr": "2021"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -32952,6 +33184,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -33141,31 +33379,11 @@
             "crops": [
               {
                 "name": {
-                  "ru": "Кукуруза",
-                  "en": "Maize",
-                  "fr": "Maïs"
-                },
-                "consumption": 113.66,
-                "processing": 130.51,
-                "export": 17.68
-              },
-              {
-                "name": {
                   "ru": "Крахмалистые корнеплоды",
                   "en": "Starchy roots",
                   "fr": "Racines amylacées"
                 },
-                "consumption": 45.58
-              },
-              {
-                "name": {
-                  "ru": "Сорго",
-                  "en": "Sorghum",
-                  "fr": "Sorgho"
-                },
-                "consumption": 3.68,
-                "processing": 53.1,
-                "export": 0.56
+                "consumption": 105.41
               },
               {
                 "name": {
@@ -33173,7 +33391,27 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 105.78
+                "consumption": 44.38
+              },
+              {
+                "name": {
+                  "ru": "Сорго",
+                  "en": "Sorghum",
+                  "fr": "Sorgho"
+                },
+                "consumption": 0,
+                "processing": 35.29,
+                "export": 0.56
+              },
+              {
+                "name": {
+                  "ru": "Кукуруза",
+                  "en": "Maize",
+                  "fr": "Maïs"
+                },
+                "consumption": 0,
+                "processing": 32.17,
+                "export": 0.57
               },
               {
                 "name": {
@@ -33181,9 +33419,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 164.29,
-                "processing": 206.67,
-                "export": 0.57
+                "consumption": 0,
+                "processing": 54.49,
+                "export": 17.68
               }
             ],
             "series": [
@@ -33220,13 +33458,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 400.0,
+            "xMax": 200,
             "xTicks": [
               0,
-              100,
-              200,
-              300,
-              400
+              40,
+              80,
+              120,
+              160,
+              200
             ]
           }
         },
@@ -33453,8 +33692,8 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 1
               }
             ],
             "years": [
@@ -33744,6 +33983,12 @@
                   "ru": "2022 г.",
                   "en": "2022",
                   "fr": "2022"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -33929,6 +34174,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -34050,9 +34301,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 3.09,
-                "processing": 1.99,
-                "export": 0.45
+                "consumption": 0.58,
+                "processing": 1.41
               },
               {
                 "name": {
@@ -34060,8 +34310,8 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 1.02,
-                "processing": 0.02
+                "consumption": 0.29,
+                "processing": 1.48
               },
               {
                 "name": {
@@ -34078,8 +34328,8 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 0.27,
-                "processing": 1.48
+                "consumption": 1.02,
+                "processing": 0.02
               },
               {
                 "name": {
@@ -34087,8 +34337,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0.58,
-                "processing": 1.41
+                "consumption": 2.49,
+                "processing": 1.99,
+                "export": 0.45
               }
             ],
             "series": [
@@ -34125,15 +34376,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 6.0,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5,
-              6
+              6,
+              8,
+              10
             ]
           }
         },
@@ -34360,7 +34610,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -34647,6 +34897,12 @@
                   "ru": "2020 г.",
                   "en": "2020",
                   "fr": "2020"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -34993,15 +35249,23 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 5.09,
-                "processing": 1.63,
-                "export": 0.16
+                "consumption": 2.55,
+                "processing": 0.98
               },
               {
                 "name": {
                   "ru": "Маниока",
                   "en": "Cassava",
                   "fr": "Manioc"
+                },
+                "consumption": 2.5,
+                "processing": 0.5
+              },
+              {
+                "name": {
+                  "ru": "Арахис",
+                  "en": "Groundnuts",
+                  "fr": "Arachide"
                 },
                 "consumption": 0.21,
                 "processing": 0.79
@@ -35012,17 +35276,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0.87,
+                "consumption": 0.82,
                 "processing": 0.16
-              },
-              {
-                "name": {
-                  "ru": "Арахис",
-                  "en": "Groundnuts",
-                  "fr": "Arachide"
-                },
-                "consumption": 2.5,
-                "processing": 0.5
               },
               {
                 "name": {
@@ -35030,8 +35285,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 2.81,
-                "processing": 0.98
+                "consumption": 4.35,
+                "processing": 1.63,
+                "export": 0.16
               }
             ],
             "series": [
@@ -35068,16 +35324,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 7.0,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5,
               6,
-              7
+              8,
+              10
             ]
           }
         },
@@ -35305,7 +35559,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -35597,6 +35851,12 @@
                   "ru": "2022 г.",
                   "en": "2022",
                   "fr": "2022"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -36071,17 +36331,7 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 373.25,
-                "processing": 18.33,
-                "export": 22.82
-              },
-              {
-                "name": {
-                  "ru": "Томаты",
-                  "en": "Tomatoes",
-                  "fr": "Tomates"
-                },
-                "consumption": 4.83
+                "consumption": 34.46
               },
               {
                 "name": {
@@ -36089,7 +36339,7 @@
                   "en": "Beans",
                   "fr": "Haricots"
                 },
-                "consumption": 11.99,
+                "consumption": 5.6,
                 "export": 1.4
               },
               {
@@ -36098,7 +36348,15 @@
                   "en": "Lemons and limes",
                   "fr": "Citrons et limes"
                 },
-                "consumption": 14.59,
+                "consumption": 2.93
+              },
+              {
+                "name": {
+                  "ru": "Томаты",
+                  "en": "Tomatoes",
+                  "fr": "Tomates"
+                },
+                "consumption": 1.32,
                 "export": 0.27
               },
               {
@@ -36107,7 +36365,8 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 35.05
+                "consumption": 0,
+                "export": 3.15
               }
             ],
             "series": [
@@ -36144,14 +36403,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 500.0,
+            "xMax": 50,
             "xTicks": [
               0,
-              100,
-              200,
-              300,
-              400,
-              500
+              10,
+              20,
+              30,
+              40,
+              50
             ]
           }
         },
@@ -36378,8 +36637,8 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 1
               }
             ],
             "years": [
@@ -36844,6 +37103,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -37051,9 +37316,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 1.2,
-                "processing": 0.81,
-                "export": 0.05
+                "consumption": 0.33,
+                "processing": 4.42
               },
               {
                 "name": {
@@ -37061,9 +37325,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 0.39,
-                "processing": 0.36,
-                "export": 0.09
+                "consumption": 0.22,
+                "processing": 4.23
               },
               {
                 "name": {
@@ -37071,7 +37334,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 1.18,
+                "consumption": 0.94,
                 "processing": 2.27,
                 "export": 0.06
               },
@@ -37081,8 +37344,9 @@
                   "en": "Soybeans",
                   "fr": "Soja"
                 },
-                "consumption": 0.22,
-                "processing": 4.23
+                "consumption": 0.3,
+                "processing": 0.36,
+                "export": 0.09
               },
               {
                 "name": {
@@ -37090,8 +37354,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0.33,
-                "processing": 4.42
+                "consumption": 0.88,
+                "processing": 0.81,
+                "export": 0.05
               }
             ],
             "series": [
@@ -37128,7 +37393,7 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5.0,
+            "xMax": 5,
             "xTicks": [
               0,
               1,
@@ -37362,7 +37627,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -37645,6 +37910,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -37821,6 +38092,12 @@
                   "ru": "2024 г.",
                   "en": "2024",
                   "fr": "2024"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -38337,7 +38614,7 @@
                 },
                 "color": "#4190CB",
                 "showLabel": true,
-                "decimals": 0
+                "decimals": 2
               },
               {
                 "key": "mid",
@@ -38348,7 +38625,7 @@
                 },
                 "color": "#80B5DC",
                 "showLabel": true,
-                "decimals": 0
+                "decimals": 2
               },
               {
                 "key": "over60",
@@ -38358,30 +38635,30 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 2
               }
             ],
             "years": [
               {
                 "year": "2000",
-                "under15": 189.405,
-                "mid": 233.4485,
-                "over60": 30.464,
+                "under15": 0.1894,
+                "mid": 0.23345,
+                "over60": 0.03046,
                 "medianAge": 17.45
               },
               {
                 "year": "2025",
-                "under15": 130.224,
-                "mid": 339.308,
-                "over60": 57.794,
+                "under15": 0.13022,
+                "mid": 0.33931,
+                "over60": 0.05779,
                 "medianAge": 28.97
               },
               {
                 "year": "2050",
-                "under15": 88.469,
-                "mid": 343.788,
-                "over60": 133.877,
+                "under15": 0.08847,
+                "mid": 0.34379,
+                "over60": 0.13388,
                 "medianAge": 40.8
               }
             ],
@@ -38391,12 +38668,10 @@
               "fr": "Âge médian, ans (axe de droite)"
             },
             "medianColor": "#000000",
-            "yMax": 600,
+            "yMax": 1,
             "yTicks": [
               0,
-              200,
-              400,
-              600
+              1
             ],
             "ageMax": 45,
             "ageTicks": [
@@ -38660,6 +38935,12 @@
                   "ru": "2022 г.",
                   "en": "2022",
                   "fr": "2022"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -38788,9 +39069,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 9.54,
-                "processing": 3.77,
-                "export": 0.5
+                "consumption": 5.95,
+                "processing": 0.5
               },
               {
                 "name": {
@@ -38798,8 +39078,8 @@
                   "en": "Plantains",
                   "fr": "Plantains"
                 },
-                "consumption": 0.91,
-                "processing": 1.37
+                "consumption": 2.23,
+                "processing": 2.38
               },
               {
                 "name": {
@@ -38807,7 +39087,7 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 0.59,
+                "consumption": 0.31,
                 "processing": 2.57
               },
               {
@@ -38816,8 +39096,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 2.23,
-                "processing": 2.38
+                "consumption": 0.83,
+                "processing": 1.37
               },
               {
                 "name": {
@@ -38825,8 +39105,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 5.95,
-                "processing": 0.5
+                "consumption": 8.35,
+                "processing": 3.77,
+                "export": 0.5
               }
             ],
             "series": [
@@ -38863,16 +39144,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 14.0,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10,
               12,
-              14
+              16,
+              20
             ]
           }
         },
@@ -39142,6 +39421,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -39327,7 +39612,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -39776,6 +40061,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -40011,9 +40302,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 6.12,
-                "processing": 3.99,
-                "export": 0.05
+                "consumption": 45.17
               },
               {
                 "name": {
@@ -40021,8 +40310,8 @@
                   "en": "Plantains",
                   "fr": "Plantains"
                 },
-                "consumption": 0.72,
-                "processing": 1.69
+                "consumption": 4.14,
+                "processing": 0.75
               },
               {
                 "name": {
@@ -40039,8 +40328,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 4.14,
-                "processing": 0.75
+                "consumption": 0.65,
+                "processing": 1.69
               },
               {
                 "name": {
@@ -40048,7 +40337,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 45.17
+                "consumption": 5.52,
+                "processing": 3.99,
+                "export": 0.05
               }
             ],
             "series": [
@@ -40085,7 +40376,7 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50.0,
+            "xMax": 50,
             "xTicks": [
               0,
               10,
@@ -40319,7 +40610,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -40603,6 +40894,12 @@
                   "ru": "2022 г.",
                   "en": "2022",
                   "fr": "2022"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -40797,6 +41094,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -40989,9 +41292,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 475.76,
-                "processing": 266.7,
-                "export": 12.47
+                "consumption": 764.73,
+                "processing": 854.78
               },
               {
                 "name": {
@@ -40999,7 +41301,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 89.42
+                "consumption": 173.38,
+                "processing": 552.49
               },
               {
                 "name": {
@@ -41007,7 +41310,7 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 0.76,
+                "consumption": 1.43,
                 "processing": 153.25
               },
               {
@@ -41016,8 +41319,7 @@
                   "en": "Bananas",
                   "fr": "Bananes"
                 },
-                "consumption": 173.38,
-                "processing": 552.49
+                "consumption": 89.42
               },
               {
                 "name": {
@@ -41025,8 +41327,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 764.73,
-                "processing": 854.78
+                "consumption": 149.95,
+                "processing": 266.7,
+                "export": 12.47
               }
             ],
             "series": [
@@ -41063,12 +41366,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2000.0,
+            "xMax": 2000,
             "xTicks": [
               0,
-              500,
-              1000,
-              1500,
+              400,
+              800,
+              1200,
+              1600,
               2000
             ]
           }
@@ -41296,7 +41600,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -41745,6 +42049,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -41912,9 +42222,8 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 1260.35,
-                "processing": 802.26,
-                "export": 7.14
+                "consumption": 370.15,
+                "export": 0.21
               },
               {
                 "name": {
@@ -41922,7 +42231,7 @@
                   "en": "Watermelons",
                   "fr": "Pastèques"
                 },
-                "consumption": 192.64
+                "consumption": 232.45
               },
               {
                 "name": {
@@ -41930,7 +42239,7 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
-                "consumption": 140.94,
+                "consumption": 137.7,
                 "processing": 88.92
               },
               {
@@ -41939,7 +42248,7 @@
                   "en": "Onions",
                   "fr": "Oignons"
                 },
-                "consumption": 233.27
+                "consumption": 188.84
               },
               {
                 "name": {
@@ -41947,8 +42256,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 387.64,
-                "export": 0.21
+                "consumption": 344.47,
+                "processing": 802.26,
+                "export": 7.14
               }
             ],
             "series": [
@@ -41985,14 +42295,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2500.0,
+            "xMax": 2000,
             "xTicks": [
               0,
-              500,
-              1000,
-              1500,
-              2000,
-              2500
+              400,
+              800,
+              1200,
+              1600,
+              2000
             ]
           }
         },
@@ -42573,9 +42883,8 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 2.38,
-                "processing": 0.59,
-                "export": 0.17
+                "consumption": 1.17,
+                "processing": 3.95
               },
               {
                 "name": {
@@ -42583,7 +42892,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 1.3
+                "consumption": 2.38,
+                "processing": 0.84
               },
               {
                 "name": {
@@ -42600,8 +42910,7 @@
                   "en": "Sw. potato",
                   "fr": "Pat. douce"
                 },
-                "consumption": 2.38,
-                "processing": 0.84
+                "consumption": 1.3
               },
               {
                 "name": {
@@ -42609,8 +42918,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 1.22,
-                "processing": 3.95
+                "consumption": 2.16,
+                "processing": 0.59,
+                "export": 0.17
               }
             ],
             "series": [
@@ -42647,15 +42957,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 6.0,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5,
-              6
+              6,
+              8,
+              10
             ]
           }
         },
@@ -42924,6 +43233,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -43181,7 +43496,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -43471,6 +43786,12 @@
                   "ru": "2024 г.",
                   "en": "2024",
                   "fr": "2024"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -43599,9 +43920,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 3.5,
-                "processing": 1.4,
-                "export": 0.77
+                "consumption": 7.28,
+                "processing": 0.33
               },
               {
                 "name": {
@@ -43609,7 +43929,9 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0.94
+                "consumption": 0.19,
+                "processing": 1.91,
+                "export": 0.02
               },
               {
                 "name": {
@@ -43626,9 +43948,7 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
-                "consumption": 0.37,
-                "processing": 1.91,
-                "export": 0.02
+                "consumption": 0.93
               },
               {
                 "name": {
@@ -43636,8 +43956,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 7.28,
-                "processing": 0.33
+                "consumption": 2.42,
+                "processing": 1.4,
+                "export": 0.77
               }
             ],
             "series": [
@@ -43674,13 +43995,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 8.0,
+            "xMax": 10,
             "xTicks": [
               0,
               2,
               4,
               6,
-              8
+              8,
+              10
             ]
           }
         },
@@ -44215,6 +44537,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -44601,6 +44929,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -44834,9 +45168,7 @@
                   "en": "Starchy roots",
                   "fr": "Racines amylacées"
                 },
-                "consumption": 154.71,
-                "processing": 199.15,
-                "export": 19.01
+                "consumption": 373.66
               },
               {
                 "name": {
@@ -44844,8 +45176,9 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 20.99,
-                "export": 7.97
+                "consumption": 0,
+                "processing": 105.53,
+                "export": 0.08
               },
               {
                 "name": {
@@ -44853,7 +45186,7 @@
                   "en": "Grapes",
                   "fr": "Raisin"
                 },
-                "consumption": 14.6,
+                "consumption": 13.81,
                 "processing": 4.64,
                 "export": 20.49
               },
@@ -44863,9 +45196,8 @@
                   "en": "Onions",
                   "fr": "Oignons"
                 },
-                "consumption": 88.1,
-                "processing": 197.65,
-                "export": 0.08
+                "consumption": 18.31,
+                "export": 7.97
               },
               {
                 "name": {
@@ -44873,7 +45205,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 373.66
+                "consumption": 0,
+                "processing": 138.34,
+                "export": 19.01
               }
             ],
             "series": [
@@ -44910,13 +45244,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 400.0,
+            "xMax": 500,
             "xTicks": [
               0,
               100,
               200,
               300,
-              400
+              400,
+              500
             ]
           }
         },
@@ -45143,8 +45478,8 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 1
               }
             ],
             "years": [
@@ -45546,9 +45881,8 @@
                   "en": "Millet",
                   "fr": "Mil"
                 },
-                "consumption": 4.25,
-                "processing": 1.47,
-                "export": 0.03
+                "consumption": 1.08,
+                "processing": 2.27
               },
               {
                 "name": {
@@ -45556,9 +45890,7 @@
                   "en": "Cowpeas",
                   "fr": "Niébé"
                 },
-                "consumption": 1.43,
-                "processing": 0.08,
-                "export": 0.12
+                "consumption": 2.69
               },
               {
                 "name": {
@@ -45566,7 +45898,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 0.32,
+                "consumption": 0.39,
                 "processing": 1.26
               },
               {
@@ -45575,7 +45907,9 @@
                   "en": "Onions",
                   "fr": "Oignons"
                 },
-                "consumption": 2.84
+                "consumption": 1.42,
+                "processing": 0.08,
+                "export": 0.12
               },
               {
                 "name": {
@@ -45583,8 +45917,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 1.2,
-                "processing": 2.27
+                "consumption": 4.07,
+                "processing": 1.47,
+                "export": 0.03
               }
             ],
             "series": [
@@ -45621,15 +45956,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 6.0,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5,
-              6
+              6,
+              8,
+              10
             ]
           }
         },
@@ -45889,6 +46223,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -46598,6 +46938,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -46832,9 +47178,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 56.85,
-                "processing": 25.32,
-                "export": 0.76
+                "consumption": 15.13,
+                "processing": 47.56
               },
               {
                 "name": {
@@ -46842,8 +47187,7 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
-                "consumption": 2.31,
-                "processing": 7.75
+                "consumption": 61.92
               },
               {
                 "name": {
@@ -46851,7 +47195,7 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 0.57,
+                "consumption": 0.37,
                 "processing": 11.23
               },
               {
@@ -46860,7 +47204,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 61.92
+                "consumption": 3.31,
+                "processing": 7.75
               },
               {
                 "name": {
@@ -46868,8 +47213,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 15.13,
-                "processing": 47.56
+                "consumption": 51.89,
+                "processing": 25.32,
+                "export": 0.76
               }
             ],
             "series": [
@@ -46906,7 +47252,7 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 100.0,
+            "xMax": 100,
             "xTicks": [
               0,
               20,
@@ -47140,7 +47486,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -47431,6 +47777,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -47905,9 +48257,7 @@
                   "en": "Plantains",
                   "fr": "Plantains"
                 },
-                "consumption": 16.14,
-                "processing": 1.0,
-                "export": 3.65
+                "consumption": 41.13
               },
               {
                 "name": {
@@ -47915,7 +48265,8 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 5.36
+                "consumption": 3.9,
+                "processing": 22.55
               },
               {
                 "name": {
@@ -47931,8 +48282,7 @@
                   "en": "Bananas",
                   "fr": "Bananes"
                 },
-                "consumption": 7.51,
-                "processing": 22.55
+                "consumption": 5.36
               },
               {
                 "name": {
@@ -47940,7 +48290,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 41.13
+                "consumption": 13.9,
+                "processing": 1,
+                "export": 3.65
               }
             ],
             "series": [
@@ -47977,7 +48329,7 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50.0,
+            "xMax": 50,
             "xTicks": [
               0,
               10,
@@ -48190,7 +48542,7 @@
                 },
                 "color": "#4190CB",
                 "showLabel": true,
-                "decimals": 0
+                "decimals": 2
               },
               {
                 "key": "mid",
@@ -48201,7 +48553,7 @@
                 },
                 "color": "#80B5DC",
                 "showLabel": true,
-                "decimals": 0
+                "decimals": 2
               },
               {
                 "key": "over60",
@@ -48211,30 +48563,30 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
-                "decimals": 0
+                "showLabel": true,
+                "decimals": 2
               }
             ],
             "years": [
               {
                 "year": "2000",
-                "under15": 61.63,
-                "mid": 73.495,
-                "over60": 8.8935,
+                "under15": 0.06163,
+                "mid": 0.0735,
+                "over60": 0.00889,
                 "medianAge": 16.78
               },
               {
                 "year": "2025",
-                "under15": 89.988,
-                "mid": 135.525,
-                "over60": 14.743,
+                "under15": 0.08999,
+                "mid": 0.13553,
+                "over60": 0.01474,
                 "medianAge": 19.48
               },
               {
                 "year": "2050",
-                "under15": 110.386,
-                "mid": 219.945,
-                "over60": 34.785,
+                "under15": 0.11039,
+                "mid": 0.21995,
+                "over60": 0.03479,
                 "medianAge": 24.82
               }
             ],
@@ -48244,13 +48596,10 @@
               "fr": "Âge médian, ans (axe de droite)"
             },
             "medianColor": "#000000",
-            "yMax": 400,
+            "yMax": 1,
             "yTicks": [
               0,
-              100,
-              200,
-              300,
-              400
+              1
             ],
             "ageMax": 45,
             "ageTicks": [
@@ -48502,6 +48851,12 @@
                   "ru": "2019 г.",
                   "en": "2019",
                   "fr": "2019"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -48630,9 +48985,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 837.6,
-                "processing": 305.06,
-                "export": 19.83
+                "consumption": 848.43,
+                "processing": 1431
               },
               {
                 "name": {
@@ -48640,7 +48994,8 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 349.38
+                "consumption": 342.15,
+                "processing": 1065.75
               },
               {
                 "name": {
@@ -48648,7 +49003,7 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 114.75,
+                "consumption": 59.39,
                 "processing": 361.24
               },
               {
@@ -48657,8 +49012,7 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 420.63,
-                "processing": 1065.75
+                "consumption": 349.37
               },
               {
                 "name": {
@@ -48666,8 +49020,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 848.43,
-                "processing": 1431.0
+                "consumption": 778.75,
+                "processing": 305.06,
+                "export": 19.83
               }
             ],
             "series": [
@@ -48704,7 +49059,7 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2500.0,
+            "xMax": 2500,
             "xTicks": [
               0,
               500,
@@ -49196,7 +49551,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -49486,6 +49841,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -49614,9 +49975,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 4.2,
-                "processing": 0.62,
-                "export": 0.06
+                "consumption": 0.01,
+                "processing": 0.24
               },
               {
                 "name": {
@@ -49624,7 +49984,7 @@
                   "en": "Other fruit",
                   "fr": "Autres fruits"
                 },
-                "consumption": 0.1
+                "consumption": 0.15
               },
               {
                 "name": {
@@ -49640,7 +50000,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 0.15
+                "consumption": 0.1
               },
               {
                 "name": {
@@ -49648,8 +50008,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0.01,
-                "processing": 0.24
+                "consumption": 0,
+                "processing": 0.3,
+                "export": 0.06
               }
             ],
             "series": [
@@ -49686,14 +50047,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5.0,
+            "xMax": 0.5,
             "xTicks": [
               0,
-              1,
-              2,
-              3,
-              4,
-              5
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5
             ]
           }
         },
@@ -50203,7 +50564,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -50575,7 +50936,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -50874,6 +51235,12 @@
                   "ru": "2025 г.",
                   "en": "2025",
                   "fr": "2025"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],
@@ -50965,6 +51332,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -51692,9 +52065,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 926.05,
-                "processing": 1105.13,
-                "export": 0.9
+                "consumption": 369,
+                "processing": 725
               },
               {
                 "name": {
@@ -51702,7 +52074,7 @@
                   "en": "Groundnuts",
                   "fr": "Arachide"
                 },
-                "consumption": 306.9
+                "consumption": 574.47
               },
               {
                 "name": {
@@ -51718,7 +52090,7 @@
                   "en": "Coffee",
                   "fr": "Café"
                 },
-                "consumption": 574.47
+                "consumption": 306.9
               },
               {
                 "name": {
@@ -51726,8 +52098,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 369.0,
-                "processing": 725.0
+                "consumption": 182.16,
+                "processing": 1105.13,
+                "export": 0.9
               }
             ],
             "series": [
@@ -51764,14 +52137,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2500.0,
+            "xMax": 2000,
             "xTicks": [
               0,
-              500,
-              1000,
-              1500,
-              2000,
-              2500
+              400,
+              800,
+              1200,
+              1600,
+              2000
             ]
           }
         },
@@ -51998,7 +52371,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -52395,9 +52768,8 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 1.1,
-                "processing": 3.06,
-                "export": 0.07
+                "consumption": 0.14,
+                "processing": 0.83
               },
               {
                 "name": {
@@ -52405,7 +52777,7 @@
                   "en": "Groundnuts",
                   "fr": "Arachide"
                 },
-                "consumption": 0.54
+                "consumption": 0.83
               },
               {
                 "name": {
@@ -52421,7 +52793,7 @@
                   "en": "Other cereals",
                   "fr": "Autres céréales"
                 },
-                "consumption": 0.83
+                "consumption": 0.54
               },
               {
                 "name": {
@@ -52429,8 +52801,9 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0.23,
-                "processing": 0.83
+                "consumption": 0,
+                "processing": 2.7,
+                "export": 0.07
               }
             ],
             "series": [
@@ -52467,7 +52840,7 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5.0,
+            "xMax": 5,
             "xTicks": [
               0,
               1,
@@ -52725,6 +53098,12 @@
                   "ru": "2023 г.",
                   "en": "2023",
                   "fr": "2023"
+                },
+                "rank": "16%",
+                "note": {
+                  "ru": "среднее по Африке\nв 2023 г.",
+                  "en": "Africa average\nin 2023",
+                  "fr": "moyenne africaine\nen 2023"
                 }
               },
               {
@@ -52942,7 +53321,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": false,
+                "showLabel": true,
                 "decimals": 0
               }
             ],
@@ -53226,6 +53605,12 @@
                   "ru": "2020 г.",
                   "en": "2020",
                   "fr": "2020"
+                },
+                "benchmark": "12",
+                "benchmarkLabel": {
+                  "ru": "среднее по Африке\nв 2021 г.",
+                  "en": "Africa average\nin 2021",
+                  "fr": "moyenne africaine\nen 2021"
                 }
               }
             ],

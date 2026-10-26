@@ -71,7 +71,7 @@ function PctLabel({ x, y, width: w, value }: LabelProps) {
   return (
     <ChartNumberSvg
       x={px + pw / 2}
-      y={py - 14}
+      y={py - 10}
       value={`${pct}%`}
       className="water__bar-label"
       width={40}
@@ -169,7 +169,7 @@ export function WaterBlock({
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={data}
-                margin={{ top: 16 * u, right: 6, left: 0, bottom: 2 }}
+                margin={{ top: Math.max(26, Math.round(30 * u)), right: 6, left: 0, bottom: 2 }}
                 barCategoryGap="14%"
                 barGap={4}
               >

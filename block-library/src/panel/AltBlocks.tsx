@@ -1,6 +1,22 @@
-import { useLayoutEffect, useRef, type CSSProperties } from 'react'
-import { Cell, Pie, PieChart } from 'recharts'
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import {
+  Bar,
+  BarChart,
+  Cell,
+  LabelList,
+  Pie,
+  PieChart,
+  ResponsiveContainer,
+  XAxis,
+  YAxis,
+} from 'recharts'
 import './AltBlocks.css'
+import '../blocks/AgroBlock.css'
+import { axisLine, plotFoot, tickLine } from '../blocks/shared/chartAxis'
+import { BlockShell, type BlockStatus } from '../blocks/shared/BlockShell'
+import { makeAxisTickPop } from '../motion/AxisTickPop'
+import { ChartNumberSvg } from '../motion/ChartNumber'
+import { useChartEnter } from '../motion/useChartEnter'
 import { TextSwap } from '../motion/TextSwap'
 import { useBlockScale } from './blockScale'
 
@@ -435,12 +451,116 @@ export function DigitBlock({
 
 type Slice = { name: string; value: number; color: string }
 
-function pctOf(value: number, sum: number) {
-  if (!sum) return '0%'
-  return `${Math.round((value / sum) * 100)}%`
+type PieMark = {
+  pct: number
+  x: number
+  y: number
+  anchor: 'start' | 'middle' | 'end'
+}
+
+/** Подписи на одном радиусе, как на макете (без разъезда наружу). */
+function pieMarks(slices: Slice[], cx: number, cy: number, r: number): PieMark[] {
+  const sum = slices.reduce((a, s) => a + s.value, 0) || 1
+  let acc = 90
+  return slices.map((s) => {
+    const sweep = (s.value / sum) * 360
+    const mid = acc - sweep / 2
+    acc -= sweep
+    const rad = (-mid * Math.PI) / 180
+    const cos = Math.cos(rad)
+    return {
+      pct: Math.round((s.value / sum) * 100),
+      x: cx + r * Math.cos(rad),
+      y: cy + r * Math.sin(rad),
+      anchor: (cos > 0.38 ? 'start' : cos < -0.38 ? 'end' : 'middle') as PieMark['anchor'],
+    }
+  })
+}
+
+function FoodAltPie({
+  slices,
+  show,
+  anim,
+}: {
+  slices: Slice[]
+  show: boolean
+  anim: ReturnType<typeof useChartEnter>['anim']
+}) {
+  const host = useRef<HTMLDivElement>(null)
+  const [box, setBox] = useState(0)
+  useLayoutEffect(() => {
+    const el = host.current
+    if (!el) return
+    const apply = () => {
+      const s = Math.floor(Math.min(el.clientWidth, el.clientHeight))
+      if (s > 0) setBox(s)
+    }
+    apply()
+    const ro = new ResizeObserver(apply)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+  const cx = box / 2
+  const cy = box / 2
+  const outer = box * 0.28
+  const inner = outer * 0.58
+  const marks = box > 0 ? pieMarks(slices, cx, cy, outer + Math.max(7, box * 0.05)) : []
+  const fs = Math.max(11, Math.round(box * 0.07))
+  return (
+    <div className="food-alt__ring" ref={host}>
+      {show && box > 0 ? (
+        <PieChart width={box} height={box} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
+          <Pie
+            data={slices}
+            dataKey="value"
+            nameKey="name"
+            cx={cx}
+            cy={cy}
+            innerRadius={inner}
+            outerRadius={outer}
+            startAngle={90}
+            endAngle={-270}
+            stroke="#fff"
+            strokeWidth={2}
+            {...anim}
+          >
+            {slices.map((s, i) => (
+              <Cell key={i} fill={s.color} stroke="#fff" strokeWidth={2} />
+            ))}
+          </Pie>
+        </PieChart>
+      ) : null}
+      {box > 0 ? (
+        <svg className="food-alt__labels" width={box} height={box} overflow="visible">
+          {show
+            ? marks.map((m, i) =>
+                m.pct <= 0 ? null : (
+                  <text
+                    key={i}
+                    x={m.x}
+                    y={m.y}
+                    textAnchor={m.anchor}
+                    dominantBaseline="central"
+                    className="food-alt__pct"
+                    fontSize={fs}
+                    fontWeight={700}
+                    fontFamily="Arial, Helvetica, sans-serif"
+                    fill="#111"
+                  >
+                    {m.pct}%
+                  </text>
+                ),
+              )
+            : null}
+        </svg>
+      ) : null}
+    </div>
+  )
 }
 
 export type FoodAltProps = {
+  status?: BlockStatus
+  sectionTitle?: string
   title?: string
   comment?: string
   source?: string
@@ -449,117 +569,182 @@ export type FoodAltProps = {
   height?: number
 }
 
-export function FoodAltBlock({ title, comment, source, charts, width, height }: FoodAltProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    const el = ref.current
-    if (!el || !height) return
-    el.style.transform = 'none'
-    el.style.width = `${width ?? el.clientWidth}px`
-    const need = el.scrollHeight
-    if (need > height + 1) {
-      const s = height / need
-      el.style.transform = `scale(${s})`
-      el.style.transformOrigin = 'top left'
-      el.style.width = `${(width ?? el.clientWidth) / s}px`
-    }
-  }, [title, comment, source, charts, width, height])
-  const tight = (height ?? 300) < 280
-  const pieW = tight ? 112 : 148
-  const pieH = tight ? 72 : 108
+export function FoodAltBlock({
+  status = 'draft',
+  sectionTitle,
+  title,
+  comment,
+  source,
+  charts,
+  width,
+  height,
+}: FoodAltProps) {
+  const { ref: chartRef, chartOn, charts: motionOn, anim } = useChartEnter(
+    charts.flatMap((c) => c.slices.map((s) => s.value)).join('|'),
+  )
+  const show = chartOn || !motionOn
   return (
-    <div className="food-alt" ref={ref} style={{ width, height }}>
-      {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
-      {comment ? <p className="food-alt__comment"><TextSwap text={comment} /></p> : null}
-      <div className="food-alt__charts">
-        {charts.map((chart, ci) => {
-          const sum = chart.slices.reduce((acc, s) => acc + s.value, 0)
-          return (
+    <BlockShell id="food-alt" status={status} width={width} height={height} className="food-alt-block">
+      <div className="food-alt">
+        {sectionTitle ? (
+          <h2 className="food-alt__section"><TextSwap text={sectionTitle} /></h2>
+        ) : null}
+        {title ? <h3 className="food-alt__headline"><TextSwap text={title} /></h3> : null}
+        <div className="food-alt__charts" ref={chartRef}>
+          {charts.map((chart, ci) => (
             <section key={ci} className="food-alt__chart">
               <h4><TextSwap text={chart.title} /></h4>
-              <PieChart width={pieW} height={pieH}>
-                <Pie
-                  data={chart.slices}
-                  dataKey="value"
-                  nameKey="name"
-                  cx={pieW / 2}
-                  cy={pieH / 2}
-                  innerRadius={tight ? 16 : 26}
-                  outerRadius={tight ? 30 : 44}
-                  startAngle={90}
-                  endAngle={-270}
-                  stroke="#fff"
-                  strokeWidth={1}
-                  isAnimationActive={false}
-                >
+              <div className="food-alt__plot">
+                <FoodAltPie slices={chart.slices} show={show} anim={anim} />
+                <ul className="food-alt__legend">
                   {chart.slices.map((s, i) => (
-                    <Cell key={i} fill={s.color} stroke="#fff" />
+                    <li key={i}>
+                      <i style={{ background: s.color }} />
+                      <TextSwap text={s.name} />
+                    </li>
                   ))}
-                </Pie>
-              </PieChart>
-              <ul>
-                {chart.slices.map((s, i) => (
-                  <li key={i}>
-                    <i style={{ background: s.color }} />
-                    <TextSwap text={s.name} />
-                    <b>{pctOf(s.value, sum)}</b>
-                  </li>
-                ))}
-              </ul>
+                </ul>
+              </div>
             </section>
-          )
-        })}
+          ))}
+        </div>
+        {comment ? <p className="food-alt__comment"><TextSwap text={comment} /></p> : null}
+        {source ? <footer className="food-alt__source"><TextSwap text={source} /></footer> : null}
       </div>
-      {source ? <footer className="alt__source"><TextSwap text={source} /></footer> : null}
-    </div>
+    </BlockShell>
   )
 }
 
 type AgroAltItem = { name: string; value: number }
 
+type AgroLbl = {
+  x?: unknown
+  y?: unknown
+  width?: unknown
+  height?: unknown
+  value?: unknown
+}
+
+function agroNum(v: unknown): number | undefined {
+  if (typeof v === 'number' && Number.isFinite(v)) return v
+  if (typeof v === 'string' && v.trim() !== '') {
+    const n = Number(v)
+    if (Number.isFinite(n)) return n
+  }
+  return undefined
+}
+
+function AgroAltBarLabel({ x, y, width, height, value }: AgroLbl) {
+  const n = agroNum(value)
+  const w = agroNum(width) ?? 0
+  const h = agroNum(height) ?? 0
+  if (n == null || n <= 0 || w < 8) return null
+  return (
+    <ChartNumberSvg
+      x={(agroNum(x) ?? 0) + w / 2}
+      y={(agroNum(y) ?? 0) + h / 2}
+      value={String(Math.round(n))}
+      className="agro__seg-label"
+      width={Math.max(22, Math.min(w, 48))}
+      height={Math.max(16, Math.min(h, 22))}
+    />
+  )
+}
+
 export type AgroAltProps = {
+  status?: BlockStatus
   title?: string
   info?: string
   source?: string
   items: AgroAltItem[]
   barColor?: string
   xMax?: number
+  xTicks?: number[]
   width?: number
   height?: number
 }
 
-function ruNum(value: number) {
-  return value.toLocaleString('ru-RU', { maximumFractionDigits: 2 })
-}
-
 export function AgroAltBlock({
+  status = 'draft',
   title,
   info,
   source,
   items,
   barColor = '#4190CB',
   xMax,
+  xTicks,
   width,
   height,
 }: AgroAltProps) {
   const max = xMax && xMax > 0 ? xMax : Math.max(...items.map((it) => it.value), 1)
+  const data = items.map((it) => ({ name: it.name, value: it.value }))
+  const ticks =
+    xTicks && xTicks.length > 0
+      ? xTicks
+      : [0, 50, 100, 150, 200].filter((t) => t <= Math.max(max, 200))
+  const u = useBlockScale()
+  const { ref: chartRef, chartClass } = useChartEnter(items.map((it) => it.value).join('|'))
+  const xTick = useMemo(
+    () =>
+      makeAxisTickPop({
+        fontSize: 15 * u,
+        fill: '#111',
+        dy: 2,
+        height: Math.round(16 * u),
+      }),
+    [u],
+  )
   return (
-    <div className="agro-alt" style={{ width, height }}>
-      {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
-      {info ? <p className="alt__info"><TextSwap text={info} /></p> : null}
-      <ul className="agro-alt__rows">
-        {items.map((it, i) => (
-          <li key={i}>
-            <span className="agro-alt__name"><TextSwap text={it.name} /></span>
-            <span className="agro-alt__track">
-              <i style={{ width: `${Math.min(100, (it.value / max) * 100)}%`, background: barColor }} />
-            </span>
-            <span className="agro-alt__val">{ruNum(it.value)}</span>
-          </li>
-        ))}
-      </ul>
-      {source ? <footer className="alt__source"><TextSwap text={source} /></footer> : null}
-    </div>
+    <BlockShell id="agro-alt" status={status} width={width} height={height} className="agro-block">
+      <div className="agro agro--alt">
+        {title ? <h3 className="agro__title"><TextSwap text={title} /></h3> : null}
+        {info ? <p className="agro__subtitle"><TextSwap text={info} /></p> : null}
+        <div className="agro__body">
+          <ul className="agro__names" aria-hidden>
+            {items.map((it, i) => (
+              <li key={i}>
+                <TextSwap text={it.name} />
+              </li>
+            ))}
+          </ul>
+          <div className={`agro__chart ${chartClass}`} ref={chartRef}>
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart
+                layout="vertical"
+                data={data}
+                margin={{ top: 4 * u, right: 16 * u, left: 12 * u, bottom: 2 }}
+                barCategoryGap="18%"
+              >
+                <XAxis
+                  type="number"
+                  domain={[0, max]}
+                  ticks={ticks}
+                  interval={0}
+                  tick={xTick}
+                  height={plotFoot(u)}
+                  axisLine={axisLine}
+                  tickLine={tickLine}
+                  tickMargin={2}
+                  padding={{ left: 0, right: 0 }}
+                />
+                <YAxis
+                  type="category"
+                  dataKey="name"
+                  width={1}
+                  tick={false}
+                  axisLine={axisLine}
+                  tickLine={false}
+                />
+                <Bar dataKey="value" fill={barColor} maxBarSize={22 * u} isAnimationActive={false}>
+                  <LabelList dataKey="value" content={(props) => <AgroAltBarLabel {...props} />} />
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+        {source ? <footer className="agro__source"><TextSwap text={source} /></footer> : null}
+      </div>
+    </BlockShell>
   )
 }
 
@@ -569,6 +754,22 @@ export type RailsAltProps = {
   body?: string
   width?: number
   height?: number
+}
+
+/** Серая плашка rails-alt: доля группы (Прямоугольник в PPT, bg1 lumMod 95% = #F2F2F2). */
+const RAILS_PANEL = { x: 0.0152, y: 0.1267, w: 0.9848, h: 0.8733 }
+/** bodyPr l/r и t/b, дюймы. */
+const RAILS_INSET_X = 64922 / 914400
+const RAILS_INSET_Y = 32461 / 914400
+/** Висячий отступ маркера ▪, дюймы; интервал после пункта, пт. */
+const RAILS_BULLET_IN = 72390 / 914400
+const RAILS_GAP_PT = 6
+
+function railsLines(text: string | undefined) {
+  return (text ?? '')
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean)
 }
 
 export function RailsAltBlock({
@@ -582,13 +783,71 @@ export function RailsAltBlock({
   height = 0,
 }: RailsAltProps & { nativeW?: number; nativeH?: number; pieces?: FracBox[] }) {
   if (pieces?.length) {
+    const scale = fracScale(width, height, nativeW, nativeH)
+    const padX = RAILS_INSET_X * PPI * scale
+    const padY = RAILS_INSET_Y * PPI * scale
+    const bullet = RAILS_BULLET_IN * PPI * scale
+    const gap = ((RAILS_GAP_PT * PPI) / 72) * scale
     return (
       <div className="rails-alt rails-alt--abs" style={{ width, height }}>
-        {pieces.map((box, i) => (
-          <p key={i} style={fracStyle(box, width, height, nativeW, nativeH)}>
-            <TextSwap text={box.text ?? ''} />
-          </p>
-        ))}
+        <div
+          className="rails-alt__panel"
+          style={{
+            left: `${RAILS_PANEL.x * 100}%`,
+            top: `${RAILS_PANEL.y * 100}%`,
+            width: `${RAILS_PANEL.w * 100}%`,
+            height: `${RAILS_PANEL.h * 100}%`,
+          }}
+        />
+        {pieces.map((box, i) => {
+          if (box.role === 'col') {
+            const lines = railsLines(box.text)
+            return (
+              <ul
+                key={i}
+                className="rails-alt__items"
+                style={{
+                  ...fracStyle(box, width, height, nativeW, nativeH),
+                  fontSize: undefined,
+                  boxSizing: 'border-box',
+                  padding: `${padY}px ${padX}px`,
+                  whiteSpace: 'normal',
+                  overflow: 'visible',
+                  zIndex: 1,
+                  color: '#000',
+                }}
+              >
+                {lines.map((line, li) => (
+                  <li
+                    key={li}
+                    style={{ paddingLeft: bullet, marginBottom: li < lines.length - 1 ? gap : 0 }}
+                  >
+                    <TextSwap text={line} className="rails-alt__line" />
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+          return (
+            <p
+              key={i}
+              className="rails-alt__title"
+              style={{
+                ...fracStyle(box, width, height, nativeW, nativeH),
+                fontSize: undefined,
+                width: 'auto',
+                maxWidth: '100%',
+                height: 'auto',
+                whiteSpace: 'nowrap',
+                overflow: 'visible',
+                zIndex: 1,
+                color: '#000',
+              }}
+            >
+              <TextSwap text={box.text ?? ''} />
+            </p>
+          )
+        })}
       </div>
     )
   }
@@ -678,6 +937,7 @@ type FracBox = {
   sizePt?: number
   bold?: boolean
   role?: string
+  color?: string
 }
 
 type EconCell = {
@@ -689,12 +949,17 @@ type EconCell = {
   w: number
   h: number
   sizePt?: number
+  vert?: string
+}
+
+function fracScale(width: number, height: number, nativeW?: number, nativeH?: number) {
+  if (!nativeW || !nativeH || width <= 0 || height <= 0) return 1
+  return Math.min(width / (nativeW * PPI), height / (nativeH * PPI))
 }
 
 function fracFont(box: { sizePt?: number }, width: number, height: number, nativeW?: number, nativeH?: number) {
   if (!box.sizePt || !nativeW || !nativeH) return 13
-  const scale = Math.min(width / (nativeW * PPI), height / (nativeH * PPI))
-  return box.sizePt * (PPI / 72) * scale
+  return box.sizePt * (PPI / 72) * fracScale(width, height, nativeW, nativeH)
 }
 
 function fracStyle(
@@ -716,6 +981,7 @@ function fracStyle(
     fontWeight: box.bold ? 700 : 400,
     overflow: 'hidden',
     whiteSpace: 'pre-line',
+    ...(box.color ? { color: box.color } : {}),
   }
 }
 
@@ -764,26 +1030,36 @@ export function StrEconBlock({
   const texts = [titleBox, subtitleBox, sectorBox, sourceBox].filter((b): b is FracBox => Boolean(b?.text))
   return (
     <div className="str-econ str-econ--abs" style={{ width, height }}>
-      {(cells ?? []).map((cell, i) => (
-        <div
-          key={i}
-          className="treemap-cell"
-          style={{
-            position: 'absolute',
-            left: `${cell.x * 100}%`,
-            top: `${cell.y * 100}%`,
-            width: `${cell.w * 100}%`,
-            height: `${cell.h * 100}%`,
-            background: cell.fill ?? '#112C3F',
-            color: cell.color ?? '#fff',
-            fontSize: fracFont(cell, width, height, nativeW, nativeH),
-            padding: '1px 2px',
-            zIndex: 1,
-          }}
-        >
-          <TextSwap text={cell.text ?? ''} />
-        </div>
-      ))}
+      {(cells ?? []).map((cell, i) => {
+        const vert = cell.vert === 'vert270'
+        const sc = fracScale(width, height, nativeW, nativeH)
+        return (
+          <div
+            key={i}
+            className={`treemap-cell treemap-cell--econ${vert ? ' is-vert' : ''}`}
+            style={{
+              position: 'absolute',
+              left: `${cell.x * 100}%`,
+              top: `${cell.y * 100}%`,
+              width: `${cell.w * 100}%`,
+              height: `${cell.h * 100}%`,
+              background: cell.fill ?? '#112C3F',
+              color: cell.color ?? '#fff',
+              fontSize: fracFont(cell, width, height, nativeW, nativeH),
+              padding: vert ? `${4 * sc}px 0` : `${2 * sc}px ${4 * sc}px ${8 * sc}px`,
+              zIndex: 1,
+            }}
+          >
+            {vert ? (
+              <span className="treemap-cell__spine">
+                <TextSwap text={cell.text ?? ''} />
+              </span>
+            ) : (
+              <TextSwap text={cell.text ?? ''} />
+            )}
+          </div>
+        )
+      })}
       {texts.map((box, i) => (
         <p key={i} className="str-econ__abs" style={{ ...fracStyle(box, width, height, nativeW, nativeH), zIndex: 2 }}>
           <TextSwap text={box.text ?? ''} />

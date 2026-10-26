@@ -1,5 +1,4 @@
 import { Cell, Pie, PieChart } from 'recharts'
-import { ChartNumberSvg } from '../motion/ChartNumber'
 import { NumberPopIn } from '../motion/NumberPopIn'
 import { useChartEnter } from '../motion/useChartEnter'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
@@ -64,21 +63,24 @@ function SliceLabel({
   const u = useBlockScale()
   if (!showLabel) return null
   const rad = (-midAngle * Math.PI) / 180
-  const r = outerRadius + 18 * u
+  const r = outerRadius + 14 * u
   const x = cx + r * Math.cos(rad)
   const y = cy + r * Math.sin(rad)
   const cos = Math.cos(rad)
   const anchor = cos > 0.35 ? 'start' : cos < -0.35 ? 'end' : 'middle'
   return (
-    <ChartNumberSvg
+    <text
       x={x}
       y={y}
-      value={`${Math.round(value * 100)}%`}
-      className="tourism__pct"
       textAnchor={anchor}
-      width={52 * u}
-      height={22 * u}
-    />
+      dominantBaseline="central"
+      className="tourism__pct"
+      fontSize={13 * u}
+      fontFamily="Arial, Helvetica, sans-serif"
+      fill="#000"
+    >
+      {`${Math.round(value * 100)}%`}
+    </text>
   )
 }
 
@@ -128,7 +130,8 @@ export function TourismBlock({
                 outerRadius={OUTER * u}
                 startAngle={90}
                 endAngle={-270}
-                stroke="none"
+                stroke="#fff"
+                strokeWidth={1.5}
                 {...anim}
                 labelLine={false}
                 label={(props: SliceLabelProps & { index?: number }) => (
@@ -139,7 +142,7 @@ export function TourismBlock({
                 )}
               >
                 {slices.map((s) => (
-                  <Cell key={s.color + String(s.value)} fill={s.color} stroke="none" />
+                  <Cell key={s.color + String(s.value)} fill={s.color} stroke="#fff" strokeWidth={1.5} />
                 ))}
               </Pie>
             </PieChart>
@@ -153,8 +156,14 @@ export function TourismBlock({
         </div>
 
         <ul className="tourism__legend">
-          {slices.map((s, i) => (
-            <li key={i}>
+          {slices.filter((_, i) => i % 2 === 0).map((s, i) => (
+            <li key={`a${i}`}>
+              <i style={{ background: s.color }} />
+              <TextSwap text={s.name} />
+            </li>
+          ))}
+          {slices.filter((_, i) => i % 2 === 1).map((s, i) => (
+            <li key={`b${i}`}>
               <i style={{ background: s.color }} />
               <TextSwap text={s.name} />
             </li>

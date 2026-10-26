@@ -49,19 +49,21 @@ function GdpYearTick({
   payload,
   fontSize,
 }: {
-  x?: number
-  y?: number
+  x?: string | number
+  y?: string | number
   payload?: { value?: string | number }
   fontSize: number
 }) {
-  if (x == null || y == null || payload?.value == null) return null
+  const px = x == null ? NaN : Number(x)
+  const py = y == null ? NaN : Number(y)
+  if (!Number.isFinite(px) || !Number.isFinite(py) || payload?.value == null) return null
   return (
     <text
-      x={x}
-      y={y}
+      x={px}
+      y={py}
       dy={5}
       textAnchor="end"
-      transform={`rotate(-90 ${x} ${y})`}
+      transform={`rotate(-90 ${px} ${py})`}
       fill="#000"
       fontSize={fontSize}
       fontFamily="Arial, Helvetica, sans-serif"

@@ -121,9 +121,13 @@ export function BlockView({
     case 'digit':
       return <DigitBlock {...asProps<DigitBlockProps>(p)} width={width} height={height} />
     case 'food-alt':
-      return <FoodAltBlock {...asProps<FoodAltProps>(p)} width={width} height={height} />
+      return (
+        <FoodAltBlock {...asProps<FoodAltProps>(p)} status="approved" width={width} height={height} />
+      )
     case 'agro-alt':
-      return <AgroAltBlock {...asProps<AgroAltProps>(p)} width={width} height={height} />
+      return (
+        <AgroAltBlock {...asProps<AgroAltProps>(p)} status="approved" width={width} height={height} />
+      )
     case 'rails-alt':
       return <RailsAltBlock {...asProps<RailsAltProps>(p)} width={width} height={height} />
     case 'ports-alt':

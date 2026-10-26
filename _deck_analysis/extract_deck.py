@@ -236,6 +236,17 @@ def is_avg_caption(text: str) -> bool:
     )
 
 
+def split_el_africa(text: str) -> tuple[str, str]:
+    """el_losses_africa: '16%\\nсреднее по Африке\\nв 2023 г.' → rank, note."""
+    paras = [p.strip() for p in (text or "").replace("\r", "").split("\n") if p.strip()]
+    if not paras:
+        return "", ""
+    head = paras[0].replace("\u00a0", " ").replace(" ", "")
+    if "%" in head and "/" not in head and len(head) <= 8:
+        return paras[0].strip(), "\n".join(paras[1:]).strip()
+    return "", "\n".join(paras).strip()
+
+
 def is_source_line(text: str) -> bool:
     t = (text or "").replace("\u00a0", " ").strip().lower()
     return t.startswith("источник") or t.startswith("source")
@@ -927,6 +938,13 @@ def metric_from_shapes(items):
         if "africa" in nm and not nm.endswith("_caption") and not nm.endswith("_text"):
             benchmark = benchmark or t
             continue
+        # Два шейпа beds_per_10000: слева страна, справа среднее по Африке («12»).
+        if nm == "beds_per_10000":
+            if value:
+                benchmark = benchmark or t
+            else:
+                value = t
+            continue
         if nm.endswith("_caption") or nm.endswith("_text") or is_avg_caption(t):
             benchmark_label = benchmark_label or t
             continue
@@ -1037,11 +1055,7 @@ def metrics_from_el_named(shapes, group):
 
     losses = by_name.get("el_losses")
     if losses:
-        africa_raw = (by_name.get("el_losses_africa") or {}).get("text", "").strip()
-        africa_rank, africa_note = africa_raw, ""
-        if "\n" in africa_raw:
-            head, tail = africa_raw.split("\n", 1)
-            africa_rank, africa_note = head.strip(), tail.strip()
+        africa_rank, africa_note = split_el_africa((by_name.get("el_losses_africa") or {}).get("text", ""))
         out.append(
             {
                 "label": (by_name.get("el_losses_title") or {}).get("text", "").strip()
@@ -1106,16 +1120,25 @@ def map_energy(shapes, group, charts, warnings, el_alt_groups):
         metrics.extend(metrics_from_el_named(shapes, group))
     metrics = [m for m in metrics if m["value"]]
     metrics.sort(key=lambda m: (round(m["y"], 2), m["x"]))
-    # Attach Africa-average caption from el_losses_africa onto the losses metric.
+    # 16% + «среднее по Африке» — отдельный шейп el_losses_africa, часто вне metrics-кластера.
     by_name = {s["name"]: s for s in shapes if s.get("name")}
     losses_shape = by_name.get("el_losses")
-    africa_shape = by_name.get("el_losses_africa")
-    if losses_shape and africa_shape:
-        losses_val = (losses_shape.get("text") or "").strip()
-        africa_raw = (africa_shape.get("text") or "").strip()
-        africa_note = africa_raw.split("\n", 1)[1].strip() if "\n" in africa_raw else ""
+    africa_rank, africa_note = split_el_africa((by_name.get("el_losses_africa") or {}).get("text", ""))
+    if africa_rank or africa_note:
+        losses_val = ((losses_shape or {}).get("text") or "").strip()
         for m in metrics:
-            if (m.get("value") or "").strip() == losses_val and africa_note and not m.get("note"):
+            lab = (m.get("label") or "").lower()
+            is_losses = (
+                (losses_val and (m.get("value") or "").strip() == losses_val)
+                or "потер" in lab
+                or "loss" in lab
+                or "perte" in lab
+            )
+            if not is_losses:
+                continue
+            if africa_rank:
+                m["rank"] = africa_rank
+            if africa_note:
                 m["note"] = africa_note
     clean = []
     for m in metrics:
@@ -1487,12 +1510,49 @@ def map_edu(shapes, group, warnings):
     return block("edu", group, props)
 
 
+def attach_beds_africa(shapes, group, metrics):
+    """Второй beds_per_10000 — среднее по Африке (обычно 12), не значение страны."""
+    kids = [s for s in inside(shapes, group["path"]) if (s.get("text") or "").strip()]
+    beds = [s for s in kids if s["name"] == "beds_per_10000"]
+    beds.sort(key=lambda s: s["x"])
+    if len(beds) < 2:
+        return
+    africa = beds[-1]
+    africa_val = (africa.get("text") or "").strip()
+    country_val = (beds[0].get("text") or "").strip()
+    if not africa_val or africa_val == country_val:
+        return
+    caption = ""
+    best = 1e9
+    for s in kids:
+        t = (s.get("text") or "").strip()
+        if not is_avg_caption(t):
+            continue
+        dx = abs(s["x"] - africa["x"])
+        dy = abs(s["y"] - africa["y"])
+        if dx > 1.2 or dy > 0.4:
+            continue
+        d = dx + dy
+        if d < best:
+            best = d
+            caption = t
+    for m in metrics:
+        lab = (m.get("label") or "").lower()
+        is_beds = "коек" in lab or "bed" in lab or "lit" in lab or (m.get("value") or "").strip() == country_val
+        if not is_beds:
+            continue
+        m["benchmark"] = africa_val
+        if caption:
+            m["benchmarkLabel"] = caption
+
+
 def map_health(shapes, group, warnings):
     tx = texts_under(shapes, group["path"])
     sets = clusters_by_prefix(shapes, group["path"], ("metrics_",))
     metrics_raw = [metric_from_shapes(items) for items in sets]
     metrics_raw = [m for m in metrics_raw if m["value"]]
     metrics_raw.sort(key=lambda m: (round(m["y"], 2), round(m["x"], 2)))
+    attach_beds_africa(shapes, group, metrics_raw)
     metrics = []
     for m in metrics_raw:
         item = {"value": m["value"], "label": m["label"]}
@@ -2267,6 +2327,31 @@ def map_digit(shapes, group, social_groups, warnings):
                     "color": s["fill"] or stroke or "#000000",
                 }
             )
+    # Сейшелы: маркер «столица» — овал рядом с digit, не внутри группы.
+    seen_leg = {(round(lg["x"], 3), round(lg["y"], 3), lg["kind"]) for lg in legends}
+    for s in shapes:
+        if s["tag"] != "sp" or not s["name"].startswith("Овал") or s["w"] >= 0.1:
+            continue
+        if s["x"] < gx + 1.6 or s["x"] > gx + 3.2:
+            continue
+        if s["y"] < gy - 0.05 or s["y"] > gy + gh + 0.05:
+            continue
+        rx, ry = _rel(group, s)
+        key = (round(rx, 3), round(ry, 3), "dot")
+        if key in seen_leg:
+            continue
+        seen_leg.add(key)
+        stroke, _ = stroke_of(s["el"])
+        legends.append(
+            {
+                "kind": "dot",
+                "x": rx,
+                "y": ry,
+                "w": rnd(s["w"], 4),
+                "h": rnd(s["h"], 4),
+                "color": s["fill"] or stroke or "#000000",
+            }
+        )
     title_s = next((s for s in tx_shapes if s["name"] == "digital_title" and s["text"]), None)
     source_s = next((s for s in tx_shapes if s["name"] == "digit_source" and s["text"]), None)
     panels = []
@@ -2458,6 +2543,13 @@ def frac_box(group, s):
             if rPr.get("b") in ("1", "true"):
                 item["bold"] = True
                 break
+        tx = el.find(f"{P}txBody")
+        if tx is not None:
+            srgb = tx.find(f".//{A}srgbClr")
+            if srgb is not None and srgb.get("val"):
+                hexv = "#" + srgb.get("val").upper()
+                if hexv not in ("#000000", "#000"):
+                    item["color"] = hexv
     return item
 
 
@@ -2562,6 +2654,12 @@ def map_cells(shapes):
         props = {"text": text, "fill": fill, "color": label_ink(fill)}
         if label and label.get("sizePt"):
             props["sizePt"] = label["sizePt"]
+        if label is not None:
+            body = label["el"].find(f"{P}txBody/{A}bodyPr")
+            if body is not None:
+                vert = body.get("vert")
+                if vert and vert not in ("horz", "horizontal"):
+                    props["vert"] = vert
         out.append(
             {
                 "type": "treemap-cell",
@@ -2609,6 +2707,9 @@ def absorb_treemap(blocks):
         size = (b.get("props") or {}).get("sizePt")
         if size:
             cell["sizePt"] = size
+        vert = (b.get("props") or {}).get("vert")
+        if vert:
+            cell["vert"] = vert
         host["props"].setdefault("cells", []).append(cell)
     return kept
 

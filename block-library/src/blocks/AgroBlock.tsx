@@ -114,8 +114,7 @@ export function AgroBlock({
   xMax = 4,
   xTicks,
 }: AgroBlockProps) {
-  // Recharts vertical layout: first row at bottom → reverse so Маниока сверху
-  const data = [...crops].reverse().map((c) => ({
+  const data = crops.map((c) => ({
     name: c.name,
     consumption: c.consumption ?? 0,
     processing: c.processing ?? 0,

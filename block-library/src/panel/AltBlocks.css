@@ -200,107 +200,196 @@
   font-style: italic;
 }
 
-.food-alt {
-  display: flex;
-  flex-direction: column;
-  padding: 0 calc(2px * var(--u, 1));
+.food-alt-block {
+  padding: 0;
   overflow: hidden;
+  background: #fff;
 }
 
-.food-alt > * {
-  flex-shrink: 0;
+.food-alt-block .block-shell__body {
+  gap: 0;
+  overflow: hidden;
+  height: 100%;
+  padding: 0;
 }
 
-.food-alt__comment {
-  margin: calc(2px * var(--u, 1)) 0 calc(4px * var(--u, 1));
-  font-size: calc(16px * var(--u, 1));
+.food-alt {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 4px 10px 0 6px;
+  overflow: hidden;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.food-alt__section {
+  margin: 0;
+  padding: 0;
+  font-size: 24px;
   font-weight: 700;
+  color: #000;
+  line-height: 1.1;
+}
+
+.food-alt__headline {
+  margin: 4px 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
   line-height: 1.15;
-  white-space: pre-line;
 }
 
 .food-alt__charts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: calc(8px * var(--u, 1));
+  column-gap: 16px;
   min-height: 0;
+  overflow: hidden;
 }
 
 .food-alt__chart {
   min-width: 0;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
 }
 
 .food-alt__chart h4 {
-  margin: 0;
-  font-size: calc(11px * var(--u, 1));
-  font-weight: 700;
-  line-height: 1.1;
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: #111;
 }
 
-.food-alt__chart ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.food-alt__chart li {
+.food-alt__plot {
+  min-height: 0;
   display: grid;
-  grid-template-columns: calc(10px * var(--u, 1)) minmax(0, 1fr) auto;
-  gap: calc(4px * var(--u, 1));
-  align-items: start;
-  font-size: calc(10px * var(--u, 1));
-  line-height: 1.1;
-  margin-bottom: 1px;
+  grid-template-columns: minmax(0, 1fr) 118px;
+  align-items: center;
+  column-gap: 6px;
+  overflow: hidden;
 }
 
-.food-alt__chart i {
-  width: calc(10px * var(--u, 1));
-  height: calc(10px * var(--u, 1));
-  margin-top: calc(2px * var(--u, 1));
+.food-alt__ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
 }
 
-.alt-pie-lbl {
-  font-size: calc(12px * var(--u, 1));
-  font-family: Arial, Helvetica, sans-serif;
+.food-alt__ring .recharts-wrapper {
+  position: absolute !important;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.food-alt__labels {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.food-alt__pct {
+  font-weight: 700;
   fill: #111;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
-.agro-alt__rows {
+.food-alt__legend {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(6px * var(--u, 1));
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
 }
 
-.agro-alt__rows li {
+.food-alt__legend li {
   display: grid;
-  grid-template-columns: calc(108px * var(--u, 1)) minmax(0, 1fr) calc(64px * var(--u, 1));
-  gap: calc(6px * var(--u, 1));
+  grid-template-columns: 8px minmax(0, 1fr);
+  gap: 5px;
+  align-items: start;
+  font-size: 11px;
+  line-height: 1.2;
+  color: #111;
+}
+
+.food-alt__legend i {
+  width: 8px;
+  height: 8px;
+  margin-top: 2px;
+}
+
+.food-alt__comment {
+  margin: 6px 0 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: pre-line;
+}
+
+.food-alt__source {
+  height: 20px;
+  margin: 0;
+  display: flex;
   align-items: center;
+  font-size: 13px;
+  font-style: italic;
+  color: #111;
 }
 
-.agro-alt__name,
-.agro-alt__val {
-  font-size: calc(13px * var(--u, 1));
-  line-height: 1.1;
-}
-
-.agro-alt__val {
-  font-weight: 700;
-  text-align: right;
-}
-
-.agro-alt__track {
-  display: block;
-  height: calc(16px * var(--u, 1));
+.rails-alt__panel {
+  position: absolute;
+  z-index: 0;
   background: #f2f2f2;
+  pointer-events: none;
 }
 
-.agro-alt__track i {
+.rails-alt__title {
+  font-size: calc(24px * var(--u, 1));
+  line-height: 1.05;
+}
+
+.rails-alt__items {
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  box-sizing: border-box;
+  color: #000;
+  font-size: calc(13px * var(--u, 1));
+  line-height: 1.15;
+}
+
+.rails-alt__items li {
+  position: relative;
+  margin: 0;
+}
+
+.rails-alt__items li::before {
+  content: "▪";
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: inherit;
+}
+
+.rails-alt__items .rails-alt__line {
   display: block;
-  height: 100%;
+  max-width: 100%;
 }
 
 .rails-alt__lead,
@@ -362,6 +451,10 @@
   overflow: hidden;
 }
 
+.rails-alt--abs {
+  overflow: visible;
+}
+
 .str-econ__abs,
 .ports-alt p {
   box-sizing: border-box;
@@ -380,4 +473,25 @@
   line-height: 1.1;
   white-space: pre-line;
   overflow: hidden;
+}
+
+.str-econ--abs .treemap-cell--econ {
+  font-weight: 400;
+  box-shadow: inset 0 0 0 1px #fff;
+  align-items: flex-end;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.str-econ--abs .treemap-cell--econ.is-vert {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.treemap-cell__spine {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  line-height: 1.05;
 }

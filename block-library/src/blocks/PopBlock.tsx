@@ -85,6 +85,7 @@ function SegLabel({
   height,
   value,
   decimals = 0,
+  ink = false,
 }: {
   x?: unknown
   y?: unknown
@@ -92,19 +93,21 @@ function SegLabel({
   height?: unknown
   value?: unknown
   decimals?: number
+  /** тёмный текст на светлом сегменте 60+ */
+  ink?: boolean
 }) {
   const h = px(height)
   const raw = Number(value)
   const text = decimals > 0 ? raw.toFixed(decimals) : String(Math.round(raw))
-  if (!Number.isFinite(raw) || Number(text) <= 0 || h < 2) return <g />
+  if (!Number.isFinite(raw) || Number(text) <= 0 || h < 14) return <g />
   return (
     <ChartNumberSvg
       x={px(x) + px(width) / 2}
       y={px(y) + h / 2}
       value={text}
-      className="pop__seg-label"
+      className={ink ? 'pop__seg-label pop__seg-label--ink' : 'pop__seg-label'}
       width={decimals > 0 ? 48 : 40}
-      height={Math.max(16, Math.min(Math.max(h, 16), 22))}
+      height={Math.max(16, Math.min(h, 22))}
     />
   )
 }
@@ -225,7 +228,12 @@ export function PopBlock({
                 isAnimationActive={false}
               >
                 {s.showLabel ? (
-                  <LabelList dataKey={s.key} content={(p) => <SegLabel {...p} decimals={s.decimals ?? 0} />} />
+                  <LabelList
+                    dataKey={s.key}
+                    content={(p) => (
+                      <SegLabel {...p} decimals={s.decimals ?? 0} ink={s.color.toUpperCase() === '#C0DAEE'} />
+                    )}
+                  />
                 ) : null}
               </Bar>
             ))}

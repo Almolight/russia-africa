@@ -22,6 +22,25 @@ export type HealthBlockProps = {
   width?: number | string
 }
 
+function isTfr(label: string) {
+  const t = label.toLowerCase()
+  return (
+    t.includes('скр') ||
+    t.includes('tfr') ||
+    t.includes('isf') ||
+    t.includes('детей на женщину') ||
+    t.includes('children per woman')
+  )
+}
+
+/** PPT: 2×3. Без СКР дыра справа сверху (Маврикий), не сдвиг второй метрики вправо. */
+function healthCells(metrics: HealthMetric[]): (HealthMetric | null)[] {
+  if (metrics.length === 5 && !metrics.some((m) => isTfr(m.label))) {
+    return [metrics[0]!, null, ...metrics.slice(1)]
+  }
+  return metrics
+}
+
 export function HealthBlock({
   status = 'draft',
   title = 'Здравоохранение',
@@ -29,33 +48,38 @@ export function HealthBlock({
   source,
   width = 606,
 }: HealthBlockProps) {
+  const cells = healthCells(metrics)
   return (
     <BlockShell id="health" status={status} width={width} className="health-block">
       <div className={metrics.length > 4 ? 'health health--tall' : 'health'}>
         <h3 className="health__title"><TextSwap text={title} /></h3>
         <div className="health__card">
           <div className="health__grid">
-            {metrics.map((m, i) => (
-              <div key={i} className="health__cell">
-                <div className="health__lbl"><TextSwap text={m.label} /></div>
-                <div className="health__nums">
-                  <span className="health__lead">
-                    <NumberPopIn className="health__val" value={m.value} delayMs={i * 80} />
-                    {m.year ? <span className="health__year">{m.year}</span> : null}
-                  </span>
-                  {m.benchmark ? (
-                    <span className="health__bench">
-                      <NumberPopIn className="health__bench-val" value={m.benchmark} delayMs={i * 80 + 40} />
-                      {m.benchmarkLabel ? (
-                        <span className="health__bench-lbl"><TextSwap text={m.benchmarkLabel} /></span>
-                      ) : null}
+            {cells.map((m, i) =>
+              m ? (
+                <div key={i} className="health__cell">
+                  <div className="health__lbl"><TextSwap text={m.label} /></div>
+                  <div className="health__nums">
+                    <span className="health__lead">
+                      <NumberPopIn className="health__val" value={m.value} delayMs={i * 80} />
+                      {m.year ? <span className="health__year">{m.year}</span> : null}
                     </span>
-                  ) : m.rank ? (
-                    <span className="health__rank">{m.rank}</span>
-                  ) : null}
+                    {m.benchmark ? (
+                      <span className="health__bench">
+                        <NumberPopIn className="health__bench-val" value={m.benchmark} delayMs={i * 80 + 40} />
+                        {m.benchmarkLabel ? (
+                          <span className="health__bench-lbl"><TextSwap text={m.benchmarkLabel} /></span>
+                        ) : null}
+                      </span>
+                    ) : m.rank ? (
+                      <span className="health__rank">{m.rank}</span>
+                    ) : null}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ) : (
+                <div key={i} className="health__cell health__cell--empty" aria-hidden="true" />
+              ),
+            )}
           </div>
           {source ? <footer className="health__source"><TextSwap text={source} /></footer> : null}
         </div>

@@ -196,14 +196,15 @@
 .energy__metric--2 .energy__rank {
   left: calc(360px * var(--u, 1));
   top: calc(237px * var(--u, 1));
-  width: calc(92px * var(--u, 1));
-  height: calc(43px * var(--u, 1));
+  width: calc(100px * var(--u, 1));
+  height: calc(32px * var(--u, 1));
 }
 .energy__metric--2 .energy__note {
-  left: calc(386px * var(--u, 1));
-  top: calc(240px * var(--u, 1));
-  width: calc(146px * var(--u, 1));
-  height: calc(37px * var(--u, 1));
+  left: calc(360px * var(--u, 1));
+  top: calc(270px * var(--u, 1));
+  width: calc(210px * var(--u, 1));
+  height: auto;
+  z-index: 2;
 }
 
 .energy__rule {

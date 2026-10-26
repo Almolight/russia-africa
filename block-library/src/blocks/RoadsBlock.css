@@ -145,6 +145,7 @@
 .roads__axis span {
   position: absolute;
   top: calc(2px * var(--u, 1));
+  white-space: nowrap;
 }
 
 .roads__axis span:first-child {

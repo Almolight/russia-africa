@@ -43,15 +43,16 @@
 
 .topcom__title {
   left: calc(2px * var(--u, 1));
+  right: calc(4px * var(--u, 1));
   top: 0;
-  /* PPTX top_com_subtitle ~2.96″ — не calc(287px * var(--u, 1)), иначе длинные EN/FR (Эритрея) лезут в info */
-  width: calc(500px * var(--u, 1));
-  min-height: calc(42px * var(--u, 1));
+  width: auto;
+  min-height: calc(32px * var(--u, 1));
   height: auto;
   padding: calc(4px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
-  font-size: calc(26px * var(--u, 1));
+  font-size: calc(24px * var(--u, 1));
   font-weight: 700;
   line-height: 1.1;
+  white-space: nowrap;
 }
 
 .topcom__info {

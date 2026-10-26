@@ -105,6 +105,11 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.pop__seg-label--ink {
+  fill: #112c3f;
+  color: #112c3f;
+}
+
 .pop__legend {
   position: absolute;
   left: calc(317px * var(--u, 1));

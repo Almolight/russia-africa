@@ -92,8 +92,8 @@ export function RoadsBlock({
           })}
           </div>
           <div className="roads__axis">
-            <span><NumberPopIn kind="chart" value="0%" /></span>
-            <span><NumberPopIn kind="chart" value="100%" delayMs={40} /></span>
+            <span>0%</span>
+            <span>100%</span>
           </div>
         </div>
 

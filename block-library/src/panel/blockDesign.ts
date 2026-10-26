@@ -21,6 +21,7 @@ export const BLOCK_DESIGN: Record<string, { w: number; h: number }> = {
   debt: { w: 606, h: 350 },
   import: { w: 606, h: 350 },
   investors: { w: 606, h: 350 },
+  'agro-alt': { w: 606, h: 350 },
 }
 
 /** Типы, где геометрия уже в дюймах/box (не фиксированный CSS-макет). */
@@ -29,7 +30,6 @@ const BOX_NATIVE = new Set([
   'digit',
   'treemap-cell',
   'food-alt',
-  'agro-alt',
   'rails-alt',
   'ports-alt',
   'top-com-alt',
