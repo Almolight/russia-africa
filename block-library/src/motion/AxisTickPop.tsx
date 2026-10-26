@@ -2,14 +2,16 @@ import type { CSSProperties } from 'react'
 import { ChartNumberSvg } from './ChartNumber'
 
 export type AxisTickPopProps = {
-  x?: number
-  y?: number
+  /** Recharts may pass string | number */
+  x?: string | number
+  y?: string | number
   payload?: { value?: string | number }
   index?: number
   fill?: string
   fontSize?: number
   fontFamily?: string
-  textAnchor?: 'start' | 'middle' | 'end'
+  /** Recharts TextAnchor includes "inherit" */
+  textAnchor?: string
   dx?: number
   dy?: number
   /** Degrees, around (x, y). */
@@ -22,10 +24,26 @@ export type AxisTickPopProps = {
   staggerMs?: number
 }
 
+function num(v: string | number | undefined, fallback = 0): number {
+  if (typeof v === 'number' && Number.isFinite(v)) return v
+  if (typeof v === 'string') {
+    const n = Number(v)
+    if (Number.isFinite(n)) return n
+  }
+  return fallback
+}
+
+function anchor(
+  v: string | undefined,
+): 'start' | 'middle' | 'end' {
+  if (v === 'start' || v === 'end' || v === 'middle') return v
+  return 'middle'
+}
+
 /** Recharts tick with NumberPopIn (same timing as chart value labels). */
 export function AxisTickPop({
-  x = 0,
-  y = 0,
+  x,
+  y,
   payload,
   index = 0,
   fill = '#111',
@@ -41,6 +59,8 @@ export function AxisTickPop({
   className = 'axis-tick-pop',
   staggerMs = 28,
 }: AxisTickPopProps) {
+  const nx = num(x)
+  const ny = num(y)
   const raw = payload?.value
   const text = formatter ? formatter(raw) : String(raw ?? '')
   if (!text) return <g />
@@ -55,26 +75,28 @@ export function AxisTickPop({
 
   const body = (
     <ChartNumberSvg
-      x={x + dx}
-      y={y + dy}
+      x={nx + dx}
+      y={ny + dy}
       value={text}
       delayMs={index * staggerMs}
       width={w}
       height={height}
-      textAnchor={textAnchor}
+      textAnchor={anchor(textAnchor)}
       className={className}
       style={style}
     />
   )
 
   if (!angle) return body
-  return <g transform={`rotate(${angle}, ${x}, ${y})`}>{body}</g>
+  return <g transform={`rotate(${angle}, ${nx}, ${ny})`}>{body}</g>
 }
 
 /** Factory for Recharts `tick={...}` with scaled font. */
+// Recharts TickProp generics are stricter than our props; `any` keeps call sites clean.
 export function makeAxisTickPop(
   opts: Omit<AxisTickPopProps, 'x' | 'y' | 'payload' | 'index'>,
-) {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+): any {
   return function Tick(props: AxisTickPopProps) {
     return <AxisTickPop {...opts} {...props} />
   }

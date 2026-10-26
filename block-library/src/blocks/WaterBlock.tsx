@@ -84,18 +84,20 @@ function AxisTick({
   payload,
   index = 0,
 }: {
-  x?: number
-  y?: number
-  payload?: { value?: string }
+  x?: string | number
+  y?: string | number
+  payload?: { value?: string | number }
   index?: number
 }) {
+  const nx = typeof x === 'number' ? x : Number(x) || 0
+  const ny = typeof y === 'number' ? y : Number(y) || 0
   const lines = String(payload?.value ?? '').split('\n').filter(Boolean)
   if (!lines.length) return <g />
   const lineH = 14
   const h = lines.length * lineH + 4
   const w = 96
   return (
-    <foreignObject x={x - w / 2} y={y + 2} width={w} height={h} overflow="visible">
+    <foreignObject x={nx - w / 2} y={ny + 2} width={w} height={h} overflow="visible">
       <div
         className="water__axis-tick chart-num-fo"
         style={{ textAlign: 'center', lineHeight: `${lineH}px` }}

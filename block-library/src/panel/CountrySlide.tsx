@@ -321,7 +321,6 @@ export function CountrySlide({
   catalog,
   country,
   lang,
-  onTheme,
   playEntrance = true,
   onEntranceDone,
   exiting = false,
@@ -330,6 +329,7 @@ export function CountrySlide({
   catalog: CatalogCountry
   country: Country | null
   lang: Lang
+  /** Themes open from DirsColumn (sibling); kept for call-site API. */
   onTheme: (theme: string) => void
   playEntrance?: boolean
   onEntranceDone?: () => void
