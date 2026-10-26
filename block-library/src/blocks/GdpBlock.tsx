@@ -1,8 +1,10 @@
-﻿import { Line, LineChart, XAxis, YAxis } from 'recharts'
+import { Line, LineChart, XAxis, YAxis } from 'recharts'
+import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { useChartEnter } from '../motion/useChartEnter'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './GdpBlock.css'
 import { TextSwap } from '../motion/TextSwap'
+import { useBlockScale } from '../panel/blockScale'
 
 export type GdpSeries = {
   name: string
@@ -54,7 +56,8 @@ export function GdpBlock({
     })
     return row
   })
-  const { ref: chartRef, chartOn, charts, anim } = useChartEnter(years.join('|'))
+  const u = useBlockScale()
+  const { ref: chartRef, seriesHide, anim } = useChartEnter(years.join('|'))
 
   return (
     <BlockShell id="gdp" status={status} width={width} className="gdp-block">
@@ -64,10 +67,10 @@ export function GdpBlock({
           <div
             className="gdp__band"
             style={{
-              left: band.x,
-              top: band.y,
-              width: band.w,
-              height: band.h,
+              left: band.x * u,
+              top: band.y * u,
+              width: band.w * u,
+              height: band.h * u,
               background: band.color ?? '#F4F4F4',
             }}
           />
@@ -75,47 +78,57 @@ export function GdpBlock({
 
         <div className="gdp__chart" ref={chartRef}>
           <LineChart
-            width={CHART_W}
-            height={CHART_H}
+            width={Math.round(CHART_W * u)}
+            height={Math.round(CHART_H * u)}
             data={rows}
-            margin={{ top: 16, right: 142, bottom: 8, left: 0 }}
+            margin={{ top: 16 * u, right: 142 * u, bottom: 4 * u, left: 0 }}
           >
             <XAxis
               dataKey="year"
               interval={0}
               tickLine={false}
               axisLine={{ stroke: '#000', strokeWidth: 1.3 }}
-              tick={{ fill: '#000', fontSize: 13, fontFamily: 'Arial, Helvetica, sans-serif' }}
-              angle={-60}
-              textAnchor="end"
-              height={36}
+              tick={makeAxisTickPop({
+                fill: '#000',
+                fontSize: 10 * u,
+                textAnchor: 'end',
+                angle: -90,
+                dy: 4,
+                height: Math.round(14 * u),
+              })}
+              height={Math.round(36 * u)}
               tickMargin={2}
             />
             <YAxis
               domain={[0, yMax]}
               ticks={ticks}
-              width={22}
+              width={Math.round(22 * u)}
               allowDecimals={false}
               axisLine={{ stroke: '#000', strokeWidth: 1.3 }}
               tickLine={{ stroke: '#000', strokeWidth: 1 }}
-              tick={{ fill: '#000', fontSize: 13, fontFamily: 'Arial, Helvetica, sans-serif' }}
+              tick={makeAxisTickPop({
+                fill: '#000',
+                fontSize: 13 * u,
+                textAnchor: 'end',
+                dx: -2,
+                height: Math.round(18 * u),
+              })}
             />
-            {chartOn || !charts
-              ? series.map((s, si) => (
-                  <Line
-                    key={si}
-                    type="linear"
-                    dataKey={`s${si}`}
-                    stroke={s.color}
-                    strokeWidth={3.6}
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    dot={{ r: 2.4, fill: s.color, stroke: 'none' }}
-                    connectNulls={false}
-                    {...anim}
-                  />
-                ))
-              : null}
+            {series.map((s, si) => (
+              <Line
+                key={si}
+                type="linear"
+                dataKey={`s${si}`}
+                stroke={s.color}
+                strokeWidth={3.6}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                dot={{ r: 2.4, fill: s.color, stroke: 'none' }}
+                connectNulls={false}
+                hide={seriesHide}
+                {...anim}
+              />
+            ))}
           </LineChart>
         </div>
 
@@ -123,7 +136,7 @@ export function GdpBlock({
           {series.map((s, i) => (
             <li key={i}>
               <i style={{ background: s.color }} />
-              <span>{s.name}</span>
+              <TextSwap text={s.name} />
             </li>
           ))}
         </ul>

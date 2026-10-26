@@ -66,15 +66,22 @@ def merge_string(ru, en, fr):
     ru_s = "" if ru is None else (as_plain(ru) if isinstance(ru, (dict, str)) else str(ru))
     if not isinstance(ru_s, str):
         ru_s = str(ru_s)
-    en_s = ru_s if en is None else (as_plain(en) if isinstance(en, (dict, str)) else str(en))
-    fr_s = ru_s if fr is None else (as_plain(fr) if isinstance(fr, (dict, str)) else str(fr))
-    if not isinstance(en_s, str):
+    en_s = None if en is None else (as_plain(en) if isinstance(en, (dict, str)) else str(en))
+    fr_s = None if fr is None else (as_plain(fr) if isinstance(fr, (dict, str)) else str(fr))
+    if en_s is not None and not isinstance(en_s, str):
         en_s = str(en_s)
-    if not isinstance(fr_s, str):
+    if fr_s is not None and not isinstance(fr_s, str):
         fr_s = str(fr_s)
+    if en_s is None and fr_s is None:
+        return ru_s
     if en_s == ru_s and fr_s == ru_s:
         return ru_s
-    return {"ru": ru_s, "en": en_s, "fr": fr_s}
+    out = {"ru": ru_s}
+    if en_s is not None:
+        out["en"] = en_s
+    if fr_s is not None:
+        out["fr"] = fr_s
+    return out if len(out) > 1 else ru_s
 
 
 def block_key(b: dict) -> tuple:

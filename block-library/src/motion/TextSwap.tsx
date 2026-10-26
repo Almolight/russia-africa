@@ -43,10 +43,10 @@ export function TextSwap({ text, className, as: Tag = 'span' }: TextSwapProps) {
       setShown(next)
       el.classList.remove('is-exit')
       el.classList.add('is-enter-start')
+      // force reflow so enter transition runs from is-enter-start
+      void el.offsetHeight
       enterRaf = requestAnimationFrame(() => {
-        enterRaf = requestAnimationFrame(() => {
-          el.classList.remove('is-enter-start')
-        })
+        el.classList.remove('is-enter-start')
       })
     }, swapDurMs())
 

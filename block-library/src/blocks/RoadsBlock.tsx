@@ -53,11 +53,11 @@ export function RoadsBlock({
         <div className="roads__legend">
           <span className="roads__leg roads__leg--paved">
             <i style={{ background: pavedColor }} />
-            {pavedName}
+            <TextSwap text={pavedName} />
           </span>
           <span className="roads__leg roads__leg--open">
             <i style={{ background: unpavedColor }} />
-            {unpavedName}
+            <TextSwap text={unpavedName} />
           </span>
         </div>
 
@@ -68,7 +68,7 @@ export function RoadsBlock({
             const show = row.showLabel !== false && row.paved >= 0.08
             return (
               <div key={i} className="roads__row" style={{ ['--chart-i' as string]: i }}>
-                <div className="roads__name">{row.name}</div>
+                <div className="roads__name"><TextSwap text={row.name} /></div>
                 <div
                   className="roads__bar"
                   role="img"
@@ -92,8 +92,8 @@ export function RoadsBlock({
           })}
           </div>
           <div className="roads__axis">
-            <span>0%</span>
-            <span>100%</span>
+            <span><NumberPopIn kind="chart" value="0%" /></span>
+            <span><NumberPopIn kind="chart" value="100%" delayMs={40} /></span>
           </div>
         </div>
 

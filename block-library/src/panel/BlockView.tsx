@@ -21,6 +21,8 @@ import {
   type DigitBlockProps,
   FoodAltBlock,
   type FoodAltProps,
+  PortsAltBlock,
+  type PortsAltProps,
   RailsAltBlock,
   type RailsAltProps,
   StrEconBlock,
@@ -96,7 +98,9 @@ export function BlockView({
     case 'rails':
       return <RailsBlock {...asProps<RailsBlockProps>(p)} status="approved" width={width} />
     case 'ports':
-      return <PortsBlock {...asProps<PortsBlockProps>(p)} status="approved" width={width} />
+      return (
+        <PortsBlock {...asProps<PortsBlockProps>(p)} status="approved" width={width} lang={lang} />
+      )
     case 'tourism':
       return <TourismBlock {...asProps<TourismBlockProps>(p)} status="approved" width={width} />
     case 'import':
@@ -122,6 +126,8 @@ export function BlockView({
       return <AgroAltBlock {...asProps<AgroAltProps>(p)} width={width} height={height} />
     case 'rails-alt':
       return <RailsAltBlock {...asProps<RailsAltProps>(p)} width={width} height={height} />
+    case 'ports-alt':
+      return <PortsAltBlock {...asProps<PortsAltProps>(p)} width={width} height={height} />
     case 'top-com-alt':
       return <TopComAltBlock {...asProps<TopComAltProps>(p)} width={width} height={height} />
     case 'str-econ':

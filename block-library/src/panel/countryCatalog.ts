@@ -64,8 +64,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Benin",
     "fr": "Bénin",
     "flag": "/flags54/03_benin.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "food",
+      "energy",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "botswana",
@@ -73,8 +77,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Botswana",
     "fr": "Botswana",
     "flag": "/flags54/04_botswana.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "burkina-faso",
@@ -82,8 +90,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Burkina Faso",
     "fr": "Burkina Faso",
     "flag": "/flags54/05_burkina_faso.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "burundi",
@@ -143,8 +155,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Guinea",
     "fr": "Guinée",
     "flag": "/flags54/10_guinea.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "guinea-bissau",
@@ -165,8 +181,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Djibouti",
     "fr": "Djibouti",
     "flag": "/flags54/12_djibouti.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "egypt",
@@ -187,8 +207,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Zambia",
     "fr": "Zambie",
     "flag": "/flags54/14_zambia.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "zimbabwe",
@@ -209,8 +233,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Cabo Verde",
     "fr": "Cabo Verde",
     "flag": "/flags54/16_cabo_verde.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "logistics",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "cameroon",
@@ -218,8 +246,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Cameroon",
     "fr": "Cameroun",
     "flag": "/flags54/17_cameroon.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "food",
+      "energy",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "kenya",
@@ -253,8 +285,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "DRC",
     "fr": "RDC",
     "flag": "/flags54/20_drc.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "congo",
@@ -262,8 +298,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Congo",
     "fr": "Congo",
     "flag": "/flags54/21_congo.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "cote-d-ivoire",
@@ -310,8 +350,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Libya",
     "fr": "Libye",
     "flag": "/flags54/25_libya.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "logistics"
+    ],
+    "hasDeck": true
   },
   {
     "id": "mauritius",
@@ -345,8 +389,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Madagascar",
     "fr": "Madagascar",
     "flag": "/flags54/28_madagascar.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "food",
+      "energy",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "malawi",
@@ -393,8 +441,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Mozambique",
     "fr": "Mozambique",
     "flag": "/flags54/32_mozambique.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "food",
+      "logistics",
+      "energy"
+    ],
+    "hasDeck": true
   },
   {
     "id": "namibia",
@@ -402,8 +454,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Namibia",
     "fr": "Namibie",
     "flag": "/flags54/33_namibia.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "niger",
@@ -411,8 +467,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Niger",
     "fr": "Niger",
     "flag": "/flags54/34_niger.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "food",
+      "energy",
+      "info"
+    ],
+    "hasDeck": true
   },
   {
     "id": "nigeria",
@@ -420,8 +480,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Nigeria",
     "fr": "Nigéria",
     "flag": "/flags54/35_nigeria.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "rwanda",
@@ -442,8 +506,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "São Tomé and Príncipe",
     "fr": "Sao Tomé-et-Principe",
     "flag": "/flags54/37_sao_tome_and_principe.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "seychelles",
@@ -464,8 +532,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Sierra Leone",
     "fr": "Sierra Leone",
     "flag": "/flags54/39_sierra_leone.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "food",
+      "energy",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "senegal",
@@ -486,8 +558,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Somalia",
     "fr": "Somalie",
     "flag": "/flags54/41_somalia.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "food",
+      "energy",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "sudan",
@@ -547,8 +623,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Uganda",
     "fr": "Ouganda",
     "flag": "/flags54/46_uganda.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "human",
+      "energy",
+      "logistics"
+    ],
+    "hasDeck": true
   },
   {
     "id": "car",
@@ -556,8 +636,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "CAR",
     "fr": "RCA",
     "flag": "/flags54/47_car.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "energy",
+      "food",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "chad",
@@ -565,8 +649,12 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
     "en": "Chad",
     "fr": "Tchad",
     "flag": "/flags54/48_chad.png",
-    "themes": [],
-    "hasDeck": false
+    "themes": [
+      "food",
+      "energy",
+      "human"
+    ],
+    "hasDeck": true
   },
   {
     "id": "eq-guinea",
@@ -652,6 +740,14 @@ export function catalogName(c: CatalogCountry, lang: Lang) {
   if (lang === 'en') return c.en
   if (lang === 'fr') return c.fr
   return c.ru
+}
+
+/** Сортировка по алфавиту имени на выбранном языке. */
+export function catalogSorted(lang: Lang): CatalogCountry[] {
+  const locale = lang === 'en' ? 'en' : lang === 'fr' ? 'fr' : 'ru'
+  return [...COUNTRY_CATALOG].sort((a, b) =>
+    catalogName(a, lang).localeCompare(catalogName(b, lang), locale, { sensitivity: 'base' }),
+  )
 }
 
 export function findCatalog(id: string) {

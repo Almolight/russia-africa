@@ -1,9 +1,10 @@
-﻿import { Cell, Pie, PieChart } from 'recharts'
+import { Cell, Pie, PieChart } from 'recharts'
 import { ChartNumberSvg } from '../motion/ChartNumber'
 import { useChartEnter } from '../motion/useChartEnter'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './InvestorsBlock.css'
 import { TextSwap } from '../motion/TextSwap'
+import { useBlockScale } from '../panel/blockScale'
 
 export type InvestorSlice = {
   name: string
@@ -37,8 +38,9 @@ function SliceLabel({
   outerRadius = 0,
   value = 0,
 }: SliceLabelProps) {
+  const u = useBlockScale()
   const rad = (-midAngle * Math.PI) / 180
-  const r = outerRadius + 16
+  const r = outerRadius + 16 * u
   const x = cx + r * Math.cos(rad)
   const y = cy + r * Math.sin(rad)
   const cos = Math.cos(rad)
@@ -51,8 +53,8 @@ function SliceLabel({
       value={`${n}%`}
       className="inv__pct"
       textAnchor={anchor}
-      width={52}
-      height={22}
+      width={52 * u}
+      height={22 * u}
     />
   )
 }
@@ -65,6 +67,7 @@ export function InvestorsBlock({
   source,
   width = 560,
 }: InvestorsBlockProps) {
+  const u = useBlockScale()
   const { ref: chartRef, chartOn, charts, anim } = useChartEnter(
     slices.map((s) => s.value).join('|'),
   )
@@ -77,15 +80,15 @@ export function InvestorsBlock({
 
         <div className="inv__chart" ref={chartRef}>
           {chartOn || !charts ? (
-            <PieChart width={504} height={248}>
+            <PieChart width={Math.round(504 * u)} height={Math.round(248 * u)}>
               <Pie
                 data={slices}
                 dataKey="value"
                 nameKey="name"
-                cx={162}
-                cy={114}
-                innerRadius={53}
-                outerRadius={88}
+                cx={162 * u}
+                cy={114 * u}
+                innerRadius={53 * u}
+                outerRadius={88 * u}
                 startAngle={90}
                 endAngle={-270}
                 stroke="none"

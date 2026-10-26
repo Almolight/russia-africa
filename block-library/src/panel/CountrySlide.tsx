@@ -5,6 +5,7 @@ import { SlideMotionContext } from '../motion/SlideMotionContext'
 import { readMs } from '../motion/timing'
 import { TextSwap } from '../motion/TextSwap'
 import { BLOCK_DESIGN, blockFit } from './blockDesign'
+import { BlockScaleProvider } from './blockScale'
 import { BlockView } from './BlockView'
 import {
   catalogName,
@@ -22,6 +23,9 @@ function dashExitMs() {
   if (typeof window === 'undefined') return 280
   return readMs(getComputedStyle(document.documentElement).getPropertyValue('--dash-exit-dur'), 280)
 }
+
+/** Dirs tile slide-out: delays + duration (must finish before country swap). */
+const DIRS_EXIT_MS = 60 + 3 * 80 + 650
 
 const PPI = deck.slide.ppi
 /** Горизонтальные разделители как в мокапе. */
@@ -50,6 +54,91 @@ function IconRight() {
       <path d="M5 12h14" />
       <path d="m13 6 6 6-6 6" />
     </svg>
+  )
+}
+
+/** Right column — stays mounted across country swaps; only tiles TextSwap. */
+export function DirsColumn({
+  catalog,
+  lang,
+  onTheme,
+  disabled = false,
+  enter = false,
+  exitOut = false,
+  hold = false,
+}: {
+  catalog: CatalogCountry
+  lang: Lang
+  onTheme: (theme: string) => void
+  disabled?: boolean
+  /** Slide-in tiles once when opening from home. */
+  enter?: boolean
+  /** Fade out with dash-exit only when leaving to home. */
+  exitOut?: boolean
+  /** Instant hide between exit and enter (no reverse flash). */
+  hold?: boolean
+}) {
+  const ui = UI[lang]
+  const themes = catalog.themes
+    .map((id) => deck.themes.find((t) => t.id === id))
+    .filter((t): t is NonNullable<typeof t> => Boolean(t))
+
+  return (
+    <aside
+      className={`ra-dirs${enter ? ' is-enter' : ''}${exitOut ? ' is-dir-exit' : ''}${hold ? ' is-hold' : ''}`}
+    >
+      <div className="ra-dirhead">
+        <div className="ra-dirlabel"><TextSwap text={ui.dirs} /></div>
+        <div className="ra-dirhint"><TextSwap text={ui.dirsHint} /></div>
+      </div>
+      {BANDS.map((band, k) => {
+        const theme = themes[k]
+        if (!theme) return null
+        return (
+          <div
+            key={k}
+            className="ra-dir-slot"
+            style={{ top: band.top, height: band.height }}
+          >
+            <button
+              type="button"
+              className="ra-dir"
+              style={
+                enter
+                  ? { animationDelay: `${180 + k * 90}ms` }
+                  : exitOut
+                    ? { animationDelay: `${40 + k * 80}ms` }
+                    : undefined
+              }
+              disabled={disabled}
+              onClick={() => onTheme(theme.id)}
+            >
+              <span className="ra-dimg">
+                <img
+                  key={theme.id}
+                  className="ra-dimg__swap"
+                  src={THEME_THUMB[theme.id] ?? ''}
+                  alt=""
+                />
+              </span>
+              <span className="ra-dtxt">
+                <span className="ra-dlab">
+                  <span className="ra-dnum">0{k + 1}</span>
+                  <span className="ra-dtitle">
+                    <TextSwap text={themeTitle(theme, lang)} />
+                  </span>
+                </span>
+                <span className="ra-darr">
+                  <IconRight />
+                </span>
+              </span>
+            </button>
+          </div>
+        )
+      })}
+      {!catalog.hasDeck ? <p className="ra-dirnone"><TextSwap text={ui.soonDirs} /></p> : null}
+      <img className="ra-dirshard" src="/brand/corner_shards.png" alt="" aria-hidden="true" />
+    </aside>
   )
 }
 
@@ -102,16 +191,13 @@ function FittedBlock({
     w: block.w,
     h: block.h,
   })
-  // Top-align so row titles (Образование | Население) share one baseline.
+  // Пиксели макета × доля ячейки, без zoom/transform — иначе ClearType мылит жирный.
+  const visualW = Math.max(1, Math.floor(designW * fit))
+  const visualH = Math.max(1, Math.floor(designH * fit))
   const fitStyle = {
-    ...(fit === 1
-      ? { width: boxW, height: boxH }
-      : {
-          width: designW,
-          height: designH,
-          transform: `scale(${fit})`,
-          transformOrigin: 'top left' as const,
-        }),
+    width: visualW,
+    height: visualH,
+    ['--u' as string]: String(fit),
     ['--comment-k' as string]: commentK,
   }
   return (
@@ -128,13 +214,15 @@ function FittedBlock({
       }}
     >
       <div className="stage-block__fit" style={fitStyle}>
-        <BlockView
-          block={block}
-          lang={lang}
-          width={designW}
-          height={designH}
-          underSection={Boolean(underSection)}
-        />
+        <BlockScaleProvider scale={fit}>
+          <BlockView
+            block={block}
+            lang={lang}
+            width={visualW}
+            height={visualH}
+            underSection={Boolean(underSection)}
+          />
+        </BlockScaleProvider>
       </div>
     </div>
   )
@@ -279,16 +367,16 @@ export function CountrySlide({
   const rise = MOTION_BLOCK_RISE && motionPlay && !exiting && country ? ' t-block-rise' : ''
   const dashExit = MOTION_DASH_EXIT ? ' t-dash-exit' : ''
   const ui = UI[lang]
-  const themes = catalog.themes
-    .map((id) => deck.themes.find((t) => t.id === id))
-    .filter(Boolean)
 
+  /** max --block-rise-i: карта=2, контент с 3; без «фиктивных» dir. */
   const riseMaxI = useMemo(() => {
-    const n = contentRows.reduce((acc, r) => acc + r.length, 0) + (isMapPage ? 1 : 0)
-    const blockMax = n ? 2 + (n - 1) : 2
-    const dirMax = themes.length ? 1.5 + (themes.length - 1) * 0.35 : 1.5
-    return Math.max(blockMax, dirMax, 1)
-  }, [contentRows, isMapPage, themes.length])
+    const n = contentRows.reduce((acc, r) => acc + r.length, 0)
+    if (isMapPage) return 2 + n
+    return n ? 2 + n : 2
+  }, [contentRows, isMapPage])
+
+  /** После всплытия всех блоков — старт графиков и полосок. */
+  const riseDoneMs = useMemo(() => 480 + riseMaxI * 70, [riseMaxI])
 
   // Map geometry: span SEPY content height, width capped
   const mapLayout = useMemo(() => {
@@ -321,13 +409,19 @@ export function CountrySlide({
     ? SEP_LEFT + SEP_WIDTH - chartsLeft
     : SEP_WIDTH
 
+  // После входа — сразу гасим motionPlay, чтобы обновления/remount не крутили pop-in и grow.
   useEffect(() => {
-    setMotionPlay(playEntrance)
+    if (!playEntrance) setMotionPlay(false)
+  }, [playEntrance])
+
+  useEffect(() => {
     if (!country || !MOTION_BLOCK_RISE || !playEntrance) {
+      setMotionPlay(false)
       setRevealAt(performance.now() - 10_000)
       setRevealed(true)
       return
     }
+    setMotionPlay(true)
     setRevealed(false)
     setRevealAt(null)
     let raf2 = 0
@@ -336,7 +430,10 @@ export function CountrySlide({
       raf2 = requestAnimationFrame(() => {
         setRevealAt(performance.now())
         setRevealed(true)
-        doneTimer = window.setTimeout(() => onEntranceDone?.(), 420 + riseMaxI * 55 + 80)
+        doneTimer = window.setTimeout(() => {
+          setMotionPlay(false)
+          onEntranceDone?.()
+        }, riseDoneMs + 720 + 80)
       })
     })
     return () => {
@@ -356,18 +453,22 @@ export function CountrySlide({
       onExitDone?.()
       return
     }
+    // Wait for stage fade AND dirs slide-out (dirs is slower / smoother)
+    const wait = Math.max(dashExitMs(), DIRS_EXIT_MS) + 40
     const fallback = window.setTimeout(() => {
       if (exitDoneRef.current) return
       exitDoneRef.current = true
       onExitDone?.()
-    }, dashExitMs() + 40)
+    }, wait)
     return () => window.clearTimeout(fallback)
   }, [exiting, onExitDone])
 
   function onSizerTransitionEnd(e: TransitionEvent<HTMLDivElement>) {
+    // Stage may finish before dirs — don't swap early
     if (!exiting || exitDoneRef.current) return
     if (e.target !== e.currentTarget) return
     if (e.propertyName !== 'opacity') return
+    if (DIRS_EXIT_MS > dashExitMs()) return
     exitDoneRef.current = true
     onExitDone?.()
   }
@@ -381,142 +482,107 @@ export function CountrySlide({
   return (
     <SlideMotionContext.Provider value={motionPlay}>
       <div
-        className={`ra-cbody stage-wrap${exiting ? ' is-exiting' : ''}${dashExit ? ` stage-sizer${dashExit}` : ''}`}
+        className={`ra-stage stage-wrap${exiting ? ' is-exiting' : ''}${dashExit ? ` stage-sizer${dashExit}` : ''}`}
         onTransitionEnd={onSizerTransitionEnd}
       >
-        <div className="ra-stage">
-          {country ? (
-            <>
-              <div className="ra-ctitle">
-                <img src={catalog.flag} alt="" />
-                <h1>
-                  <TextSwap text={catalogName(catalog, lang)} />
-                </h1>
-              </div>
+        {country ? (
+          <>
+            <div className="ra-ctitle">
+              <img src={catalog.flag} alt="" />
+              <h1>
+                <TextSwap text={catalogName(catalog, lang)} />
+              </h1>
+            </div>
 
-              {SEPY.map((y, i) => (
-                <div
-                  key={y}
-                  className="ra-sep"
-                  style={{
-                    left: SEP_LEFT,
-                    top: y - 1,
-                    width: SEP_WIDTH,
-                    animationDelay: `${120 + i * 380}ms`,
-                  }}
-                  aria-hidden="true"
-                />
-              ))}
-
+            {SEPY.map((y, i) => (
               <div
-                className={`ra-lanes${revealed ? ' is-revealed' : ''}${isMapPage ? ' ra-lanes--map' : ''}`}
-                data-reveal-at={revealAt ?? undefined}
-                style={stageVars}
-              >
-                <EmbedProvider>
-                  {mapLayout ? (
+                key={y}
+                className="ra-sep"
+                style={{
+                  left: SEP_LEFT,
+                  top: y - 1,
+                  width: SEP_WIDTH,
+                  /* вместе с всплытием блоков (stagger как --block-rise) */
+                  animationDelay: playEntrance ? `${40 + i * 70}ms` : '0ms',
+                }}
+                aria-hidden="true"
+              />
+            ))}
+
+            <div
+              className={`ra-lanes${revealed ? ' is-revealed' : ''}${isMapPage ? ' ra-lanes--map' : ''}`}
+              data-reveal-at={revealAt ?? undefined}
+              style={stageVars}
+            >
+              <EmbedProvider>
+                {mapLayout ? (
+                  <div
+                    className="ra-map-pane"
+                    style={{
+                      left: mapLayout.left,
+                      top: mapLayout.top,
+                      width: mapLayout.dispW,
+                      height: mapLayout.dispH,
+                    }}
+                  >
                     <div
-                      className="ra-map-pane"
+                      className={`stage-block stage-block--map${rise}`}
                       style={{
-                        left: mapLayout.left,
-                        top: mapLayout.top,
-                        width: mapLayout.dispW,
-                        height: mapLayout.dispH,
+                        width: '100%',
+                        height: '100%',
+                        ['--block-rise-i' as string]: 2,
                       }}
                     >
                       <div
-                        className={`stage-block stage-block--map${rise}`}
+                        className="ra-map-scale"
                         style={{
-                          width: '100%',
-                          height: '100%',
-                          ['--block-rise-i' as string]: 2,
+                          width: mapLayout.nativeW,
+                          height: mapLayout.nativeH,
+                          transform: `scale(${mapLayout.scale})`,
+                          transformOrigin: 'top left',
                         }}
                       >
-                        <div
-                          className="ra-map-scale"
-                          style={{
-                            width: mapLayout.nativeW,
-                            height: mapLayout.nativeH,
-                            transform: `scale(${mapLayout.scale})`,
-                            transformOrigin: 'top left',
-                          }}
-                        >
-                          <BlockView
-                            block={mapLayout.block}
-                            lang={lang}
-                            width={Math.round(mapLayout.nativeW)}
-                            height={Math.round(mapLayout.nativeH)}
-                          />
-                        </div>
+                        <BlockView
+                          block={mapLayout.block}
+                          lang={lang}
+                          width={Math.round(mapLayout.nativeW)}
+                          height={Math.round(mapLayout.nativeH)}
+                        />
                       </div>
                     </div>
-                  ) : null}
+                  </div>
+                ) : null}
 
-                  {bandRows.map((blocks, bi) => {
-                    if (!blocks || !blocks.length) return null
-                    const band = BANDS[bi]!
-                    const start = riseCounter
-                    riseCounter += blocks.length
-                    return (
-                      <LaneRow
-                        key={`lane-${bi}`}
-                        band={band}
-                        blocks={blocks}
-                        lang={lang}
-                        rise={rise}
-                        riseStart={start}
-                        width={chartsWidth}
-                        left={chartsLeft}
-                      />
-                    )
-                  })}
-                </EmbedProvider>
-              </div>
-            </>
-          ) : (
-            <div className="ra-nodata">
-              <img src={catalog.flag} alt="" />
-              <h2>
-                <TextSwap text={catalogName(catalog, lang)} />
-              </h2>
-              <p>{ui.soon}</p>
+                {bandRows.map((blocks, bi) => {
+                  if (!blocks || !blocks.length) return null
+                  const band = BANDS[bi]!
+                  const start = riseCounter
+                  riseCounter += blocks.length
+                  return (
+                    <LaneRow
+                      key={`lane-${bi}`}
+                      band={band}
+                      blocks={blocks}
+                      lang={lang}
+                      rise={rise}
+                      riseStart={start}
+                      width={chartsWidth}
+                      left={chartsLeft}
+                    />
+                  )
+                })}
+              </EmbedProvider>
             </div>
-          )}
-        </div>
-
-        <aside className="ra-dirs">
-          <div>
-            <div className="ra-dirlabel">{ui.dirs}</div>
-            <div className="ra-dirhint">{ui.dirsHint}</div>
+          </>
+        ) : (
+          <div className="ra-nodata">
+            <img src={catalog.flag} alt="" />
+            <h2>
+              <TextSwap text={catalogName(catalog, lang)} />
+            </h2>
+            <p><TextSwap text={ui.soon} /></p>
           </div>
-          {themes.map((theme, k) => (
-            <button
-              key={theme!.id}
-              type="button"
-              className="ra-dir"
-              style={{ animationDelay: `${250 + k * 130}ms` }}
-              disabled={exiting}
-              onClick={() => onTheme(theme!.id)}
-            >
-              <span className="ra-dimg">
-                <img src={THEME_THUMB[theme!.id] ?? ''} alt="" />
-              </span>
-              <span className="ra-dtxt">
-                <span className="ra-dlab">
-                  <span className="ra-dnum">0{k + 1}</span>
-                  <span className="ra-dtitle">
-                    <TextSwap text={themeTitle(theme!, lang)} />
-                  </span>
-                </span>
-                <span className="ra-darr">
-                  <IconRight />
-                </span>
-              </span>
-            </button>
-          ))}
-          {!country ? <p className="ra-dirnone">{ui.soonDirs}</p> : null}
-          <img className="ra-dirshard" src="/brand/corner_shards.png" alt="" aria-hidden="true" />
-        </aside>
+        )}
       </div>
     </SlideMotionContext.Provider>
   )

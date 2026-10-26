@@ -7,7 +7,7 @@
 }
 
 .investors-block .block-shell__meta {
-  margin: 6px 10px 4px;
+  margin: calc(6px * var(--u, 1)) calc(10px * var(--u, 1)) calc(4px * var(--u, 1));
 }
 
 .investors-block .block-shell__body {
@@ -24,8 +24,8 @@
 
 .inv {
   position: relative;
-  width: 560px;
-  height: 366px;
+  width: calc(560px * var(--u, 1));
+  height: calc(366px * var(--u, 1));
   background: #fff;
   color: #000;
   font-family: Arial, Helvetica, sans-serif;
@@ -44,12 +44,12 @@
 
 /* investors_title: 8pt bold */
 .inv__title {
-  left: 3px;
+  left: calc(3px * var(--u, 1));
   top: 0;
-  width: 557px;
-  height: 39px;
-  padding: 7px 12px 0;
-  font-size: 21px;
+  width: calc(557px * var(--u, 1));
+  height: calc(39px * var(--u, 1));
+  padding: calc(7px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  font-size: calc(21px * var(--u, 1));
   font-weight: 700;
   line-height: 1.05;
 }
@@ -57,11 +57,11 @@
 /* investors_info: ~4.8pt */
 .inv__sub {
   left: 0;
-  top: 37px;
-  width: 345px;
-  height: 29px;
-  padding: 6px 12px 0;
-  font-size: 13px;
+  top: calc(37px * var(--u, 1));
+  width: calc(345px * var(--u, 1));
+  height: calc(29px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  font-size: calc(12px * var(--u, 1));
   font-weight: 400;
   line-height: 1.1;
 }
@@ -69,15 +69,15 @@
 /* investors_chart */
 .inv__chart {
   position: absolute;
-  left: 25px;
-  top: 90px;
-  width: 504px;
-  height: 248px;
+  left: calc(25px * var(--u, 1));
+  top: calc(90px * var(--u, 1));
+  width: calc(504px * var(--u, 1));
+  height: calc(248px * var(--u, 1));
   overflow: visible;
 }
 
 .inv__pct {
-  font-size: 15px;
+  font-size: calc(15px * var(--u, 1));
   font-weight: 700;
   fill: #000;
   color: #000;
@@ -87,17 +87,17 @@
 /* легенда: текст #595959 (чёрный lumMod 65% + lumOff 35%), 5pt */
 .inv__legend {
   position: absolute;
-  left: 362px;
-  top: 104px;
-  width: 190px;
-  height: 163px;
+  left: calc(362px * var(--u, 1));
+  top: calc(104px * var(--u, 1));
+  width: calc(190px * var(--u, 1));
+  height: calc(163px * var(--u, 1));
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  font-size: 13px;
+  font-size: calc(13px * var(--u, 1));
   font-weight: 400;
   line-height: 1.15;
   color: #595959;
@@ -107,25 +107,25 @@
 .inv__legend li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8px * var(--u, 1));
   white-space: nowrap;
 }
 
 .inv__legend i {
   display: block;
-  width: 10px;
-  height: 10px;
+  width: calc(10px * var(--u, 1));
+  height: calc(10px * var(--u, 1));
   flex: none;
 }
 
 /* investors_source: 5pt italic */
 .inv__source {
-  left: 3px;
-  top: 339px;
-  width: 203px;
-  height: 27px;
-  padding: 6px 12px 0;
-  font-size: 13px;
+  left: calc(3px * var(--u, 1));
+  top: calc(339px * var(--u, 1));
+  width: calc(203px * var(--u, 1));
+  height: calc(27px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  font-size: calc(13px * var(--u, 1));
   font-style: italic;
   font-weight: 400;
   line-height: 1.1;

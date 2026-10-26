@@ -12,7 +12,7 @@
 }
 
 .roads-block .block-shell__meta {
-  margin: 6px 10px 4px;
+  margin: calc(6px * var(--u, 1)) calc(10px * var(--u, 1)) calc(4px * var(--u, 1));
 }
 
 .roads-block .block-shell__body {
@@ -30,8 +30,8 @@
 .roads {
   font-family: Arial, Helvetica, sans-serif;
   color: #000;
-  width: 492px;
-  height: 338px;
+  width: calc(492px * var(--u, 1));
+  height: calc(338px * var(--u, 1));
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -39,21 +39,21 @@
 
 .roads__title {
   margin: 0;
-  height: 42px;
-  padding: 6px 0 0 12px;
+  height: calc(42px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) 0 0 calc(12px * var(--u, 1));
   box-sizing: border-box;
-  font-size: 24px;
+  font-size: calc(24px * var(--u, 1));
   font-weight: 700;
   line-height: 0.97;
 }
 
 .roads__legend {
   position: relative;
-  height: 34px;
+  height: calc(34px * var(--u, 1));
   /* те же боковые поля, что у графика: левая легенда упирается в ось */
-  margin: 4px 76px 8px 8px;
-  font-size: 13px;
-  line-height: 15px;
+  margin: calc(4px * var(--u, 1)) calc(76px * var(--u, 1)) calc(8px * var(--u, 1)) calc(8px * var(--u, 1));
+  font-size: calc(13px * var(--u, 1));
+  line-height: calc(15px * var(--u, 1));
 }
 
 .roads__leg {
@@ -61,64 +61,64 @@
   top: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: calc(6px * var(--u, 1));
   white-space: pre-line;
 }
 
 .roads__leg--paved {
-  left: 168px;
+  left: calc(168px * var(--u, 1));
   transform: translateX(-100%);
 }
 
 .roads__leg--open {
-  left: 246px;
+  left: calc(246px * var(--u, 1));
 }
 
 .roads__legend i {
-  width: 14px;
-  height: 10px;
+  width: calc(14px * var(--u, 1));
+  height: calc(10px * var(--u, 1));
   flex: none;
 }
 
 .roads__plot {
   display: flex;
   flex-direction: column;
-  padding: 0 76px 0 8px;
+  padding: 0 calc(76px * var(--u, 1)) 0 calc(8px * var(--u, 1));
 }
 
 .roads__rows {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: calc(15px * var(--u, 1));
 }
 
 /* ось категорий: 1px слева от столбцов, от легенды до оси X */
 .roads__axis-y {
   position: absolute;
-  left: 167px;
-  top: -6px;
-  bottom: -7px;
+  left: calc(167px * var(--u, 1));
+  top: calc(-6px * var(--u, 1));
+  bottom: calc(-7px * var(--u, 1));
   width: 1px;
   background: #000;
 }
 
 .roads__row {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr);
+  grid-template-columns: calc(168px * var(--u, 1)) minmax(0, 1fr);
   align-items: center;
 }
 
 .roads__name {
   text-align: right;
-  font-size: 13px;
+  font-size: calc(13px * var(--u, 1));
   line-height: 1.15;
-  padding-right: 8px;
+  padding-right: calc(8px * var(--u, 1));
 }
 
 .roads__bar {
   display: flex;
-  height: 30px;
+  height: calc(30px * var(--u, 1));
 }
 
 .roads__seg {
@@ -127,24 +127,24 @@
   align-items: center;
   justify-content: center;
   color: #fff;
-  font-size: 16px;
+  font-size: calc(16px * var(--u, 1));
   line-height: 1;
   overflow: hidden;
 }
 
 .roads__axis {
   position: relative;
-  height: 18px;
-  margin-top: 6px;
-  margin-left: 168px;
+  height: calc(18px * var(--u, 1));
+  margin-top: calc(6px * var(--u, 1));
+  margin-left: calc(168px * var(--u, 1));
   border-top: 1px solid #000;
-  font-size: 13px;
+  font-size: calc(13px * var(--u, 1));
   line-height: 1.1;
 }
 
 .roads__axis span {
   position: absolute;
-  top: 2px;
+  top: calc(2px * var(--u, 1));
 }
 
 .roads__axis span:first-child {
@@ -159,8 +159,8 @@
 
 .roads__note {
   margin-top: auto;
-  padding: 0 12px 10px;
-  font-size: 13px;
+  padding: 0 calc(12px * var(--u, 1)) calc(10px * var(--u, 1));
+  font-size: calc(13px * var(--u, 1));
   font-style: italic;
   line-height: 1.2;
 }

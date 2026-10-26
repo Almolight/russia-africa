@@ -5,7 +5,7 @@
 }
 
 .agro-block .block-shell__meta {
-  margin: 6px 10px 4px;
+  margin: calc(6px * var(--u, 1)) calc(10px * var(--u, 1)) calc(4px * var(--u, 1));
 }
 
 .agro-block .block-shell__body {
@@ -21,35 +21,35 @@
 .agro {
   display: flex;
   flex-direction: column;
-  min-height: 360px;
-  padding: 4px 10px 10px;
+  min-height: calc(360px * var(--u, 1));
+  padding: calc(4px * var(--u, 1)) calc(10px * var(--u, 1)) calc(10px * var(--u, 1));
   background: #fff;
   font-family: Arial, Helvetica, sans-serif;
 }
 
 .agro__title {
   margin: 0;
-  height: 42px;
-  padding: 6px 2px 0;
+  height: calc(42px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) calc(2px * var(--u, 1)) 0;
   box-sizing: border-box;
-  font-size: 24px;
+  font-size: calc(28px * var(--u, 1));
   font-weight: 700;
   color: #000;
   line-height: 1.05;
 }
 
 .agro__subtitle {
-  margin: 4px 0 10px;
-  font-size: 13px;
+  margin: calc(4px * var(--u, 1)) 0 calc(10px * var(--u, 1));
+  font-size: calc(14px * var(--u, 1));
   font-weight: 400;
   color: #111;
   line-height: 1.15;
 }
 
-/* names ~1.22″ @2× ≈ 234px; legend узкая справа */
+/* names ~1.22″ @2× ≈ calc(234px * var(--u, 1)); legend узкая справа */
 .agro__body {
   display: grid;
-  grid-template-columns: 234px minmax(0, 1fr) max-content;
+  grid-template-columns: calc(234px * var(--u, 1)) minmax(0, 1fr) max-content;
   column-gap: 0;
   flex: 1;
   min-height: 0;
@@ -60,11 +60,11 @@
   list-style: none;
   margin: 0;
   /* top/bottom sync with BarChart margin + XAxis ticks */
-  padding: 6px 8px 30px 0;
+  padding: calc(6px * var(--u, 1)) calc(8px * var(--u, 1)) calc(36px * var(--u, 1)) 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 8px;
+  gap: calc(8px * var(--u, 1));
   box-sizing: border-box;
 }
 
@@ -81,11 +81,11 @@
   justify-content: flex-start;
   width: 100%;
   height: 100%;
-  min-height: 42px;
-  padding: 0 12px 0 14px;
+  min-height: calc(42px * var(--u, 1));
+  padding: 0 calc(12px * var(--u, 1)) 0 calc(14px * var(--u, 1));
   background: #f6f6f6;
   color: #111;
-  font-size: 13px;
+  font-size: calc(15px * var(--u, 1));
   line-height: 1.15;
   text-align: left;
   border-radius: 0;
@@ -93,15 +93,20 @@
 }
 
 .agro__chart {
-  min-height: 240px;
+  min-height: calc(240px * var(--u, 1));
   height: 100%;
   width: 100%;
   overflow: visible;
   padding-left: 0;
 }
 
+.agro__chart .recharts-wrapper,
+.agro__chart .recharts-surface {
+  overflow: visible;
+}
+
 .agro__seg-label {
-  font-size: 12px;
+  font-size: calc(13px * var(--u, 1));
   font-weight: 700;
   fill: #fff;
   color: #fff;
@@ -110,12 +115,12 @@
 
 .agro__legend {
   list-style: none;
-  margin: 8px 0 30px 12px;
+  margin: calc(8px * var(--u, 1)) 0 calc(30px * var(--u, 1)) calc(12px * var(--u, 1));
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font-size: 12px;
+  gap: calc(10px * var(--u, 1));
+  font-size: calc(14px * var(--u, 1));
   color: #111;
   justify-content: center;
   white-space: nowrap;
@@ -123,15 +128,15 @@
 
 .agro__legend i {
   display: inline-block;
-  width: 11px;
-  height: 11px;
-  margin-right: 7px;
+  width: calc(11px * var(--u, 1));
+  height: calc(11px * var(--u, 1));
+  margin-right: calc(7px * var(--u, 1));
   vertical-align: -1px;
 }
 
 .agro__source {
-  margin-top: 6px;
-  font-size: 13px;
+  margin-top: calc(6px * var(--u, 1));
+  font-size: calc(15px * var(--u, 1));
   font-style: italic;
   color: #111;
 }

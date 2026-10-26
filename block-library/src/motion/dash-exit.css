@@ -1,39 +1,46 @@
-/* Уход дашборда — один fade для всего слайда разом (не per-block). */
+/* Уход дашборда — fade + translate (без filter:blur — mid-hitch на больших слоях). */
 
 :root {
   --dash-exit-dur: 280ms;
   --dash-exit-y: 12px;
-  --dash-exit-blur: 2px;
   --dash-exit-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stage-wrap.stage-sizer.t-dash-exit,
-.stage-sizer.t-dash-exit {
+.stage-sizer.t-dash-exit,
+.ra-dirs.stage-sizer.t-dash-exit {
   transition:
     opacity var(--dash-exit-dur) var(--dash-exit-ease),
-    transform var(--dash-exit-dur) var(--dash-exit-ease),
-    filter var(--dash-exit-dur) var(--dash-exit-ease);
-  will-change: opacity, transform, filter;
+    transform var(--dash-exit-dur) var(--dash-exit-ease);
+  will-change: opacity, transform;
 }
 
 .stage-wrap.is-exiting.stage-sizer.t-dash-exit,
-.stage-wrap.is-exiting .stage-sizer.t-dash-exit {
+.stage-wrap.is-exiting .stage-sizer.t-dash-exit,
+.ra-dirs.is-exiting.stage-sizer.t-dash-exit {
   opacity: 0;
   transform: translateY(var(--dash-exit-y));
-  filter: blur(var(--dash-exit-blur));
   pointer-events: none;
+  /* Keep ghost layer from popping back before unmount */
+  visibility: hidden;
+  transition:
+    opacity var(--dash-exit-dur) var(--dash-exit-ease),
+    transform var(--dash-exit-dur) var(--dash-exit-ease),
+    visibility 0s linear var(--dash-exit-dur);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .stage-wrap.stage-sizer.t-dash-exit,
-  .stage-sizer.t-dash-exit {
+  .stage-sizer.t-dash-exit,
+  .ra-dirs.stage-sizer.t-dash-exit {
     transition: none !important;
   }
 
   .stage-wrap.is-exiting.stage-sizer.t-dash-exit,
-  .stage-wrap.is-exiting .stage-sizer.t-dash-exit {
+  .stage-wrap.is-exiting .stage-sizer.t-dash-exit,
+  .ra-dirs.is-exiting.stage-sizer.t-dash-exit {
     opacity: 0;
     transform: none;
-    filter: none;
+    visibility: hidden;
   }
 }

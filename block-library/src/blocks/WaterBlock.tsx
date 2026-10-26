@@ -1,4 +1,4 @@
-﻿import {
+import {
   Bar,
   BarChart,
   Cell,
@@ -7,11 +7,14 @@
   XAxis,
   YAxis,
 } from 'recharts'
+import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { ChartNumberSvg } from '../motion/ChartNumber'
+import { NumberPopIn } from '../motion/NumberPopIn'
 import { useChartEnter } from '../motion/useChartEnter'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './WaterBlock.css'
 import { TextSwap } from '../motion/TextSwap'
+import { useBlockScale } from '../panel/blockScale'
 
 export type WaterBar = {
   label: string
@@ -66,11 +69,11 @@ function PctLabel({ x, y, width: w, value }: LabelProps) {
   return (
     <ChartNumberSvg
       x={px + pw / 2}
-      y={py - 20}
+      y={py - 14}
       value={`${pct}%`}
       className="water__bar-label"
-      width={48}
-      height={20}
+      width={40}
+      height={16}
     />
   )
 }
@@ -79,25 +82,31 @@ function AxisTick({
   x = 0,
   y = 0,
   payload,
+  index = 0,
 }: {
   x?: number
   y?: number
   payload?: { value?: string }
+  index?: number
 }) {
-  const lines = String(payload?.value ?? '').split('\n')
+  const lines = String(payload?.value ?? '').split('\n').filter(Boolean)
+  if (!lines.length) return <g />
+  const lineH = 14
+  const h = lines.length * lineH + 4
+  const w = 96
   return (
-    <text
-      x={x}
-      y={y + 12}
-      textAnchor="middle"
-      className="water__axis-tick"
-    >
-      {lines.map((line, i) => (
-        <tspan key={i} x={x} dy={i === 0 ? 0 : 13}>
-          {line}
-        </tspan>
-      ))}
-    </text>
+    <foreignObject x={x - w / 2} y={y + 2} width={w} height={h} overflow="visible">
+      <div
+        className="water__axis-tick chart-num-fo"
+        style={{ textAlign: 'center', lineHeight: `${lineH}px` }}
+      >
+        {lines.map((line, i) => (
+          <div key={i}>
+            <NumberPopIn kind="chart" value={line} delayMs={index * 28 + i * 16} />
+          </div>
+        ))}
+      </div>
+    </foreignObject>
   )
 }
 
@@ -124,7 +133,8 @@ export function WaterBlock({
     value: toPercent(b.value),
     color: b.color ?? (b.highlight ? highlightColor : barColor),
   }))
-  const { ref: chartRef, chartOn, charts, anim } = useChartEnter(
+  const u = useBlockScale()
+  const { ref: chartRef, seriesHide, anim } = useChartEnter(
     bars.map((b) => b.value).join('|'),
   )
   const hasComment = Boolean(comment?.trim())
@@ -140,14 +150,14 @@ export function WaterBlock({
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={data}
-                margin={{ top: 32, right: 8, left: 0, bottom: 32 }}
+                margin={{ top: 28, right: 6, left: 0, bottom: 36 }}
                 barCategoryGap="14%"
                 barGap={4}
               >
                 <XAxis
                   dataKey="name"
                   interval={0}
-                  tick={<AxisTick />}
+                  tick={AxisTick}
                   axisLine={{ stroke: '#111', strokeWidth: 1 }}
                   tickLine={false}
                 />
@@ -155,25 +165,27 @@ export function WaterBlock({
                   domain={[0, 100]}
                   ticks={[0, 20, 40, 60, 80, 100]}
                   interval={0}
-                  tick={{
-                    fontSize: 13,
+                  tick={makeAxisTickPop({
+                    fontSize: 15 * u,
                     fill: '#111',
-                    fontFamily: 'Arial, Helvetica, sans-serif',
-                  }}
+                    textAnchor: 'end',
+                    dx: -2,
+                    height: Math.round(20 * u),
+                    formatter: (v) => `${v}%`,
+                  })}
                   axisLine={{ stroke: '#111', strokeWidth: 1 }}
                   tickLine={{ stroke: '#111', strokeWidth: 1 }}
-                  width={40}
+                  width={42}
                   tickMargin={3}
-                  tickFormatter={(v) => `${v}%`}
                 />
-                {chartOn || !charts ? (
-                  <Bar dataKey="value" maxBarSize={72} {...anim}>
-                    {data.map((d) => (
-                      <Cell key={d.color + String(d.value)} fill={d.color} />
-                    ))}
+                <Bar dataKey="value" maxBarSize={64} hide={seriesHide} {...anim}>
+                  {data.map((d) => (
+                    <Cell key={d.color + String(d.value)} fill={d.color} />
+                  ))}
+                  {!seriesHide ? (
                     <LabelList content={(props) => <PctLabel {...props} />} />
-                  </Bar>
-                ) : null}
+                  ) : null}
+                </Bar>
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -1,10 +1,12 @@
+import { useMemo } from 'react'
 import { TextSwap } from '../motion/TextSwap'
-import { catalogName, COUNTRY_CATALOG } from './countryCatalog'
+import { catalogName, catalogSorted } from './countryCatalog'
 import type { Lang } from './types'
 import { UI } from './ui'
 
 export function HomePage({ lang, onOpen }: { lang: Lang; onOpen: (id: string) => void }) {
   const ui = UI[lang]
+  const countries = useMemo(() => catalogSorted(lang), [lang])
   return (
     <div className="ra-screen ra-blue">
       <img className="ra-shardbot" src="/brand/corner_shards.png" alt="" aria-hidden="true" />
@@ -13,9 +15,19 @@ export function HomePage({ lang, onOpen }: { lang: Lang; onOpen: (id: string) =>
         src="/brand/logo_russia_africa_white.png"
         alt="Россия — Африка. Москва 2026"
       />
-      <h1 className="ra-sr">{ui.choose}</h1>
-      <div className="ra-grid">
-        {COUNTRY_CATALOG.map((country, i) => (
+      <img
+        className="ra-roscongress"
+        src={
+          lang === 'ru'
+            ? '/brand/logo_roscongress_rus_white.png'
+            : '/brand/logo_roscongress_eng_white.png'
+        }
+        alt={lang === 'ru' ? 'Росконгресс' : 'Roscongress'}
+      />
+      <h1 className="ra-sr"><TextSwap text={ui.choose} /></h1>
+      {/* key=lang — полный remount сетки, все плитки заново raUp в новом A–Z */}
+      <div className="ra-grid" key={lang}>
+        {countries.map((country, i) => (
           <button
             key={country.id}
             type="button"
@@ -26,9 +38,7 @@ export function HomePage({ lang, onOpen }: { lang: Lang; onOpen: (id: string) =>
             <span className="ra-fl">
               <img src={country.flag} alt="" />
             </span>
-            <span className="nm">
-              <TextSwap text={catalogName(country, lang)} />
-            </span>
+            <span className="nm">{catalogName(country, lang)}</span>
           </button>
         ))}
       </div>

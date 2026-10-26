@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { NumberPopIn } from './NumberPopIn'
 
 type SvgProps = {
@@ -9,9 +10,10 @@ type SvgProps = {
   width?: number
   height?: number
   textAnchor?: 'start' | 'middle' | 'end'
+  style?: CSSProperties
 }
 
-/** Number pop-in внутри SVG (recharts LabelList / pie labels). */
+/** Number pop-in внутри SVG (recharts LabelList / pie labels / axis ticks). */
 export function ChartNumberSvg({
   value,
   className,
@@ -21,6 +23,7 @@ export function ChartNumberSvg({
   width = 56,
   height = 22,
   textAnchor = 'middle',
+  style,
 }: SvgProps) {
   const foX = textAnchor === 'end' ? x - width : textAnchor === 'start' ? x : x - width / 2
   const foY = y - height / 2
@@ -38,6 +41,7 @@ export function ChartNumberSvg({
           width: '100%',
           height: '100%',
           lineHeight: 1,
+          ...style,
         }}
       >
         <NumberPopIn value={value} className={className} delayMs={delayMs} kind="chart" />

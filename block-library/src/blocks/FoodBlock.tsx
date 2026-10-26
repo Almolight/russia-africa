@@ -1,4 +1,4 @@
-﻿import {
+import {
   Bar,
   BarChart,
   CartesianGrid,
@@ -7,11 +7,13 @@
   XAxis,
   YAxis,
 } from 'recharts'
+import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { ChartNumberSvg } from '../motion/ChartNumber'
 import { useChartEnter } from '../motion/useChartEnter'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './FoodBlock.css'
 import { TextSwap } from '../motion/TextSwap'
+import { useBlockScale } from '../panel/blockScale'
 
 export type FoodSegment = { name: string; value: number; color: string }
 
@@ -64,22 +66,22 @@ function BarTotalLabel({
   width: w,
   value,
   text,
-  unit,
-}: LabelProps & { text: number; unit?: string }) {
+  light,
+}: LabelProps & { text: number; light?: boolean }) {
+  const u = useBlockScale()
   const px = num(x) ?? 0
   const py = num(y) ?? 0
   const pw = num(w) ?? 0
   const n = num(value)
   if (n == null || n <= 0) return null
-  const label = unit ? `${text} ${unit}` : String(text)
   return (
     <ChartNumberSvg
       x={px + pw / 2}
-      y={py - 16}
-      value={label}
-      className="food__bar-label"
-      width={unit ? 96 : 56}
-      height={20}
+      y={py + 10 * u}
+      value={String(text)}
+      className={light ? 'food__bar-label food__bar-label--light' : 'food__bar-label'}
+      width={Math.max(28 * u, pw)}
+      height={14 * u}
     />
   )
 }
@@ -100,7 +102,6 @@ export function FoodBlock({
   commentColor = '#D9E9F5',
   yMax: yMaxProp,
   yTicks: yTicksProp,
-  totalUnit = 'ккал',
   width = 560,
   height,
 }: FoodBlockProps) {
@@ -116,9 +117,10 @@ export function FoodBlock({
     ...Object.fromEntries(stackBottomToTop.map((s) => [s.name, 0])),
   }
   const data = [africaRow, chartRow]
+  const u = useBlockScale()
   const yMax = yMaxProp ?? 3000
   const yTicks = yTicksProp ?? [0, 500, 1000, 1500, 2000, 2500, 3000]
-  const { ref: chartRef, chartOn, charts, anim } = useChartEnter(
+  const { ref: chartRef, seriesHide, anim } = useChartEnter(
     `${countryTotal}|${africaTotal}|${segments.map((s) => s.value).join(',')}`,
   )
 
@@ -140,7 +142,7 @@ export function FoodBlock({
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={data}
-                  margin={{ top: 28, right: 4, left: 0, bottom: 2 }}
+                  margin={{ top: 8 * u, right: 4 * u, left: 0, bottom: 2 * u }}
                   barCategoryGap="18%"
                   barGap={6}
                 >
@@ -151,11 +153,12 @@ export function FoodBlock({
                   />
                   <XAxis
                     dataKey="name"
-                    tick={{
-                      fontSize: 13,
+                    tick={makeAxisTickPop({
+                      fontSize: 15 * u,
                       fill: '#111',
-                      fontFamily: 'Arial, Helvetica, sans-serif',
-                    }}
+                      dy: 10,
+                      height: Math.round(20 * u),
+                    })}
                     axisLine={{ stroke: '#111', strokeWidth: 1 }}
                     tickLine={false}
                     tickMargin={6}
@@ -164,64 +167,65 @@ export function FoodBlock({
                     domain={[0, yMax]}
                     ticks={yTicks}
                     interval={0}
-                    tick={{
-                      fontSize: 13,
+                    tick={makeAxisTickPop({
+                      fontSize: 15 * u,
                       fill: '#111',
-                      fontFamily: 'Arial, Helvetica, sans-serif',
-                    }}
+                      textAnchor: 'end',
+                      dx: -2,
+                      height: Math.round(20 * u),
+                    })}
                     axisLine={{ stroke: '#111', strokeWidth: 1 }}
                     tickLine={{ stroke: '#111', strokeWidth: 1 }}
-                    width={42}
+                    width={40}
                     tickMargin={3}
-                    tickFormatter={(v) => String(v)}
                   />
-                  {chartOn || !charts ? (
-                    <>
+                  <Bar
+                    dataKey={africaLabel}
+                    stackId="kcal"
+                    fill={africaColor}
+                    maxBarSize={56 * u}
+                    hide={seriesHide}
+                    {...anim}
+                  >
+                    {!seriesHide ? (
+                      <LabelList
+                        content={(props) => (
+                          <BarTotalLabel {...props} text={africaTotal} />
+                        )}
+                      />
+                    ) : null}
+                  </Bar>
+                  {stackBottomToTop.map((s, i) => {
+                    const isTop = i === stackBottomToTop.length - 1
+                    return (
                       <Bar
-                        dataKey={africaLabel}
+                        key={s.color + String(s.value)}
+                        dataKey={s.name}
                         stackId="kcal"
-                        fill={africaColor}
-                        maxBarSize={72}
+                        fill={s.color}
+                        maxBarSize={56 * u}
+                        hide={seriesHide}
                         {...anim}
                       >
-                        <LabelList
-                          content={(props) => (
-                            <BarTotalLabel {...props} text={africaTotal} unit={totalUnit} />
-                          )}
-                        />
+                        {!seriesHide && isTop ? (
+                          <LabelList
+                            content={(props) => (
+                              <BarTotalLabel {...props} text={countryTotal} light />
+                            )}
+                          />
+                        ) : null}
                       </Bar>
-                      {stackBottomToTop.map((s, i) => {
-                        const isTop = i === stackBottomToTop.length - 1
-                        return (
-                          <Bar
-                            key={s.color + String(s.value)}
-                            dataKey={s.name}
-                            stackId="kcal"
-                            fill={s.color}
-                            maxBarSize={72}
-                            {...anim}
-                          >
-                            {isTop ? (
-                              <LabelList
-                                content={(props) => (
-                                  <BarTotalLabel {...props} text={countryTotal} unit={totalUnit} />
-                                )}
-                              />
-                            ) : null}
-                          </Bar>
-                        )
-                      })}
-                    </>
-                  ) : null}
+                    )
+                  })}
                 </BarChart>
               </ResponsiveContainer>
             </div>
 
             <ul className="food__legend">
-              {[...stackBottomToTop].reverse().map((s) => (
-                <li key={s.color + String(s.value)}>
+              {[...stackBottomToTop].reverse().map((s, i) => (
+                <li key={i}>
                   <i style={{ background: s.color }} />
-                  {s.name}
+                  <TextSwap text={s.name} />
                 </li>
               ))}
             </ul>

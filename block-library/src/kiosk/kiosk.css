@@ -1,0 +1,59 @@
+/* Kiosk shell: no select / drag / page pan / tap flash.
+   Interactive hits go to parents (buttons, zones). */
+
+html,
+body,
+#root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+.ra-viewport,
+.ra {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Decorative media — no OS drag / save; clicks pass to parents */
+img,
+video,
+svg,
+canvas {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: none;
+}
+
+/* Opt-in only: inner scroll / keys — never on the whole viewport */
+.kiosk-scroll {
+  touch-action: pan-y;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.kiosk-keys {
+  touch-action: manipulation;
+}
+
+/* Rare: media that must receive pointer itself */
+.kiosk-hit {
+  pointer-events: auto;
+}
+
+input,
+textarea,
+[contenteditable='true'] {
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: manipulation;
+}

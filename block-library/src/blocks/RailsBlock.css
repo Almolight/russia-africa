@@ -1,5 +1,5 @@
 /*
-  rails, Египет. 192 dpi (1″ = 192px), координаты от левого края группы.
+  rails, Египет. 192 dpi (1″ = calc(192px * var(--u, 1))), координаты от левого края группы.
   Заголовок и статус 9 pt → 24 px, b. Километраж и ранг 12 pt → 32 px, b нет. Подпись 7 pt → 19 px.
   Легенда 5 pt → 13 px. Подписи сегментов 6 pt → 16 px, b=0.
   Ранг accent5 #9A4937. Источник 5 pt, italic из lstStyle.
@@ -13,7 +13,7 @@
 }
 
 .rails-block .block-shell__meta {
-  margin: 6px 10px 4px;
+  margin: calc(6px * var(--u, 1)) calc(10px * var(--u, 1)) calc(4px * var(--u, 1));
 }
 
 .rails-block .block-shell__body {
@@ -30,8 +30,8 @@
 
 .rails {
   position: relative;
-  width: 614px;
-  height: 341px;
+  width: calc(614px * var(--u, 1));
+  height: calc(341px * var(--u, 1));
   background: #fff;
   font-family: Arial, Helvetica, sans-serif;
   color: #000;
@@ -51,11 +51,11 @@
 
 .rails__title,
 .rails__status {
-  left: 7px;
-  width: 446px;
-  height: 42px;
-  padding: 6px 12px 0;
-  font-size: 24px;
+  left: calc(7px * var(--u, 1));
+  width: calc(446px * var(--u, 1));
+  height: calc(42px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  font-size: calc(24px * var(--u, 1));
   font-weight: 700;
   line-height: 1;
 }
@@ -65,31 +65,31 @@
 }
 
 .rails__status {
-  top: 131px;
-  width: 393px;
+  top: calc(131px * var(--u, 1));
+  width: calc(393px * var(--u, 1));
 }
 
 .rails__km,
 .rails__rank {
-  top: 42px;
-  height: 81px;
-  padding: 10px 19px 0;
+  top: calc(42px * var(--u, 1));
+  height: calc(81px * var(--u, 1));
+  padding: calc(10px * var(--u, 1)) calc(19px * var(--u, 1)) 0;
 }
 
 .rails__km {
-  left: 19px;
-  width: 200px;
+  left: calc(19px * var(--u, 1));
+  width: calc(200px * var(--u, 1));
 }
 
 .rails__rank {
-  left: 198px;
-  width: 228px;
+  left: calc(198px * var(--u, 1));
+  width: calc(228px * var(--u, 1));
   color: #9a4937;
 }
 
 .rails__val {
   display: block;
-  font-size: 32px;
+  font-size: calc(32px * var(--u, 1));
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
@@ -97,23 +97,24 @@
 
 .rails__cap {
   display: block;
-  margin-top: 6px;
-  font-size: 19px;
+  margin-top: calc(6px * var(--u, 1));
+  font-size: calc(19px * var(--u, 1));
   font-weight: 400;
   line-height: 1.05;
   white-space: nowrap;
 }
 
 .rails__legend {
-  left: 27px;
-  top: 182px;
+  left: calc(27px * var(--u, 1));
+  top: calc(182px * var(--u, 1));
   margin: 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-wrap: nowrap;
-  gap: 14px;
-  font-size: 13px;
+  gap: calc(10px * var(--u, 1));
+  width: calc(560px * var(--u, 1));
+  font-size: calc(13px * var(--u, 1));
   font-weight: 400;
   line-height: 1;
   white-space: nowrap;
@@ -121,17 +122,17 @@
 
 .rails__legend i {
   display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 5px;
+  width: calc(10px * var(--u, 1));
+  height: calc(10px * var(--u, 1));
+  margin-right: calc(5px * var(--u, 1));
   vertical-align: -1px;
 }
 
 .rails__bar {
-  left: 25px;
-  top: 207px;
-  width: 496px;
-  height: 50px;
+  left: calc(25px * var(--u, 1));
+  top: calc(207px * var(--u, 1));
+  width: calc(496px * var(--u, 1));
+  height: calc(50px * var(--u, 1));
   display: flex;
 }
 
@@ -145,18 +146,18 @@
 }
 
 .rails__seg span {
-  font-size: 16px;
+  font-size: calc(16px * var(--u, 1));
   font-weight: 400;
   line-height: 1;
 }
 
 .rails__source {
   left: 0;
-  top: 289px;
-  width: 613px;
-  height: 52px;
-  padding: 10px 19px 0;
-  font-size: 13px;
+  top: calc(289px * var(--u, 1));
+  width: calc(613px * var(--u, 1));
+  height: calc(52px * var(--u, 1));
+  padding: calc(10px * var(--u, 1)) calc(19px * var(--u, 1)) 0;
+  font-size: calc(13px * var(--u, 1));
   font-style: italic;
   font-weight: 400;
   line-height: 1.15;

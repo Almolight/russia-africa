@@ -12,6 +12,7 @@ import { deck, themeTitle, type Lang } from './types'
 import {
   THEME_KIND_CLASS,
   THEME_LAYOUTS,
+  themeLayoutImg,
   type ThemeCropBlock,
 } from './themeLayouts'
 import { UI } from './ui'
@@ -69,6 +70,7 @@ export const ThemePage = forwardRef<
   const [open, setOpen] = useState(false)
   const theme = deck.themes.find((item) => item.id === themeId)
   const layout = THEME_LAYOUTS[themeId]
+  const themeImg = layout ? themeLayoutImg(layout, lang) : ''
   const title = theme ? themeTitle(theme, lang) : themeId
 
   useEffect(() => {
@@ -129,7 +131,7 @@ export const ThemePage = forwardRef<
                 <ThemeCrop
                   key={`L-${i}-${block.x}-${block.y}`}
                   block={block}
-                  src={layout.img}
+                  src={themeImg}
                   imgW={layout.iwL}
                 />
               ))}
@@ -145,7 +147,7 @@ export const ThemePage = forwardRef<
               <ThemeCrop
                 key={`R-${i}-${block.x}-${block.y}`}
                 block={block}
-                src={layout.img}
+                src={themeImg}
                 imgW={layout.iwR}
               />
             ))}

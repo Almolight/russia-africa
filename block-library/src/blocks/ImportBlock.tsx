@@ -83,21 +83,21 @@ export function ImportBlock({
             {series.map((s) => (
               <li key={s.key}>
                 <i style={{ background: s.color }} />
-                {s.label}
+                <TextSwap text={s.label} />
               </li>
             ))}
           </ul>
-          <div className="import__unit">{totalUnit}</div>
+          <div className="import__unit"><TextSwap text={totalUnit} /></div>
         </div>
 
         <div className="import__chart" style={{ gridTemplateColumns: chartCols }}>
           <div className="import__names">
             {rows.map((row, i) => (
               <div
-                key={`${row.name}-${i}`}
+                key={i}
                 className={`import__name${row.bold ? ' is-bold' : ''}`}
               >
-                {row.name}
+                <TextSwap text={row.name} />
               </div>
             ))}
           </div>
@@ -105,7 +105,7 @@ export function ImportBlock({
           <div className="import__bars">
             {rows.map((row, i) => (
               <div
-                key={`${row.name}-${i}`}
+                key={i}
                 className="import__slot"
                 role="img"
                 aria-label={`${row.name}: ${row.total}`}
@@ -130,14 +130,14 @@ export function ImportBlock({
           </div>
 
           <div className="import__ruler" aria-hidden>
-            {rows.map((row, i) => (
-              <i key={`${row.name}-${i}`} />
+            {rows.map((_, i) => (
+              <i key={i} />
             ))}
           </div>
 
           <div className="import__totals">
             {rows.map((row, i) => (
-              <div key={`${row.name}-${i}`} className="import__total">
+              <div key={i} className="import__total">
                 <NumberPopIn kind="chart" value={row.total} delayMs={i * 35} />
               </div>
             ))}
@@ -148,9 +148,9 @@ export function ImportBlock({
           className="import__axis"
           style={{ marginLeft: `${COL_NAMES * 100}%`, width: `${COL_BARS * 100}%` }}
         >
-          {AXIS.map((tick) => (
+          {AXIS.map((tick, i) => (
             <span key={tick} style={{ left: `${tick}%` }}>
-              {tick}%
+              <NumberPopIn kind="chart" value={`${tick}%`} delayMs={i * 28} />
             </span>
           ))}
         </div>

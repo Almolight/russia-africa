@@ -6,7 +6,7 @@ export const BLOCK_DESIGN: Record<string, { w: number; h: number }> = {
   edu: { w: 536, h: 350 },
   pop: { w: 675, h: 346 },
   food: { w: 522, h: 357 },
-  water: { w: 526, h: 311 },
+  water: { w: 526, h: 357 },
   energy: { w: 1177, h: 350 },
   agro: { w: 606, h: 357 },
   'top-com': { w: 606, h: 350 },
@@ -14,7 +14,8 @@ export const BLOCK_DESIGN: Record<string, { w: number; h: number }> = {
   roads: { w: 492, h: 338 },
   rails: { w: 492, h: 338 },
   ports: { w: 606, h: 371 },
-  tourism: { w: 770, h: 350 },
+  /** CSS-холст ~1260 (Коморы/Кот-д’Ивуар); 770 давало --u>1 и панель налезала на pie */
+  tourism: { w: 1260, h: 350 },
   gdp: { w: 606, h: 350 },
   debt: { w: 606, h: 350 },
   import: { w: 606, h: 350 },
@@ -29,6 +30,7 @@ const BOX_NATIVE = new Set([
   'food-alt',
   'agro-alt',
   'rails-alt',
+  'ports-alt',
   'top-com-alt',
   'str-econ',
 ])

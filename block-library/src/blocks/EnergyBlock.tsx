@@ -73,51 +73,53 @@ export function EnergyBlock({
         <i className="energy__rule energy__rule--1" />
         <i className="energy__rule energy__rule--2" />
 
-        <h4 className="energy__gen-title">{generationTitle}</h4>
-        <ul className="energy__legend">
-          {generation.map((g) => (
-            <li key={g.color + String(g.value)}>
-              <i style={{ background: g.color }} />
-              {g.name}
-            </li>
-          ))}
-        </ul>
+        <div className="energy__gen">
+          <h4 className="energy__gen-title"><TextSwap text={generationTitle} /></h4>
+          <ul className="energy__legend">
+            {generation.map((g, i) => (
+              <li key={i}>
+                <i style={{ background: g.color }} />
+                <TextSwap text={g.name} />
+              </li>
+            ))}
+          </ul>
 
-        <div className={`energy__plot ${chartClass}`} ref={chartRef}>
-          <div className="energy__bar" role="img" aria-label={generationTitle}>
-            {generation.map((g, gi) => {
-              const pct = Math.round(g.value * 100)
-              const show = pct >= 5
-              return (
-                <div
-                  key={gi}
-                  className="energy__seg"
-                  style={{ width: `${g.value * 100}%`, background: g.color }}
-                  title={`${g.name}: ${pct}%`}
-                >
-                  {show ? (
-                    <NumberPopIn
-                      kind="chart"
-                      className={
-                        darkLabel(g.color)
-                          ? 'energy__seg-lbl energy__seg-lbl--light'
-                          : 'energy__seg-lbl'
-                      }
-                      value={`${pct}%`}
-                    />
-                  ) : null}
-                </div>
-              )
-            })}
+          <div className={`energy__plot ${chartClass}`} ref={chartRef}>
+            <div className="energy__bar" role="img" aria-label={generationTitle}>
+              {generation.map((g, gi) => {
+                const pct = Math.round(g.value * 100)
+                const show = pct >= 5
+                return (
+                  <div
+                    key={gi}
+                    className="energy__seg"
+                    style={{ width: `${g.value * 100}%`, background: g.color }}
+                    title={`${g.name}: ${pct}%`}
+                  >
+                    {show ? (
+                      <NumberPopIn
+                        kind="chart"
+                        className={
+                          darkLabel(g.color)
+                            ? 'energy__seg-lbl energy__seg-lbl--light'
+                            : 'energy__seg-lbl'
+                        }
+                        value={`${pct}%`}
+                      />
+                    ) : null}
+                  </div>
+                )
+              })}
+            </div>
           </div>
-        </div>
-        <div className="energy__axis">
-          {AXIS.map((t) => (
-            <span key={t} style={{ left: `${t}%` }}>
-              <i />
-              {t}%
-            </span>
-          ))}
+          <div className="energy__axis">
+            {AXIS.map((t, i) => (
+              <span key={t} style={{ left: `${t}%` }}>
+                <i />
+                <NumberPopIn kind="chart" value={`${t}%`} delayMs={i * 28} />
+              </span>
+            ))}
+          </div>
         </div>
 
         {leftSrc ? <footer className="energy__source energy__source--left"><TextSwap text={leftSrc} /></footer> : null}

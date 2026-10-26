@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import { NumberPopIn } from '../motion/NumberPopIn'
 import { useChartEnter } from '../motion/useChartEnter'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
@@ -40,6 +41,18 @@ export function RailsBlock({
   width = 614,
 }: RailsBlockProps) {
   const { ref: chartRef, chartClass } = useChartEnter(slices.map((s) => s.value).join('|'))
+  const legendRef = useRef<HTMLUListElement>(null)
+  useLayoutEffect(() => {
+    const el = legendRef.current
+    if (!el) return
+    el.style.transform = 'none'
+    const avail = 560
+    if (el.scrollWidth > avail) {
+      const s = avail / el.scrollWidth
+      el.style.transform = `scale(${s})`
+      el.style.transformOrigin = 'left center'
+    }
+  }, [slices])
 
   return (
     <BlockShell id="rails" status={status} width={width} className="rails-block">
@@ -48,22 +61,24 @@ export function RailsBlock({
 
         <div className="rails__km">
           <span className="rails__val">{length}</span>
-          <span className="rails__cap">{lengthLabel}</span>
+          <span className="rails__cap"><TextSwap text={lengthLabel} /></span>
         </div>
         {rank ? (
           <div className="rails__rank">
             <span className="rails__val">{rank}</span>
-            {rankLabel ? <span className="rails__cap">{rankLabel}</span> : null}
+            {rankLabel ? (
+              <span className="rails__cap"><TextSwap text={rankLabel} /></span>
+            ) : null}
           </div>
         ) : null}
 
-        <h4 className="rails__status">{statusTitle}</h4>
+        <h4 className="rails__status"><TextSwap text={statusTitle} /></h4>
 
-        <ul className="rails__legend">
+        <ul className="rails__legend" ref={legendRef}>
           {slices.map((s, i) => (
             <li key={i}>
               <i style={{ background: s.color }} />
-              {s.name}
+              <TextSwap text={s.name} />
             </li>
           ))}
         </ul>

@@ -1,18 +1,17 @@
 import { startTransition, useEffect, useRef, useState } from 'react'
-import { CHART_ANIM_MS, MOTION_CHARTS } from './enabled'
+import { CHART_AFTER_BLOCK_MS, CHART_ANIM_MS, MOTION_CHARTS } from './enabled'
 import { useSlideMotionPlay } from './SlideMotionContext'
-import { afterRevealOffset, readMs, stageRiseDoneMs } from './timing'
-
-const CHART_ENTER_STAGGER_MS = 28
+import { afterRevealOffset, chartEnterOffsetMs } from './timing'
 
 /**
- * Recharts после всплытия всего слайда.
- * Раньше часы смотрели на .stage и графики монтировались в середине rise — отсюда пролаг.
+ * Графики стартуют после всплытия ВСЕГО слайда (не mid-rise каждого блока).
+ * Повторно не запускаем (resetKey / remount после входа).
  */
 export function useChartEnter(resetKey?: string | number) {
   const play = useSlideMotionPlay()
   const motion = MOTION_CHARTS && play
   const ref = useRef<HTMLDivElement>(null)
+  const startedRef = useRef(false)
   const [on, setOn] = useState(!motion)
 
   useEffect(() => {
@@ -20,16 +19,25 @@ export function useChartEnter(resetKey?: string | number) {
       setOn(true)
       return
     }
+    if (startedRef.current) {
+      setOn(true)
+      return
+    }
     setOn(false)
     const el = ref.current
     if (!el) {
-      const id = requestAnimationFrame(() => setOn(true))
+      const id = requestAnimationFrame(() => {
+        startedRef.current = true
+        setOn(true)
+      })
       return () => cancelAnimationFrame(id)
     }
-    const block = el.closest('.stage-block') as HTMLElement | null
-    const riseI = block ? readMs(getComputedStyle(block).getPropertyValue('--block-rise-i'), 0) : 0
-    const stagger = Math.max(0, riseI - 2) * CHART_ENTER_STAGGER_MS
-    return afterRevealOffset(el, stageRiseDoneMs(el) + stagger, () => {
+    // Near end of rise (not mid), slight per-chart stagger
+    const stagger =
+      typeof resetKey === 'string' ? (resetKey.length % 6) * 45 : Number(resetKey || 0) % 6 * 45
+    const offset = chartEnterOffsetMs(el) + CHART_AFTER_BLOCK_MS + stagger
+    return afterRevealOffset(el, offset, () => {
+      startedRef.current = true
       startTransition(() => setOn(true))
     })
   }, [resetKey, motion])
@@ -41,8 +49,10 @@ export function useChartEnter(resetKey?: string | number) {
     chartOn: on,
     chartKey: motion ? (on ? 'in' : 'wait') : 'static',
     charts: MOTION_CHARTS,
+    /** Hide series until enter — axes stay mounted with the block. */
+    seriesHide: Boolean(motion && !on),
     anim: {
-      isAnimationActive: motion,
+      isAnimationActive: Boolean(motion && on),
       animationDuration: CHART_ANIM_MS,
       animationEasing: 'ease-out' as const,
       animationBegin: 0,

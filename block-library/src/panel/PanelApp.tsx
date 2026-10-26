@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { startTransition, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { MOTION_DASH_EXIT } from '../motion/enabled'
 import { TextSwap } from '../motion/TextSwap'
 import {
   catalogName,
+  catalogSorted,
   COUNTRY_CATALOG,
   findCatalog,
   type CatalogCountry,
 } from './countryCatalog'
-import { CountrySlide } from './CountrySlide'
+import { CountrySlide, DirsColumn } from './CountrySlide'
 import { HomePage } from './HomePage'
 import { ThemePage, type ThemePageHandle } from './ThemePage'
 import { deck, type Lang } from './types'
@@ -58,7 +59,6 @@ function IconLeft() {
 export function PanelApp({ hash }: { hash: string }) {
   const [lang, setLang] = useState<Lang>(readLang)
   const themeRef = useRef<ThemePageHandle>(null)
-  const canvasRef = useRef<HTMLDivElement>(null)
   const [entranceDoneFor, setEntranceDoneFor] = useState<string | null>(null)
   const [ddOpen, setDdOpen] = useState(false)
   const [warnSec, setWarnSec] = useState(0)
@@ -70,19 +70,49 @@ export function PanelApp({ hash }: { hash: string }) {
 
   const [viewCatalog, setViewCatalog] = useState<CatalogCountry | null>(routeCatalog)
   const [exiting, setExiting] = useState(false)
+  const [dirsEnter, setDirsEnter] = useState(false)
+  /** Hide dirs after exit until enter — avoids flash while slide mounts */
+  const [dirsHold, setDirsHold] = useState(false)
   const pendingCatalogRef = useRef<CatalogCountry | null>(routeCatalog)
+  const wasHomeRef = useRef(!routeCatalog)
+  const dirsEnterTimerRef = useRef(0)
 
   const viewDeck = viewCatalog
     ? (deck.countries.find((c) => c.id === viewCatalog.id) ?? null)
     : null
+
+  const countriesAz = useMemo(() => catalogSorted(lang), [lang])
 
   useEffect(() => {
     localStorage.setItem('ra-lang', lang)
   }, [lang])
 
   useEffect(() => {
-    if (!viewCatalog) setEntranceDoneFor(null)
+    if (!viewCatalog) {
+      setEntranceDoneFor(null)
+      wasHomeRef.current = true
+      setDirsEnter(false)
+      setDirsHold(false)
+    }
   }, [viewCatalog])
+
+  useEffect(() => {
+    if (!dirsEnter) return
+    const t = window.setTimeout(() => setDirsEnter(false), 180 + 3 * 90 + 800)
+    return () => window.clearTimeout(t)
+  }, [dirsEnter])
+
+  const bumpDirsEnter = useCallback(() => {
+    // Keep hold until is-enter is on — otherwise one visible frame (flash → hide → slide)
+    setDirsEnter(false)
+    setDirsHold(true)
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setDirsHold(false)
+        setDirsEnter(true)
+      })
+    })
+  }, [])
 
   useEffect(() => {
     const next = routeCatalog
@@ -94,25 +124,52 @@ export function PanelApp({ hash }: { hash: string }) {
     const leaving = Boolean(cur && (!next || next.id !== cur.id))
 
     if (leaving && MOTION_DASH_EXIT && !reduceMotion()) {
+      window.clearTimeout(dirsEnterTimerRef.current)
       setExiting(true)
+      setDirsEnter(false)
+      // hold only after tile exit — keep blue column visible during slide-out
+      setDirsHold(false)
       setDdOpen(false)
       return
     }
 
     if (cur?.id !== next?.id) {
+      const fromHome = !cur && Boolean(next)
       setViewCatalog(next)
       setDdOpen(false)
+      if (fromHome || wasHomeRef.current) {
+        wasHomeRef.current = false
+        bumpDirsEnter()
+      } else if (next) {
+        bumpDirsEnter()
+      }
     }
-  }, [routeCountryId, routeCatalog, viewCatalog, exiting])
+  }, [routeCountryId, routeCatalog, viewCatalog, exiting, bumpDirsEnter])
 
   const onEntranceDone = useCallback(() => {
     if (viewCatalog) setEntranceDoneFor(viewCatalog.id)
   }, [viewCatalog])
 
   const onExitDone = useCallback(() => {
-    setExiting(false)
-    setViewCatalog(pendingCatalogRef.current)
-  }, [])
+    const next = pendingCatalogRef.current
+    window.clearTimeout(dirsEnterTimerRef.current)
+    if (!next) {
+      wasHomeRef.current = true
+      setExiting(false)
+      setViewCatalog(null)
+      setDirsEnter(false)
+      setDirsHold(false)
+      return
+    }
+    setDirsHold(true)
+    // Defer heavy CountrySlide mount off the exit-end frame
+    startTransition(() => {
+      setExiting(false)
+      setViewCatalog(next)
+    })
+    // Dirs during block-rise (cheap CSS); charts wait for full rise
+    dirsEnterTimerRef.current = window.setTimeout(bumpDirsEnter, 120)
+  }, [bumpDirsEnter])
 
   const ui = UI[lang]
   const isHome = !viewCatalog
@@ -126,21 +183,6 @@ export function PanelApp({ hash }: { hash: string }) {
         : ui.choose
     document.title = place ? `${place} · Россия — Африка` : 'Россия — Африка'
   }, [viewCatalog, themeId, lang, ui.choose])
-
-  // Fit 1920×1080 canvas to viewport
-  useEffect(() => {
-    const el = canvasRef.current
-    if (!el) return
-    const fit = () => {
-      const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080)
-      el.style.transform = `scale(${s})`
-      el.style.marginLeft = `${(window.innerWidth - 1920 * s) / 2}px`
-      el.style.marginTop = `${(window.innerHeight - 1080 * s) / 2}px`
-    }
-    fit()
-    window.addEventListener('resize', fit)
-    return () => window.removeEventListener('resize', fit)
-  }, [])
 
   // Idle auto-return
   useEffect(() => {
@@ -200,25 +242,41 @@ export function PanelApp({ hash }: { hash: string }) {
 
   return (
     <div className="ra-viewport">
-      <div className="ra" ref={canvasRef}>
+      <div className="ra">
         {isHome ? (
           <HomePage lang={lang} onOpen={(id) => go(`#/c/${id}`)} />
         ) : (
           <>
-            <CountrySlide
-              key={viewCatalog!.id}
-              catalog={viewCatalog!}
-              country={viewDeck}
-              lang={lang}
-              playEntrance={!exiting && entranceDoneFor !== viewCatalog!.id}
-              onEntranceDone={onEntranceDone}
-              exiting={exiting}
-              onExitDone={onExitDone}
-              onTheme={(theme) => {
-                if (exiting) return
-                go(`#/c/${viewCatalog!.id}/t/${theme}`)
-              }}
-            />
+            <div className="ra-cbody">
+              <div className="ra-stage-swap">
+                <CountrySlide
+                  key={viewCatalog!.id}
+                  catalog={viewCatalog!}
+                  country={viewDeck}
+                  lang={lang}
+                  playEntrance={!exiting && entranceDoneFor !== viewCatalog!.id}
+                  onEntranceDone={onEntranceDone}
+                  exiting={exiting}
+                  onExitDone={onExitDone}
+                  onTheme={(theme) => {
+                    if (exiting) return
+                    go(`#/c/${viewCatalog!.id}/t/${theme}`)
+                  }}
+                />
+              </div>
+              <DirsColumn
+                catalog={viewCatalog!}
+                lang={lang}
+                disabled={exiting || dirsHold}
+                enter={dirsEnter && !exiting && !dirsHold}
+                exitOut={exiting}
+                hold={dirsHold && !exiting}
+                onTheme={(theme) => {
+                  if (exiting || dirsHold) return
+                  go(`#/c/${viewCatalog!.id}/t/${theme}`)
+                }}
+              />
+            </div>
             {isTheme ? (
               <ThemePage
                 key={themeId}
@@ -240,7 +298,7 @@ export function PanelApp({ hash }: { hash: string }) {
 
           {isHome ? (
             <>
-              <span className="ra-hint">{ui.startHint}</span>
+              <span className="ra-hint"><TextSwap text={ui.startHint} /></span>
               <span style={{ flex: 1 }} />
               {langs}
             </>
@@ -256,7 +314,7 @@ export function PanelApp({ hash }: { hash: string }) {
                 }}
               >
                 <IconHome />
-                {ui.home}
+                <TextSwap text={ui.home} />
               </button>
               <button
                 type="button"
@@ -264,7 +322,7 @@ export function PanelApp({ hash }: { hash: string }) {
                 onClick={() => themeRef.current?.close(`#/c/${viewCatalog!.id}`)}
               >
                 <IconLeft />
-                <span>{ui.back}</span>
+                <span><TextSwap text={ui.back} /></span>
                 <span className="ra-backchip">
                   <img src={viewCatalog!.flag} alt="" />
                   <span>
@@ -289,7 +347,7 @@ export function PanelApp({ hash }: { hash: string }) {
                 }}
               >
                 <IconHome />
-                {ui.home}
+                <TextSwap text={ui.home} />
               </button>
               <button
                 type="button"
@@ -326,15 +384,16 @@ export function PanelApp({ hash }: { hash: string }) {
             />
             <div className="ra-dd" role="dialog" aria-label={ui.all}>
               <div className="ra-ddhead">
-                <span>{ui.all}</span>
+                <span><TextSwap text={ui.all} /></span>
                 <span style={{ color: '#4A5B70' }}>{COUNTRY_CATALOG.length}</span>
               </div>
               <div className="ra-ddgrid">
-                {COUNTRY_CATALOG.map((c) => (
+                {countriesAz.map((c, i) => (
                   <button
                     key={c.id}
                     type="button"
                     className={`ra-ddi${c.id === viewCatalog.id ? ' on' : ''}`}
+                    style={{ animationDelay: `${Math.floor(i / 14) * 30 + (i % 14) * 12}ms` }}
                     onClick={() => {
                       setDdOpen(false)
                       go(`#/c/${c.id}`)
@@ -354,7 +413,8 @@ export function PanelApp({ hash }: { hash: string }) {
         {warnSec > 0 ? (
           <div className="ra-toast" role="status">
             <span>
-              {ui.idle} {warnSec} {ui.sec}
+              {ui.idle}{' '}
+              <span className="ra-toast__n">{warnSec}</span> {ui.sec}
             </span>
             <button
               type="button"

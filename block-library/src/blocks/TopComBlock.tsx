@@ -25,15 +25,18 @@ export type TopComBlockProps = {
   /** тики оси из PPTX (доля 0–1) */
   xTicks?: number[]
   barColor?: string
+  /** знаков после запятой у подписи бара, как numFmt 0.0% / 0.000% */
+  labelDecimals?: number
   width?: number | string
 }
 
-function fmtBarPct(value: number) {
-  return `${(value * 100).toFixed(1)}%`
+function fmtBarPct(value: number, decimals = 1) {
+  return `${(value * 100).toFixed(decimals)}%`
 }
 
-function fmtAxisPct(value: number) {
+function fmtAxisPct(value: number, decimals = 1) {
   const pct = value * 100
+  if (decimals > 1) return `${pct.toFixed(decimals)}%`
   if (Math.abs(pct - Math.round(pct)) < 1e-6) return `${Math.round(pct)}%`
   return `${pct.toFixed(1)}%`
 }
@@ -48,6 +51,7 @@ export function TopComBlock({
   xMax = 0.001,
   xTicks,
   barColor = '#4190CB',
+  labelDecimals = 1,
   width = 606,
 }: TopComBlockProps) {
   const [place1, place2] = placeLabel.split('\n')
@@ -71,18 +75,18 @@ export function TopComBlock({
               const pct = xMax > 0 ? (it.value / xMax) * 100 : 0
               return (
                 <div className="topcom__row" key={i} style={{ ['--chart-i' as string]: i }}>
-                  <div className="topcom__name">{it.name}</div>
+                  <div className="topcom__name"><TextSwap text={it.name} /></div>
                   <div className="topcom__track">
                     <div
                       className="topcom__bar"
                       style={{ width: `${pct}%`, background: barColor }}
-                      title={`${it.name}: ${fmtBarPct(it.value)}`}
+                      title={`${it.name}: ${fmtBarPct(it.value, labelDecimals)}`}
                     />
                     {it.showLabel ? (
                       <NumberPopIn
                         kind="chart"
                         className="topcom__val"
-                        value={fmtBarPct(it.value)}
+                        value={fmtBarPct(it.value, labelDecimals)}
                         delayMs={i * 40}
                       />
                     ) : null}
@@ -93,10 +97,14 @@ export function TopComBlock({
             })}
           </div>
           <div className="topcom__axis">
-            {ticks.map((t) => (
+            {ticks.map((t, i) => (
               <span key={t} style={{ left: `${xMax > 0 ? (t / xMax) * 100 : 0}%` }}>
                 <i />
-                {fmtAxisPct(t)}
+                <NumberPopIn
+                  kind="chart"
+                  value={fmtAxisPct(t, labelDecimals)}
+                  delayMs={i * 28}
+                />
               </span>
             ))}
           </div>

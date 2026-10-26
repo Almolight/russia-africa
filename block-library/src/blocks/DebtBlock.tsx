@@ -150,7 +150,7 @@ export function DebtBlock({
                   ['--chart-i' as string]: i,
                 }}
               >
-                <span>{r.name}</span>
+                <TextSwap text={r.name} />
                 <NumberPopIn kind="chart" value={pct(r.value)} delayMs={i * 40} />
               </div>
             )
@@ -159,7 +159,7 @@ export function DebtBlock({
 
         <div className="debt__legend">
           <i style={{ background: legendColor }} />
-          <span>{legend}</span>
+          <TextSwap text={legend} />
         </div>
 
         {note ? <p className="debt__note"><TextSwap text={note} /></p> : null}

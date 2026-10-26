@@ -1,10 +1,11 @@
-﻿import { Cell, Pie, PieChart } from 'recharts'
+import { Cell, Pie, PieChart } from 'recharts'
 import { ChartNumberSvg } from '../motion/ChartNumber'
 import { NumberPopIn } from '../motion/NumberPopIn'
 import { useChartEnter } from '../motion/useChartEnter'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './TourismBlock.css'
 import { TextSwap } from '../motion/TextSwap'
+import { useBlockScale } from '../panel/blockScale'
 
 export type TourismSlice = {
   name: string
@@ -60,9 +61,10 @@ function SliceLabel({
   value = 0,
   showLabel = true,
 }: SliceLabelProps) {
+  const u = useBlockScale()
   if (!showLabel) return null
   const rad = (-midAngle * Math.PI) / 180
-  const r = outerRadius + 18
+  const r = outerRadius + 18 * u
   const x = cx + r * Math.cos(rad)
   const y = cy + r * Math.sin(rad)
   const cos = Math.cos(rad)
@@ -74,8 +76,8 @@ function SliceLabel({
       value={`${Math.round(value * 100)}%`}
       className="tourism__pct"
       textAnchor={anchor}
-      width={52}
-      height={22}
+      width={52 * u}
+      height={22 * u}
     />
   )
 }
@@ -94,6 +96,7 @@ export function TourismBlock({
   source,
   width = 1260,
 }: TourismBlockProps) {
+  const u = useBlockScale()
   const { ref: chartRef, chartOn, charts, anim } = useChartEnter(
     slices.map((s) => s.value).join('|'),
   )
@@ -109,15 +112,15 @@ export function TourismBlock({
 
         <div className="tourism__chart" ref={chartRef}>
           {chartOn || !charts ? (
-            <PieChart width={300} height={270} style={{ overflow: 'visible' }}>
+            <PieChart width={Math.round(300 * u)} height={Math.round(270 * u)} style={{ overflow: 'visible' }}>
               <Pie
                 data={slices}
                 dataKey="value"
                 nameKey="name"
-                cx={CX}
-                cy={CY}
-                innerRadius={50}
-                outerRadius={OUTER}
+                cx={CX * u}
+                cy={CY * u}
+                innerRadius={50 * u}
+                outerRadius={OUTER * u}
                 startAngle={90}
                 endAngle={-270}
                 stroke="none"
@@ -139,16 +142,16 @@ export function TourismBlock({
         </div>
 
         <div className="tourism__total">
-          <span className="tourism__total-k">{totalLabel}</span>
+          <span className="tourism__total-k"><TextSwap text={totalLabel} /></span>
           <NumberPopIn kind="chart" className="tourism__total-n" value={totalValue} />
-          <span className="tourism__total-u">{totalUnit}</span>
+          <span className="tourism__total-u"><TextSwap text={totalUnit} /></span>
         </div>
 
         <ul className="tourism__legend">
           {slices.map((s, i) => (
             <li key={i}>
               <i style={{ background: s.color }} />
-              {s.name}
+              <TextSwap text={s.name} />
             </li>
           ))}
         </ul>

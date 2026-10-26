@@ -1598,3 +1598,9 @@ export const THEME_KIND_CLASS: Record<ThemeBlockKind, string> = {
   r: 'ra-blk rise',
   l: 'ra-blk line',
 }
+
+/** Путь к растру темы для языка (layout.img хранит *_ru.jpg). */
+export function themeLayoutImg(layout: ThemeLayout, lang: string): string {
+  const code = lang === 'en' || lang === 'fr' ? lang : 'ru'
+  return layout.img.replace(/_ru\.jpg$/i, `_${code}.jpg`)
+}

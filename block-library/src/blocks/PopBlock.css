@@ -1,4 +1,4 @@
-/* Группа pop, 192 dpi (1″ = 192px). Координаты от левого-верхнего угла группы 675×346. */
+/* Группа pop, 192 dpi (1″ = calc(192px * var(--u, 1))). Координаты от левого-верхнего угла группы 675×346. */
 
 .pop-block {
   padding: 0;
@@ -7,7 +7,7 @@
 }
 
 .pop-block .block-shell__meta {
-  margin: 6px 10px 4px;
+  margin: calc(6px * var(--u, 1)) calc(10px * var(--u, 1)) calc(4px * var(--u, 1));
 }
 
 .pop-block .block-shell__body {
@@ -24,8 +24,8 @@
 
 .pop {
   position: relative;
-  width: 675px;
-  height: 346px;
+  width: calc(675px * var(--u, 1));
+  height: calc(346px * var(--u, 1));
   background: #fff;
   color: #000;
   font-family: Arial, Helvetica, sans-serif;
@@ -48,9 +48,9 @@
   left: 0;
   top: 0;
   width: 100%;
-  height: 42px;
-  padding: 6px 0 0 12px;
-  font-size: 24px;
+  height: calc(42px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) 0 0 calc(12px * var(--u, 1));
+  font-size: calc(28px * var(--u, 1));
   font-weight: 700;
   line-height: 0.97;
 }
@@ -58,47 +58,47 @@
 /* pop_subtitle: 6pt bold */
 .pop__sub {
   left: 0;
-  top: 47px;
-  width: 454px;
-  height: 32px;
-  padding: 6px 12px 0;
-  font-size: 16px;
+  top: calc(47px * var(--u, 1));
+  width: calc(454px * var(--u, 1));
+  height: calc(32px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  font-size: calc(17px * var(--u, 1));
   font-weight: 700;
   line-height: 1.05;
 }
 
 /* TextBox «млн чел.» / «лет»: 4pt */
 .pop__unit {
-  top: 81px;
-  height: 23px;
-  padding: 5px 10px 0;
-  font-size: 11px;
+  top: calc(81px * var(--u, 1));
+  height: calc(23px * var(--u, 1));
+  padding: calc(5px * var(--u, 1)) calc(10px * var(--u, 1)) 0;
+  font-size: calc(13px * var(--u, 1));
   font-weight: 400;
   line-height: 1;
 }
 
 .pop__unit--mln {
-  left: 23px;
-  width: 103px;
+  left: calc(23px * var(--u, 1));
+  width: calc(103px * var(--u, 1));
 }
 
 .pop__unit--age {
-  left: 251px;
-  width: 64px;
+  left: calc(251px * var(--u, 1));
+  width: calc(64px * var(--u, 1));
 }
 
 /* pop_chart без легенды: plot ≈ x66 y20 206×176 внутри этого бокса */
 .pop__chart {
   position: absolute;
-  left: 2px;
-  top: 88px;
-  width: 320px;
-  height: 220px;
+  left: calc(2px * var(--u, 1));
+  top: calc(88px * var(--u, 1));
+  width: calc(320px * var(--u, 1));
+  height: calc(220px * var(--u, 1));
   overflow: visible;
 }
 
 .pop__seg-label {
-  font-size: 13px;
+  font-size: calc(15px * var(--u, 1));
   font-weight: 400;
   fill: #fff;
   color: #fff;
@@ -107,17 +107,17 @@
 
 .pop__legend {
   position: absolute;
-  left: 317px;
-  top: 88px;
-  width: 348px;
-  height: 222px;
+  left: calc(317px * var(--u, 1));
+  top: calc(88px * var(--u, 1));
+  width: calc(348px * var(--u, 1));
+  height: calc(222px * var(--u, 1));
   margin: 0;
-  padding: 6px 0;
+  padding: calc(6px * var(--u, 1)) 0;
   list-style: none;
   display: flex;
   flex-direction: column;
   justify-content: space-evenly;
-  font-size: 13px;
+  font-size: calc(15px * var(--u, 1));
   font-weight: 400;
   line-height: 1.15;
   color: #000;
@@ -127,22 +127,22 @@
 .pop__legend li {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: calc(8px * var(--u, 1));
   white-space: nowrap;
 }
 
 .pop__swatch {
   display: block;
-  width: 48px;
-  height: 12px;
+  width: calc(48px * var(--u, 1));
+  height: calc(12px * var(--u, 1));
   flex: none;
 }
 
 .pop__line-key {
   position: relative;
   display: block;
-  width: 48px;
-  height: 12px;
+  width: calc(48px * var(--u, 1));
+  height: calc(12px * var(--u, 1));
   flex: none;
 }
 
@@ -150,8 +150,8 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: 4px;
-  height: 3px;
+  top: calc(4px * var(--u, 1));
+  height: calc(3px * var(--u, 1));
   background: currentColor;
 }
 
@@ -159,9 +159,9 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 7px;
-  height: 7px;
-  margin: -3.5px 0 0 -3.5px;
+  width: calc(7px * var(--u, 1));
+  height: calc(7px * var(--u, 1));
+  margin: calc(-3.5px * var(--u, 1)) 0 0 calc(-3.5px * var(--u, 1));
   border-radius: 50%;
   background: currentColor;
 }
@@ -173,26 +173,26 @@
 }
 
 .pop--narrow .pop__title {
-  height: 36px;
+  height: calc(36px * var(--u, 1));
 }
 
 .pop--narrow .pop__sub {
-  top: 32px;
+  top: calc(32px * var(--u, 1));
   width: 70%;
-  height: 30px;
+  height: calc(30px * var(--u, 1));
 }
 
 .pop--narrow .pop__unit {
-  top: 62px;
+  top: calc(62px * var(--u, 1));
 }
 
 .pop--narrow .pop__unit--mln {
-  left: 8px;
+  left: calc(8px * var(--u, 1));
 }
 
 .pop--narrow .pop__legend {
-  padding: 2px 0 2px 8px;
-  font-size: 13px;
+  padding: calc(2px * var(--u, 1)) 0 calc(2px * var(--u, 1)) calc(8px * var(--u, 1));
+  font-size: calc(15px * var(--u, 1));
 }
 
 .pop--narrow .pop__legend li {
@@ -202,25 +202,25 @@
 
 .pop--narrow .pop__swatch,
 .pop--narrow .pop__line-key {
-  width: 36px;
-  margin-top: 2px;
+  width: calc(36px * var(--u, 1));
+  margin-top: calc(2px * var(--u, 1));
 }
 
 .pop--narrow .pop__source {
   top: auto;
   bottom: 0;
   width: 100%;
-  height: 28px;
+  height: calc(28px * var(--u, 1));
 }
 
 /* pop_source: 5pt italic */
 .pop__source {
   left: 0;
-  top: 317px;
-  width: 675px;
-  height: 29px;
-  padding: 6px 12px 0;
-  font-size: 13px;
+  top: calc(317px * var(--u, 1));
+  width: calc(675px * var(--u, 1));
+  height: calc(29px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  font-size: calc(15px * var(--u, 1));
   font-style: italic;
   font-weight: 400;
   line-height: 1.15;

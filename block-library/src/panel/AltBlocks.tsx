@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef, type CSSProperties } from 'react'
 import { Cell, Pie, PieChart } from 'recharts'
 import './AltBlocks.css'
 import { TextSwap } from '../motion/TextSwap'
@@ -21,6 +22,113 @@ function labelWidthPx(tile: DigitTile, tiles: DigitTile[], canvasW?: number) {
     if (ox > x + 16 && Math.abs(oy - y) < 28) limit = Math.min(limit, ox - x - 6)
   }
   return Math.max(80, limit)
+}
+
+function asPlain(v: unknown): string {
+  if (v == null) return ''
+  if (typeof v === 'string') return v
+  if (typeof v === 'object' && 'ru' in (v as object)) {
+    return String((v as { ru?: string }).ru ?? '')
+  }
+  return String(v)
+}
+
+function noteStr(n: DigitNote) {
+  return asPlain(n.text)
+}
+
+/** Сдвиг легенды вправо от карты (дюймы). */
+const LEGEND_GAP_FROM_MAP_IN = 0.42
+
+function legendNoteX(n: DigitNote, map?: DigitMap) {
+  if (!map) return n.x
+  const mapRight = map.x + map.w
+  // подписи легенды сразу справа от карты
+  if (n.x >= mapRight - 0.05 && n.x < mapRight + 0.55) {
+    return mapRight + LEGEND_GAP_FROM_MAP_IN
+  }
+  return n.x
+}
+
+/** Легенда у карты: образец слева от подписи, по центру первой строки. */
+function legendStyle(leg: DigitLegend, notes: DigitNote[], map?: DigitMap): CSSProperties {
+  const ly = leg.y + (leg.kind === 'dot' ? leg.h / 2 : (leg.strokeW ?? 0.02) / 2)
+  let note: DigitNote | null = null
+  let best = Infinity
+  for (const n of notes) {
+    if ((n.x ?? 0) < 1.2) continue
+    const d = Math.abs(n.y + 0.05 - ly)
+    if (d < best) {
+      best = d
+      note = n
+    }
+  }
+  if (!note || best > 0.35) {
+    if (leg.kind === 'line') {
+      return {
+        left: leg.x * PPI,
+        top: leg.y * PPI,
+        width: leg.w * PPI,
+        height: Math.max(2, (leg.strokeW ?? 0.02) * PPI),
+        background: leg.color,
+      }
+    }
+    return {
+      left: leg.x * PPI,
+      top: leg.y * PPI,
+      width: leg.w * PPI,
+      height: leg.h * PPI,
+      background: leg.color,
+    }
+  }
+  const nx = legendNoteX(note, map)
+  const fontPx = pt(note.sizePt, 5)
+  const lineH = fontPx * 1.15
+  if (leg.kind === 'line') {
+    const h = Math.max(2, (leg.strokeW ?? 0.02) * PPI)
+    const w = Math.max(leg.w * PPI, 12)
+    return {
+      left: nx * PPI - w - 8,
+      top: note.y * PPI + lineH * 0.5 - h / 2,
+      width: w,
+      height: h,
+      background: leg.color,
+    }
+  }
+  const size = Math.max(leg.w, leg.h) * PPI
+  return {
+    left: nx * PPI - size - 8,
+    top: note.y * PPI + lineH * 0.5 - size / 2,
+    width: size,
+    height: size,
+    background: leg.color,
+  }
+}
+
+/**
+ * Центрируем value/rank между низом подписи и верхом года.
+ * Год не двигаем.
+ */
+function tileMetricsShiftIn(tile: DigitTile, tiles: DigitTile[], canvasW?: number) {
+  if (!tile.year) return 0
+  const labelY = tile.labelY ?? tile.y
+  const yearY = tile.yearY ?? tile.y + 0.18
+  const labelText = asPlain(tile.label)
+  const fontPx = pt(tile.labelSizePt, 8)
+  const widthPx = labelWidthPx(tile, tiles, canvasW)
+  const explicitLines = labelText.split('\n').length
+  // оценка переносов по ширине плитки (avg ~0.55em на глиф)
+  const charsPerLine = Math.max(8, Math.floor(widthPx / (fontPx * 0.52)))
+  const wrapLines = Math.ceil(labelText.replace(/\n/g, '').length / charsPerLine)
+  const labelLines = Math.max(explicitLines, wrapLines, 1)
+  const labelH = (fontPx * (0.15 + labelLines * 1.1)) / PPI
+  const numH = Math.max(0.11, (pt(tile.sizePt, 10) * 1.05) / PPI)
+  const bandTop = labelY + labelH + 0.015
+  const bandBot = yearY - 0.015
+  const room = bandBot - bandTop
+  if (room < numH + 0.03) return 0
+  const centered = bandTop + (room - numH) / 2
+  return Math.max(0, centered - tile.y)
 }
 
 type DigitTile = {
@@ -121,111 +229,102 @@ export function DigitBlock({
           }}
         />
       ) : null}
-      {tiles.map((t) => (
-        <div key={`${t.value}-${t.x}-${t.y}`}>
-          {t.label ? (
+      {tiles.map((t) => {
+        const dy = tileMetricsShiftIn(
+          t,
+          tiles,
+          typeof width === 'number' ? width : undefined,
+        )
+        const val = asPlain(t.value)
+        return (
+          <div key={`${val}-${t.x}-${t.y}`}>
+            {t.label ? (
+              <div
+                className="digit__lbl"
+                style={{
+                  left: (t.labelX ?? t.x) * PPI,
+                  top: (t.labelY ?? t.y) * PPI,
+                  width: labelWidthPx(t, tiles, width),
+                  fontSize: pt(t.labelSizePt, 8),
+                }}
+              >
+                <TextSwap text={asPlain(t.label)} />
+              </div>
+            ) : null}
             <div
-              className="digit__lbl"
-              style={{
-                left: (t.labelX ?? t.x) * PPI,
-                top: (t.labelY ?? t.y) * PPI,
-                width: labelWidthPx(t, tiles, width),
-                fontSize: pt(t.labelSizePt, 8),
-              }}
+              className="digit__val"
+              style={{ left: t.x * PPI, top: (t.y + dy) * PPI, fontSize: pt(t.sizePt, 16) }}
             >
-              <TextSwap text={t.label} />
+              {val}
             </div>
-          ) : null}
-          <div
-            className="digit__val"
-            style={{ left: t.x * PPI, top: t.y * PPI, fontSize: pt(t.sizePt, 16) }}
-          >
-            {t.value}
+            {t.rank ? (
+              <div
+                className="digit__rank"
+                style={{
+                  left: (t.rankX ?? t.x + 0.35) * PPI,
+                  top: ((t.rankY ?? t.y) + dy) * PPI,
+                  fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16) : undefined,
+                }}
+              >
+                {t.rank}
+              </div>
+            ) : null}
+            {t.year ? (
+              <div
+                className="digit__year"
+                style={{
+                  left: (t.yearX ?? t.x) * PPI,
+                  top: (t.yearY ?? t.y + 0.18) * PPI,
+                }}
+              >
+                {t.year}
+              </div>
+            ) : null}
+            {t.benchmark ? (
+              <div
+                className="digit__bench"
+                style={{
+                  left: (t.benchX ?? t.x + 0.55) * PPI,
+                  top: ((t.benchY ?? t.y) + dy) * PPI,
+                  fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16) : undefined,
+                }}
+              >
+                {t.benchmark}
+              </div>
+            ) : null}
+            {t.benchmarkLabel ? (
+              <div
+                className="digit__bench-lbl"
+                style={{
+                  left: (t.benchLabelX ?? t.x + 0.55) * PPI,
+                  top: (t.benchLabelY ?? t.y + 0.18) * PPI,
+                }}
+              >
+                <TextSwap text={asPlain(t.benchmarkLabel)} />
+              </div>
+            ) : null}
           </div>
-          {t.rank ? (
-            <div
-              className="digit__rank"
-              style={{
-                left: (t.rankX ?? t.x + 0.35) * PPI,
-                top: (t.rankY ?? t.y) * PPI,
-                fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16) : undefined,
-              }}
-            >
-              {t.rank}
-            </div>
-          ) : null}
-          {t.year ? (
-            <div
-              className="digit__year"
-              style={{ left: (t.yearX ?? t.x) * PPI, top: (t.yearY ?? t.y + 0.18) * PPI }}
-            >
-              {t.year}
-            </div>
-          ) : null}
-          {t.benchmark ? (
-            <div
-              className="digit__bench"
-              style={{
-                left: (t.benchX ?? t.x + 0.55) * PPI,
-                top: (t.benchY ?? t.y) * PPI,
-                fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16) : undefined,
-              }}
-            >
-              {t.benchmark}
-            </div>
-          ) : null}
-          {t.benchmarkLabel ? (
-            <div
-              className="digit__bench-lbl"
-              style={{
-                left: (t.benchLabelX ?? t.x + 0.55) * PPI,
-                top: (t.benchLabelY ?? t.y + 0.18) * PPI,
-              }}
-            >
-              <TextSwap text={t.benchmarkLabel} />
-            </div>
-          ) : null}
-        </div>
-      ))}
+        )
+      })}
       {legends.map((leg, i) =>
         leg.kind === 'line' ? (
-          <i
-            key={`leg-${i}`}
-            className="digit__leg-line"
-            style={{
-              left: leg.x * PPI,
-              top: leg.y * PPI,
-              width: leg.w * PPI,
-              height: Math.max(2, (leg.strokeW ?? 0.02) * PPI),
-              background: leg.color,
-            }}
-          />
+          <i key={`leg-${i}`} className="digit__leg-line" style={legendStyle(leg, notes, map)} />
         ) : (
-          <i
-            key={`leg-${i}`}
-            className="digit__leg-dot"
-            style={{
-              left: leg.x * PPI,
-              top: leg.y * PPI,
-              width: leg.w * PPI,
-              height: leg.h * PPI,
-              background: leg.color,
-            }}
-          />
+          <i key={`leg-${i}`} className="digit__leg-dot" style={legendStyle(leg, notes, map)} />
         ),
       )}
       {notes.map((n) => (
         <div
-          key={`${n.x}-${n.y}-${n.text.slice(0, 12)}`}
+          key={`${n.x}-${n.y}-${noteStr(n).slice(0, 12)}`}
           className="digit__note"
           style={{
-            left: n.x * PPI,
+            left: legendNoteX(n, map) * PPI,
             top: n.y * PPI,
             width: n.w ? n.w * PPI : undefined,
             fontSize: pt(n.sizePt, 8),
           }}
         >
-          <TextSwap text={n.text} />
+          <TextSwap text={noteStr(n)} />
         </div>
       ))}
       {source ? (
@@ -261,41 +360,58 @@ export type FoodAltProps = {
 }
 
 export function FoodAltBlock({ title, comment, source, charts, width, height }: FoodAltProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el || !height) return
+    el.style.transform = 'none'
+    el.style.width = `${width ?? el.clientWidth}px`
+    const need = el.scrollHeight
+    if (need > height + 1) {
+      const s = height / need
+      el.style.transform = `scale(${s})`
+      el.style.transformOrigin = 'top left'
+      el.style.width = `${(width ?? el.clientWidth) / s}px`
+    }
+  }, [title, comment, source, charts, width, height])
+  const tight = (height ?? 300) < 280
+  const pieW = tight ? 112 : 148
+  const pieH = tight ? 72 : 108
   return (
-    <div className="food-alt" style={{ width, height }}>
+    <div className="food-alt" ref={ref} style={{ width, height }}>
       {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
       {comment ? <p className="food-alt__comment"><TextSwap text={comment} /></p> : null}
       <div className="food-alt__charts">
-        {charts.map((chart) => {
+        {charts.map((chart, ci) => {
           const sum = chart.slices.reduce((acc, s) => acc + s.value, 0)
           return (
-            <section key={chart.title} className="food-alt__chart">
-              <h4>{chart.title}</h4>
-              <PieChart width={148} height={108}>
+            <section key={ci} className="food-alt__chart">
+              <h4><TextSwap text={chart.title} /></h4>
+              <PieChart width={pieW} height={pieH}>
                 <Pie
                   data={chart.slices}
                   dataKey="value"
                   nameKey="name"
-                  cx={74}
-                  cy={52}
-                  innerRadius={26}
-                  outerRadius={44}
+                  cx={pieW / 2}
+                  cy={pieH / 2}
+                  innerRadius={tight ? 16 : 26}
+                  outerRadius={tight ? 30 : 44}
                   startAngle={90}
                   endAngle={-270}
                   stroke="#fff"
                   strokeWidth={1}
                   isAnimationActive={false}
                 >
-                  {chart.slices.map((s) => (
-                    <Cell key={s.name} fill={s.color} stroke="#fff" />
+                  {chart.slices.map((s, i) => (
+                    <Cell key={i} fill={s.color} stroke="#fff" />
                   ))}
                 </Pie>
               </PieChart>
               <ul>
-                {chart.slices.map((s) => (
-                  <li key={s.name}>
+                {chart.slices.map((s, i) => (
+                  <li key={i}>
                     <i style={{ background: s.color }} />
-                    <span>{s.name}</span>
+                    <TextSwap text={s.name} />
                     <b>{pctOf(s.value, sum)}</b>
                   </li>
                 ))}
@@ -342,9 +458,9 @@ export function AgroAltBlock({
       {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
       {info ? <p className="alt__info"><TextSwap text={info} /></p> : null}
       <ul className="agro-alt__rows">
-        {items.map((it) => (
-          <li key={it.name}>
-            <span className="agro-alt__name">{it.name}</span>
+        {items.map((it, i) => (
+          <li key={i}>
+            <span className="agro-alt__name"><TextSwap text={it.name} /></span>
             <span className="agro-alt__track">
               <i style={{ width: `${Math.min(100, (it.value / max) * 100)}%`, background: barColor }} />
             </span>
@@ -365,7 +481,27 @@ export type RailsAltProps = {
   height?: number
 }
 
-export function RailsAltBlock({ title, lead, body, width, height }: RailsAltProps) {
+export function RailsAltBlock({
+  title,
+  lead,
+  body,
+  nativeW,
+  nativeH,
+  pieces,
+  width = 0,
+  height = 0,
+}: RailsAltProps & { nativeW?: number; nativeH?: number; pieces?: FracBox[] }) {
+  if (pieces?.length) {
+    return (
+      <div className="rails-alt rails-alt--abs" style={{ width, height }}>
+        {pieces.map((box, i) => (
+          <p key={i} style={fracStyle(box, width, height, nativeW, nativeH)}>
+            <TextSwap text={box.text ?? ''} />
+          </p>
+        ))}
+      </div>
+    )
+  }
   return (
     <div className="rails-alt" style={{ width, height }}>
       {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
@@ -383,6 +519,9 @@ export type TopComAltProps = {
   placeLabel?: string
   text?: string
   source?: string
+  nativeW?: number
+  nativeH?: number
+  pieces?: FracBox[]
   width?: number
   height?: number
 }
@@ -395,9 +534,32 @@ export function TopComAltBlock({
   placeLabel,
   text,
   source,
-  width,
-  height,
+  nativeW,
+  nativeH,
+  pieces,
+  width = 0,
+  height = 0,
 }: TopComAltProps) {
+  if (pieces?.length) {
+    return (
+      <div className="topcom-alt topcom-alt--abs" style={{ width, height }}>
+        {pieces.map((box, i) => {
+          const strong = box.role === 'share' || box.role === 'rank' || box.role === 'title'
+          return (
+            <p
+              key={i}
+              style={{
+                ...fracStyle({ ...box, bold: box.bold || strong }, width, height, nativeW, nativeH),
+                color: box.role === 'share' ? '#112c3f' : box.role === 'rank' ? '#9a4937' : undefined,
+              }}
+            >
+              <TextSwap text={box.text ?? ''} />
+            </p>
+          )
+        })}
+      </div>
+    )
+  }
   return (
     <div className="topcom-alt" style={{ width, height }}>
       {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
@@ -417,22 +579,154 @@ export function TopComAltBlock({
   )
 }
 
+type FracBox = {
+  text?: string
+  x: number
+  y: number
+  w: number
+  h: number
+  sizePt?: number
+  bold?: boolean
+  role?: string
+}
+
+type EconCell = {
+  text?: string
+  fill?: string
+  color?: string
+  x: number
+  y: number
+  w: number
+  h: number
+  sizePt?: number
+}
+
+function fracFont(box: { sizePt?: number }, width: number, height: number, nativeW?: number, nativeH?: number) {
+  if (!box.sizePt || !nativeW || !nativeH) return 13
+  const scale = Math.min(width / (nativeW * PPI), height / (nativeH * PPI))
+  return box.sizePt * (PPI / 72) * scale
+}
+
+function fracStyle(
+  box: FracBox,
+  width: number,
+  height: number,
+  nativeW?: number,
+  nativeH?: number,
+): CSSProperties {
+  return {
+    position: 'absolute',
+    left: `${box.x * 100}%`,
+    top: `${box.y * 100}%`,
+    width: `${box.w * 100}%`,
+    height: `${box.h * 100}%`,
+    margin: 0,
+    fontSize: fracFont(box, width, height, nativeW, nativeH),
+    lineHeight: 1.05,
+    fontWeight: box.bold ? 700 : 400,
+    overflow: 'hidden',
+    whiteSpace: 'pre-line',
+  }
+}
+
 export type StrEconProps = {
   title?: string
   subtitle?: string
   sector?: string
   source?: string
+  nativeW?: number
+  nativeH?: number
+  titleBox?: FracBox
+  subtitleBox?: FracBox
+  sectorBox?: FracBox
+  sourceBox?: FracBox
+  cells?: EconCell[]
   width?: number
   height?: number
 }
 
-export function StrEconBlock({ title, subtitle, sector, source, width, height }: StrEconProps) {
+export function StrEconBlock({
+  title,
+  subtitle,
+  sector,
+  source,
+  nativeW,
+  nativeH,
+  titleBox,
+  subtitleBox,
+  sectorBox,
+  sourceBox,
+  cells,
+  width = 0,
+  height = 0,
+}: StrEconProps) {
+  const laidOut = Boolean(titleBox || subtitleBox || cells?.length)
+  if (!laidOut) {
+    return (
+      <div className="str-econ" style={{ width, height }}>
+        {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
+        {subtitle ? <p className="alt__info"><TextSwap text={subtitle} /></p> : null}
+        {sector ? <p className="str-econ__sector"><TextSwap text={sector} /></p> : null}
+        {source ? <footer className="alt__source"><TextSwap text={source} /></footer> : null}
+      </div>
+    )
+  }
+  const texts = [titleBox, subtitleBox, sectorBox, sourceBox].filter((b): b is FracBox => Boolean(b?.text))
   return (
-    <div className="str-econ" style={{ width, height }}>
-      {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
-      {subtitle ? <p className="alt__info"><TextSwap text={subtitle} /></p> : null}
-      {sector ? <p className="str-econ__sector"><TextSwap text={sector} /></p> : null}
-      {source ? <footer className="alt__source"><TextSwap text={source} /></footer> : null}
+    <div className="str-econ str-econ--abs" style={{ width, height }}>
+      {(cells ?? []).map((cell, i) => (
+        <div
+          key={i}
+          className="treemap-cell"
+          style={{
+            position: 'absolute',
+            left: `${cell.x * 100}%`,
+            top: `${cell.y * 100}%`,
+            width: `${cell.w * 100}%`,
+            height: `${cell.h * 100}%`,
+            background: cell.fill ?? '#112C3F',
+            color: cell.color ?? '#fff',
+            fontSize: fracFont(cell, width, height, nativeW, nativeH),
+            padding: '1px 2px',
+            zIndex: 1,
+          }}
+        >
+          <TextSwap text={cell.text ?? ''} />
+        </div>
+      ))}
+      {texts.map((box, i) => (
+        <p key={i} className="str-econ__abs" style={{ ...fracStyle(box, width, height, nativeW, nativeH), zIndex: 2 }}>
+          <TextSwap text={box.text ?? ''} />
+        </p>
+      ))}
+    </div>
+  )
+}
+
+export type PortsAltProps = {
+  title?: string
+  subtitle?: string
+  nativeW?: number
+  nativeH?: number
+  pieces?: FracBox[]
+  width?: number
+  height?: number
+}
+
+export function PortsAltBlock({
+  nativeW,
+  nativeH,
+  pieces,
+  width = 0,
+  height = 0,
+}: PortsAltProps) {
+  return (
+    <div className="ports-alt" style={{ width, height }}>
+      {(pieces ?? []).map((box, i) => (
+        <p key={i} className={`ports-alt__${box.role ?? 'text'}`} style={fracStyle(box, width, height, nativeW, nativeH)}>
+          <TextSwap text={box.text ?? ''} />
+        </p>
+      ))}
     </div>
   )
 }
@@ -455,7 +749,7 @@ export function TreemapCell({
       className="treemap-cell"
       style={{ width, height, background: fill ?? '#112C3F', color: color ?? '#fff' }}
     >
-      {text}
+      <TextSwap text={text ?? ''} />
     </div>
   )
 }

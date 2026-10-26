@@ -8,8 +8,8 @@ export function readMs(raw: string, fallback: number) {
 function riseTokens() {
   const root = getComputedStyle(document.documentElement)
   return {
-    riseDur: readMs(root.getPropertyValue('--block-rise-dur'), 420),
-    riseStagger: readMs(root.getPropertyValue('--block-rise-stagger'), 55),
+    riseDur: readMs(root.getPropertyValue('--block-rise-dur'), 480),
+    riseStagger: readMs(root.getPropertyValue('--block-rise-stagger'), 70),
   }
 }
 
@@ -49,6 +49,12 @@ export function stageRiseDoneMs(el: HTMLElement | null): number {
     if (i > maxI) maxI = i
   })
   return maxI * riseStagger + riseDur
+}
+
+/** Старт графиков: ближе к концу rise (~220ms раньше полного done). */
+export function chartEnterOffsetMs(el: HTMLElement | null): number {
+  const done = stageRiseDoneMs(el)
+  return Math.max(280, done - 220)
 }
 
 export function chartGrowMs(): number {

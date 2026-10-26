@@ -13,24 +13,25 @@
 
 .alt__title {
   margin: 0;
-  font-size: 24px;
+  font-size: calc(24px * var(--u, 1));
   font-weight: 700;
   line-height: 1.05;
   color: #000;
 }
 
 .alt__info {
-  margin: 4px 0 8px;
-  font-size: 16px;
+  margin: calc(4px * var(--u, 1)) 0 calc(8px * var(--u, 1));
+  font-size: calc(16px * var(--u, 1));
   line-height: 1.15;
   white-space: pre-line;
 }
 
 .alt__source {
-  margin-top: 6px;
-  font-size: 13px;
+  margin-top: calc(6px * var(--u, 1));
+  font-size: calc(13px * var(--u, 1));
   font-style: italic;
   line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .digit__title {
@@ -61,7 +62,7 @@
 
 .digit__lbl {
   position: absolute;
-  width: 220px;
+  width: calc(220px * var(--u, 1));
   line-height: 1.05;
   white-space: pre-line;
 }
@@ -69,7 +70,7 @@
 .digit__rank,
 .digit__bench {
   position: absolute;
-  font-size: 22px;
+  font-size: calc(22px * var(--u, 1));
   font-weight: 700;
   color: #9a4937;
   line-height: 1;
@@ -78,14 +79,14 @@
 .digit__year,
 .digit__bench-lbl {
   position: absolute;
-  font-size: 11px;
+  font-size: calc(11px * var(--u, 1));
   line-height: 1.1;
   white-space: pre-line;
 }
 
 .digit__bench-lbl {
   color: #9a4937;
-  max-width: 110px;
+  max-width: calc(110px * var(--u, 1));
 }
 
 .digit__bench-lbl {
@@ -94,7 +95,7 @@
 
 .digit__note {
   position: absolute;
-  font-size: 13px;
+  font-size: calc(13px * var(--u, 1));
   line-height: 1.1;
   white-space: pre-line;
 }
@@ -115,20 +116,24 @@
   left: 0;
   bottom: 0;
   margin: 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--u, 1));
   font-style: italic;
 }
 
 .food-alt {
   display: flex;
   flex-direction: column;
-  padding: 0 2px;
+  padding: 0 calc(2px * var(--u, 1));
   overflow: hidden;
 }
 
+.food-alt > * {
+  flex-shrink: 0;
+}
+
 .food-alt__comment {
-  margin: 2px 0 4px;
-  font-size: 16px;
+  margin: calc(2px * var(--u, 1)) 0 calc(4px * var(--u, 1));
+  font-size: calc(16px * var(--u, 1));
   font-weight: 700;
   line-height: 1.15;
   white-space: pre-line;
@@ -137,7 +142,7 @@
 .food-alt__charts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
+  gap: calc(8px * var(--u, 1));
   min-height: 0;
 }
 
@@ -147,7 +152,7 @@
 
 .food-alt__chart h4 {
   margin: 0;
-  font-size: 11px;
+  font-size: calc(11px * var(--u, 1));
   font-weight: 700;
   line-height: 1.1;
 }
@@ -160,22 +165,22 @@
 
 .food-alt__chart li {
   display: grid;
-  grid-template-columns: 10px minmax(0, 1fr) auto;
-  gap: 4px;
+  grid-template-columns: calc(10px * var(--u, 1)) minmax(0, 1fr) auto;
+  gap: calc(4px * var(--u, 1));
   align-items: start;
-  font-size: 10px;
+  font-size: calc(10px * var(--u, 1));
   line-height: 1.1;
   margin-bottom: 1px;
 }
 
 .food-alt__chart i {
-  width: 10px;
-  height: 10px;
-  margin-top: 2px;
+  width: calc(10px * var(--u, 1));
+  height: calc(10px * var(--u, 1));
+  margin-top: calc(2px * var(--u, 1));
 }
 
 .alt-pie-lbl {
-  font-size: 12px;
+  font-size: calc(12px * var(--u, 1));
   font-family: Arial, Helvetica, sans-serif;
   fill: #111;
 }
@@ -186,19 +191,19 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: calc(6px * var(--u, 1));
 }
 
 .agro-alt__rows li {
   display: grid;
-  grid-template-columns: 108px minmax(0, 1fr) 64px;
-  gap: 6px;
+  grid-template-columns: calc(108px * var(--u, 1)) minmax(0, 1fr) calc(64px * var(--u, 1));
+  gap: calc(6px * var(--u, 1));
   align-items: center;
 }
 
 .agro-alt__name,
 .agro-alt__val {
-  font-size: 13px;
+  font-size: calc(13px * var(--u, 1));
   line-height: 1.1;
 }
 
@@ -209,7 +214,7 @@
 
 .agro-alt__track {
   display: block;
-  height: 16px;
+  height: calc(16px * var(--u, 1));
   background: #f2f2f2;
 }
 
@@ -221,8 +226,8 @@
 .rails-alt__lead,
 .rails-alt__body,
 .topcom-alt__text {
-  margin: 8px 0 0;
-  font-size: 16px;
+  margin: calc(8px * var(--u, 1)) 0 0;
+  font-size: calc(16px * var(--u, 1));
   line-height: 1.25;
   white-space: pre-line;
 }
@@ -234,12 +239,12 @@
 .topcom-alt__kpi {
   display: flex;
   align-items: flex-end;
-  gap: 16px;
-  margin-top: 8px;
+  gap: calc(16px * var(--u, 1));
+  margin-top: calc(8px * var(--u, 1));
 }
 
 .topcom-alt__share {
-  font-size: 40px;
+  font-size: calc(40px * var(--u, 1));
   font-weight: 700;
   line-height: 0.9;
   color: #112c3f;
@@ -247,23 +252,39 @@
 
 .topcom-alt__rank b {
   display: block;
-  font-size: 28px;
+  font-size: calc(28px * var(--u, 1));
   color: #9a4937;
   line-height: 1;
 }
 
 .topcom-alt__rank span {
   display: block;
-  margin-top: 2px;
-  font-size: 13px;
+  margin-top: calc(2px * var(--u, 1));
+  font-size: calc(13px * var(--u, 1));
   white-space: pre-line;
   color: #9a4937;
 }
 
 .str-econ__sector {
-  margin: 8px 0 0;
-  font-size: 16px;
+  margin: calc(8px * var(--u, 1)) 0 0;
+  font-size: calc(16px * var(--u, 1));
   font-weight: 700;
+}
+
+.str-econ--abs,
+.ports-alt,
+.rails-alt--abs,
+.topcom-alt--abs {
+  position: relative;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.str-econ__abs,
+.ports-alt p {
+  box-sizing: border-box;
 }
 
 .treemap-cell {
@@ -272,9 +293,9 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 4px;
+  padding: calc(4px * var(--u, 1));
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--u, 1));
   font-weight: 700;
   line-height: 1.1;
   white-space: pre-line;

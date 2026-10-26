@@ -1,4 +1,4 @@
-﻿import {
+import {
   Bar,
   ComposedChart,
   LabelList,
@@ -6,11 +6,13 @@
   XAxis,
   YAxis,
 } from 'recharts'
+import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { ChartNumberSvg } from '../motion/ChartNumber'
 import { useChartEnter } from '../motion/useChartEnter'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './PopBlock.css'
 import { TextSwap } from '../motion/TextSwap'
+import { useBlockScale } from '../panel/blockScale'
 
 export type PopSeriesKey = 'under15' | 'mid' | 'over60'
 
@@ -20,6 +22,8 @@ export type PopSeries = {
   color: string
   /** false — в XML у серии dLbls/delete (60+ на Бурунди) */
   showLabel: boolean
+  /** знаков после запятой, numFmt #,##0 / #,##0.0 на значении в млн */
+  decimals?: number
 }
 
 export type PopYear = {
@@ -61,10 +65,15 @@ function px(v: unknown) {
   return Number.isFinite(n) ? n : 0
 }
 
-const AXIS_TICK = {
-  fontSize: 13,
-  fill: '#000',
-  fontFamily: 'Arial, Helvetica, sans-serif',
+function axisTick(u: number, textAnchor: 'start' | 'middle' | 'end' = 'middle') {
+  return makeAxisTickPop({
+    fontSize: 15 * u,
+    fill: '#000',
+    textAnchor,
+    height: Math.round(20 * u),
+    dx: textAnchor === 'end' ? -2 : textAnchor === 'start' ? 2 : 0,
+    dy: textAnchor === 'middle' ? 8 : 0,
+  })
 }
 
 function SegLabel({
@@ -73,24 +82,27 @@ function SegLabel({
   width,
   height,
   value,
+  decimals = 0,
 }: {
   x?: unknown
   y?: unknown
   width?: unknown
   height?: unknown
   value?: unknown
+  decimals?: number
 }) {
   const h = px(height)
-  const n = Math.round(Number(value))
-  if (!Number.isFinite(n) || n <= 0 || h < 12) return <g />
+  const raw = Number(value)
+  const text = decimals > 0 ? raw.toFixed(decimals) : String(Math.round(raw))
+  if (!Number.isFinite(raw) || Number(text) <= 0 || h < 2) return <g />
   return (
     <ChartNumberSvg
       x={px(x) + px(width) / 2}
       y={px(y) + h / 2}
-      value={String(n)}
+      value={text}
       className="pop__seg-label"
-      width={36}
-      height={Math.min(h, 20)}
+      width={decimals > 0 ? 42 : 36}
+      height={Math.max(12, Math.min(h, 20))}
     />
   )
 }
@@ -123,15 +135,16 @@ export function PopBlock({
   const legend = [...series].reverse()
   /** На слайде линия всегда чёрная (в XML часто светлый цвет серии). */
   const lineColor = '#000000'
-  const { ref: chartRef, chartOn, charts, anim } = useChartEnter(years.map((y) => y.year).join('|'))
+  const { ref: chartRef, seriesHide, anim } = useChartEnter(years.map((y) => y.year).join('|'))
+  const u = useBlockScale()
   const narrow = variant === 'narrow'
-  const canvasW = typeof width === 'number' ? width : 675
-  const canvasH = typeof height === 'number' ? height : 346
-  const chartTop = 68
-  const sourceH = 28
-  const chartH = Math.max(140, canvasH - chartTop - sourceH)
-  const legendW = narrow ? Math.round(canvasW * 0.385) : 348
-  const chartW = narrow ? canvasW - legendW : 320
+  const canvasW = typeof width === 'number' ? width : Math.round(675 * u)
+  const canvasH = typeof height === 'number' ? height : Math.round(346 * u)
+  const chartTop = Math.round(68 * u)
+  const sourceH = Math.round(28 * u)
+  const chartH = Math.max(Math.round(140 * u), canvasH - chartTop - sourceH)
+  const legendW = narrow ? Math.round(canvasW * 0.385) : Math.round(348 * u)
+  const chartW = narrow ? canvasW - legendW : Math.round(320 * u)
 
   return (
     <BlockShell
@@ -145,7 +158,7 @@ export function PopBlock({
         <h3 className="pop__title"><TextSwap text={title} /></h3>
         <p className="pop__sub"><TextSwap text={subtitle} /></p>
         <p className="pop__unit pop__unit--mln">{yUnit}</p>
-        <p className="pop__unit pop__unit--age" style={narrow ? { left: chartW - 70 } : undefined}>
+        <p className="pop__unit pop__unit--age" style={narrow ? { left: chartW - 70 * u } : undefined}>
           {ageUnit}
         </p>
 
@@ -155,17 +168,17 @@ export function PopBlock({
           style={narrow ? { left: 0, top: chartTop, width: chartW, height: chartH } : undefined}
         >
           <ComposedChart
-            width={narrow ? chartW : 320}
-            height={narrow ? chartH : 220}
+            width={chartW}
+            height={narrow ? chartH : Math.round(220 * u)}
             data={data}
-            margin={{ top: 20, right: 2, bottom: 2, left: 16 }}
+            margin={{ top: 20 * u, right: 2, bottom: 2, left: 16 * u }}
             barCategoryGap="14%"
             barGap={0}
           >
             <XAxis
               dataKey="year"
-              height={22}
-              tick={AXIS_TICK}
+              height={Math.round(22 * u)}
+              tick={axisTick(u, 'middle')}
               axisLine={{ stroke: '#000', strokeWidth: 1 }}
               tickLine={false}
               tickMargin={2}
@@ -173,11 +186,11 @@ export function PopBlock({
             />
             <YAxis
               yAxisId="mln"
-              width={50}
+              width={Math.round(50 * u)}
               domain={[0, yMax]}
               ticks={yTicks}
               interval={0}
-              tick={AXIS_TICK}
+              tick={axisTick(u, 'end')}
               axisLine={{ stroke: '#000', strokeWidth: 1 }}
               tickLine={{ stroke: '#000', strokeWidth: 1 }}
               tickMargin={2}
@@ -185,42 +198,42 @@ export function PopBlock({
             <YAxis
               yAxisId="age"
               orientation="right"
-              width={46}
+              width={Math.round(46 * u)}
               domain={[0, ageMax]}
               ticks={ageTicks}
               interval={0}
-              tick={AXIS_TICK}
+              tick={axisTick(u, 'start')}
               axisLine={{ stroke: '#000', strokeWidth: 1 }}
               tickLine={{ stroke: '#000', strokeWidth: 1 }}
               tickMargin={2}
             />
-            {chartOn || !charts ? (
-              <>
-                {series.map((s) => (
-                  <Bar
-                    key={s.key}
-                    yAxisId="mln"
-                    dataKey={s.key}
-                    stackId="age"
-                    fill={s.color}
-                    maxBarSize={narrow ? 64 : 78}
-                    {...anim}
-                  >
-                    {s.showLabel ? <LabelList dataKey={s.key} content={SegLabel} /> : null}
-                  </Bar>
-                ))}
-                <Line
-                  yAxisId="age"
-                  dataKey="medianAge"
-                  stroke={lineColor}
-                  strokeWidth={3}
-                  dot={{ r: 3.2, fill: lineColor, stroke: lineColor }}
-                  activeDot={false}
-                  {...anim}
-                  legendType="none"
-                />
-              </>
-            ) : null}
+            {series.map((s) => (
+              <Bar
+                key={s.key}
+                yAxisId="mln"
+                dataKey={s.key}
+                stackId="age"
+                fill={s.color}
+                maxBarSize={narrow ? 64 : 78}
+                hide={seriesHide}
+                {...anim}
+              >
+                {!seriesHide && s.showLabel ? (
+                  <LabelList dataKey={s.key} content={(p) => <SegLabel {...p} decimals={s.decimals ?? 0} />} />
+                ) : null}
+              </Bar>
+            ))}
+            <Line
+              yAxisId="age"
+              dataKey="medianAge"
+              stroke={lineColor}
+              strokeWidth={3}
+              dot={{ r: 3.2, fill: lineColor, stroke: lineColor }}
+              activeDot={false}
+              hide={seriesHide}
+              {...anim}
+              legendType="none"
+            />
           </ComposedChart>
         </div>
 
@@ -235,7 +248,7 @@ export function PopBlock({
           {legend.map((s) => (
             <li key={s.key}>
               <i className="pop__swatch" style={{ background: s.color }} />
-              {s.name}
+              <TextSwap text={s.name} />
             </li>
           ))}
           <li>
@@ -243,7 +256,7 @@ export function PopBlock({
               <i />
               <b />
             </span>
-            {medianName}
+            <TextSwap text={medianName} />
           </li>
         </ul>
 

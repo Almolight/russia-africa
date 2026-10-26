@@ -1,6 +1,6 @@
 /*
   Кегль по HTML (pdf2htmlEX) и PPTX, шкала 9∶6∶5 pt.
-  В галерее 2× (192 dpi): 9pt→24px, 6pt→16px, 5pt→13px.
+  В галерее 2× (192 dpi): 9pt→calc(24px * var(--u, 1)), 6pt→calc(16px * var(--u, 1)), 5pt→calc(13px * var(--u, 1)).
 */
 .food-block {
   padding: 0;
@@ -9,7 +9,7 @@
 }
 
 .food-block .block-shell__meta {
-  margin: 6px 10px 4px;
+  margin: calc(6px * var(--u, 1)) calc(10px * var(--u, 1)) calc(4px * var(--u, 1));
 }
 
 .food-block .block-shell__body {
@@ -20,15 +20,15 @@
 /* PPTX: comment 0.866″×1.346″ → 166×258; sources y совпадает с water */
 .food-root {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 166px;
-  grid-template-rows: 42px minmax(0, 1fr);
-  column-gap: 8px;
+  grid-template-columns: minmax(0, 1fr) calc(166px * var(--u, 1));
+  grid-template-rows: calc(42px * var(--u, 1)) minmax(0, 1fr);
+  column-gap: calc(8px * var(--u, 1));
   align-items: stretch;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
   min-height: 0;
-  padding: 0 0 0 4px;
+  padding: 0 0 0 calc(4px * var(--u, 1));
   background: #fff;
 }
 
@@ -37,19 +37,19 @@
   height: 100%;
 }
 
-/* «Продовольствие и вода» — как pop/edu/health: 9pt bold → 24px */
+/* «Продовольствие и вода» — как pop/edu/health: 9pt bold → calc(24px * var(--u, 1)) */
 .food__section-title {
   grid-column: 1;
   grid-row: 1;
   margin: 0;
-  height: 42px;
-  padding: 6px 0 0;
+  height: calc(42px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) 0 0;
   box-sizing: border-box;
   border: none;
   border-bottom: none;
   text-decoration: none;
   box-shadow: none;
-  font-size: 24px;
+  font-size: calc(28px * var(--u, 1));
   font-weight: 700;
   color: #000;
   line-height: 1.05;
@@ -73,7 +73,7 @@
 /* HTML fs4 / PPTX 6pt */
 .food__headline {
   margin: 0;
-  font-size: 16px;
+  font-size: calc(17px * var(--u, 1));
   font-weight: 700;
   color: #111;
   line-height: 0.97;
@@ -82,8 +82,8 @@
 
 /* HTML fs3 / PPTX 5pt */
 .food__info {
-  margin: 4px 0 6px;
-  font-size: 13px;
+  margin: calc(4px * var(--u, 1)) 0 calc(6px * var(--u, 1));
+  font-size: calc(15px * var(--u, 1));
   font-weight: 400;
   color: #111;
   line-height: 1.1;
@@ -94,21 +94,21 @@
 .food__chart-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 4px 8px;
+  gap: calc(4px * var(--u, 1)) calc(8px * var(--u, 1));
   flex: 1;
   min-height: 0;
   align-items: center;
 }
 
 .food__chart {
-  min-height: 210px;
+  min-height: calc(210px * var(--u, 1));
   height: 100%;
   width: 100%;
   overflow: visible;
 }
 
 .food__bar-label {
-  font-size: 13px;
+  font-size: calc(15px * var(--u, 1));
   font-weight: 700;
   fill: #111;
   color: #111;
@@ -116,14 +116,18 @@
   white-space: nowrap;
 }
 
+.food__bar-label--light {
+  color: #fff;
+}
+
 .food__legend {
   list-style: none;
-  margin: 0 0 18px;
+  margin: 0 0 calc(18px * var(--u, 1));
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  font-size: 13px;
+  gap: calc(5px * var(--u, 1));
+  font-size: calc(15px * var(--u, 1));
   color: #111;
   justify-content: center;
   font-family: Arial, Helvetica, sans-serif;
@@ -132,9 +136,9 @@
 
 .food__legend i {
   display: inline-block;
-  width: 10px;
-  height: 10px;
-  margin-right: 6px;
+  width: calc(10px * var(--u, 1));
+  height: calc(10px * var(--u, 1));
+  margin-right: calc(6px * var(--u, 1));
   vertical-align: -1px;
   box-sizing: border-box;
 }
@@ -142,8 +146,8 @@
 .food__source {
   margin-top: auto;
   flex: none;
-  padding-top: 4px;
-  font-size: 13px;
+  padding-top: calc(4px * var(--u, 1));
+  font-size: calc(15px * var(--u, 1));
   font-style: italic;
   color: #111;
   font-family: Arial, Helvetica, sans-serif;
@@ -155,18 +159,18 @@
   grid-row: 2;
   justify-self: stretch;
   align-self: start;
-  /* title row 42px + 19px ≈ comment y 1.448″ на слайде */
-  margin-top: 19px;
-  width: calc(166px * var(--comment-k, 1));
-  height: calc(258px * var(--comment-k, 1));
+  /* title row calc(42px * var(--u, 1)) + calc(19px * var(--u, 1)) ≈ comment y 1.448″ на слайде */
+  margin-top: calc(19px * var(--u, 1));
+  width: calc(calc(166px * var(--u, 1)) * var(--comment-k, 1));
+  height: calc(calc(258px * var(--u, 1)) * var(--comment-k, 1));
   box-sizing: border-box;
   white-space: pre-line;
   background: #d9e9f5;
   color: #111;
-  font-size: 13px;
+  font-size: calc(14px * var(--u, 1));
   font-weight: 400;
-  line-height: 1.1;
-  padding: 10px 11px;
+  line-height: 1.15;
+  padding: calc(10px * var(--u, 1)) calc(11px * var(--u, 1));
   display: flex;
   align-items: flex-start;
   overflow: hidden;

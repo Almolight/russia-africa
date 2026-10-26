@@ -1,15 +1,15 @@
-/* Всплытие блоков — только opacity + transform (без filter:blur — он давал mid-hitch). */
+/* Всплытие блоков: opacity + translateY (без filter:blur — mid-hitch). */
 
 :root {
-  --block-rise-dur: 420ms;
-  --block-rise-distance: 18px;
-  --block-rise-stagger: 55ms;
+  --block-rise-dur: 480ms;
+  --block-rise-distance: 28px;
+  --block-rise-stagger: 70ms;
   --block-rise-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .stage-block.t-block-rise {
   opacity: 0;
-  transform: translateY(var(--block-rise-distance));
+  transform: translate3d(0, var(--block-rise-distance), 0);
   pointer-events: none;
   transition:
     opacity var(--block-rise-dur) var(--block-rise-ease),
@@ -20,7 +20,7 @@
 .stage.is-revealed .stage-block.t-block-rise,
 .ra-lanes.is-revealed .stage-block.t-block-rise {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
 
@@ -29,7 +29,7 @@
 .stage-dir.t-block-rise,
 .stage-rule.t-block-rise {
   opacity: 0;
-  transform: translateY(calc(var(--block-rise-distance) * 0.6));
+  transform: translate3d(0, var(--block-rise-distance), 0);
   pointer-events: none;
   transition:
     opacity var(--block-rise-dur) var(--block-rise-ease),
@@ -42,7 +42,7 @@
 .stage.is-revealed .stage-dir.t-block-rise,
 .stage.is-revealed .stage-rule.t-block-rise {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
   pointer-events: auto;
 }
 

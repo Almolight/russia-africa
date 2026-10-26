@@ -1,6 +1,6 @@
 .chrome-country__name {
-  margin: 4px 0;
-  font-size: 32px;
+  margin: calc(4px * var(--u, 1)) 0;
+  font-size: calc(32px * var(--u, 1));
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--navy);

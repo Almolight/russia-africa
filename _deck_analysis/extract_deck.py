@@ -43,6 +43,8 @@ COUNTRIES = [
     ("ethiopia", "Эфиопия", "Ethiopia", "Éthiopie", "🇪🇹"),
     ("south-africa", "ЮАР", "South Africa", "Afrique du Sud", "🇿🇦"),
     ("south-sudan", "Южный Судан", "South Sudan", "Soudan du Sud", "🇸🇸"),
+    ("drc", "ДРК", "DRC", "RDC", "🇨🇩"),
+    ("congo", "Конго", "Congo", "Congo", "🇨🇬"),
 ]
 
 THEMES = [
@@ -186,6 +188,30 @@ def country_meta_by_title(text: str):
         "ETHIOPIE": "ethiopia",
         "СЕЙШЕЛЫ": "seychelles",
         "SEYCHELLES": "seychelles",
+        "ДР КОНГО": "drc",
+        "DR CONGO": "drc",
+        "ДРК": "drc",
+        "DRC": "drc",
+        "RDC": "drc",
+        "RD CONGO": "drc",
+        "DR CONGO": "drc",
+        "РЕСПУБЛИКА КОНГО": "congo",
+        "REPUBLIC OF THE CONGO": "congo",
+        "REPUBLIQUE DU CONGO": "congo",
+        "КОНГО": "congo",
+        "CONGO": "congo",
+        "КАБО-ВЕРДЕ": "cabo-verde",
+        "CABO VERDE": "cabo-verde",
+        "CAP-VERT": "cabo-verde",
+        "CAP VERT": "cabo-verde",
+        "ЦАР": "car",
+        "CAR": "car",
+        "RCA": "car",
+        "ГАМБИЯ": "the-gambia",
+        "THE GAMBIA": "the-gambia",
+        "GAMBIE": "the-gambia",
+        "КОТ-Д'ИВУАР": "cote-d-ivoire",
+        "COTE D'IVOIRE": "cote-d-ivoire",
     }
     cid = aliases.get(key)
     if not cid:
@@ -966,7 +992,9 @@ def metrics_from_el_named(shapes, group):
     def year_near(ax, ay):
         for s in near_texts(ax, ay, 1.4, 0.45):
             t = (s.get("text") or "").strip()
-            if re.search(r"20\d{2}", t) and ("г" in t.lower() or len(t) <= 12):
+            if re.search(r"20\d{2}", t) and (
+                "г" in t.lower() or "in 20" in t.lower() or "en 20" in t.lower() or len(t) <= 16
+            ):
                 if s.get("name") in {
                     "el_access",
                     "el_rank",
@@ -983,9 +1011,16 @@ def metrics_from_el_named(shapes, group):
     out = []
     access = by_name["el_access"]
     access_label = ""
-    for s in near_texts(access["x"], access["y"] - 0.12, 1.0, 0.25):
+    for s in near_texts(access["x"], access["y"] - 0.12, 2.5, 0.55):
         t = (s.get("text") or "").replace("\u00a0", " ")
-        if "доступ" in t.lower() or "access" in t.lower() or "accès" in t.lower() or "acces" in t.lower():
+        low = t.lower()
+        if (
+            "доступ" in low
+            or "access to electricity" in low
+            or "access" in low
+            or "accès" in low
+            or "acces" in low
+        ) and len(t) > 8:
             access_label = t
             break
     out.append(
@@ -1002,6 +1037,11 @@ def metrics_from_el_named(shapes, group):
 
     losses = by_name.get("el_losses")
     if losses:
+        africa_raw = (by_name.get("el_losses_africa") or {}).get("text", "").strip()
+        africa_rank, africa_note = africa_raw, ""
+        if "\n" in africa_raw:
+            head, tail = africa_raw.split("\n", 1)
+            africa_rank, africa_note = head.strip(), tail.strip()
         out.append(
             {
                 "label": (by_name.get("el_losses_title") or {}).get("text", "").strip()
@@ -1009,8 +1049,8 @@ def metrics_from_el_named(shapes, group):
                 "value": (losses.get("text") or "").strip(),
                 "year": (by_name.get("el_losses_year") or {}).get("text", "").strip()
                 or year_near(losses["x"], losses["y"]),
-                "rank": (by_name.get("el_losses_africa") or {}).get("text", "").strip(),
-                "note": "",
+                "rank": africa_rank,
+                "note": africa_note,
                 "x": losses["x"],
                 "y": losses["y"],
             }
@@ -1066,6 +1106,17 @@ def map_energy(shapes, group, charts, warnings, el_alt_groups):
         metrics.extend(metrics_from_el_named(shapes, group))
     metrics = [m for m in metrics if m["value"]]
     metrics.sort(key=lambda m: (round(m["y"], 2), m["x"]))
+    # Attach Africa-average caption from el_losses_africa onto the losses metric.
+    by_name = {s["name"]: s for s in shapes if s.get("name")}
+    losses_shape = by_name.get("el_losses")
+    africa_shape = by_name.get("el_losses_africa")
+    if losses_shape and africa_shape:
+        losses_val = (losses_shape.get("text") or "").strip()
+        africa_raw = (africa_shape.get("text") or "").strip()
+        africa_note = africa_raw.split("\n", 1)[1].strip() if "\n" in africa_raw else ""
+        for m in metrics:
+            if (m.get("value") or "").strip() == losses_val and africa_note and not m.get("note"):
+                m["note"] = africa_note
     clean = []
     for m in metrics:
         item = {"label": m["label"], "value": m["value"]}
@@ -1146,10 +1197,35 @@ def map_pop(shapes, group, charts, warnings):
     def show(ser):
         return ser["deleted"] != "all"
 
+    def label_decimals(ser):
+        d_lbls = ser["ser"]._element.find(f"{C}dLbls")
+        if d_lbls is None:
+            return 0
+        codes = []
+        for child in list(d_lbls):
+            if child.tag == f"{C}numFmt":
+                codes.append(child.get("formatCode") or "")
+            elif child.tag == f"{C}dLbl":
+                for sub in list(child):
+                    if sub.tag == f"{C}numFmt":
+                        codes.append(sub.get("formatCode") or "")
+        dec = 0
+        for code in codes:
+            if "." not in code:
+                continue
+            n = 0
+            for ch in code.split(".", 1)[1]:
+                if ch == "0":
+                    n += 1
+                else:
+                    break
+            dec = max(dec, n)
+        return dec
+
     series = [
-        {"key": "under15", "name": buckets["under15"]["name"], "color": buckets["under15"]["color"], "showLabel": show(buckets["under15"])},
-        {"key": "mid", "name": buckets["mid"]["name"], "color": buckets["mid"]["color"], "showLabel": show(buckets["mid"])},
-        {"key": "over60", "name": buckets["over60"]["name"], "color": buckets["over60"]["color"], "showLabel": show(buckets["over60"])},
+        {"key": "under15", "name": buckets["under15"]["name"], "color": buckets["under15"]["color"], "showLabel": show(buckets["under15"]), "decimals": label_decimals(buckets["under15"])},
+        {"key": "mid", "name": buckets["mid"]["name"], "color": buckets["mid"]["color"], "showLabel": show(buckets["mid"]), "decimals": label_decimals(buckets["mid"])},
+        {"key": "over60", "name": buckets["over60"]["name"], "color": buckets["over60"]["color"], "showLabel": show(buckets["over60"]), "decimals": label_decimals(buckets["over60"])},
     ]
     years = []
     for i, year in enumerate(cats):
@@ -1362,9 +1438,15 @@ def map_edu(shapes, group, warnings):
             "value": gov_value,
             "label": one(tx, "TextBox 138") or "Гос. расходы\nна образование",
         }
-        # label shape may not be TextBox 138 on every slide — pick the one that mentions расходы
+        # label shape may not be TextBox 138 on every slide — pick spend/education wording
         for s in inside(shapes, group["path"]):
-            if "расход" in s["text"].lower() and "образование" in s["text"].lower():
+            low = s["text"].lower()
+            if (
+                ("расход" in low and "образование" in low)
+                or ("spend" in low and "education" in low)
+                or ("dépenses" in low and "éducation" in low)
+                or ("depenses" in low and "education" in low)
+            ):
                 gov["label"] = s["text"]
                 break
         if one(tx, "gov_exp_on_edu_%_gdp_year"):
@@ -1381,7 +1463,21 @@ def map_edu(shapes, group, warnings):
         "enrollment": enrollment,
         "source": one(tx, "edu_source"),
     }
-    head = [s["text"] for s in inside(shapes, group["path"]) if "коэффициент" in s["text"].lower()]
+    head = [
+        s["text"]
+        for s in inside(shapes, group["path"])
+        if any(
+            k in s["text"].lower()
+            for k in (
+                "коэффициент",
+                "enrolment",
+                "enrollment",
+                "taux brut",
+                "taux de scolarisation",
+                "scolarisation",
+            )
+        )
+    ]
     if head:
         props["enrollmentTitle"] = head[0]
     if gov:
@@ -1469,10 +1565,21 @@ def map_topcom(shapes, group, charts, warnings):
     if ticks and abs(ticks[-1] - xmax) > 1e-9:
         ticks.append(int(round(xmax)) if abs(xmax - round(xmax)) < 1e-9 else rnd(xmax, 6))
     place = one(tx, "top_com_text") or "место\nв мире"
+    label_decimals = 1
+    d_lbls = sers[0]["ser"]._element.find(f"{C}dLbls")
+    if d_lbls is not None:
+        fmt = d_lbls.find(f"{C}numFmt")
+        code = fmt.get("formatCode") if fmt is not None else ""
+        m = re.search(r"0\.(0+)%", code or "")
+        if m:
+            label_decimals = len(m.group(1))
+        elif code and code.endswith("%"):
+            label_decimals = 0
     props = {
         "title": one(tx, "top_com_subtitle") or "Добывающий сектор",
         "info": one(tx, "top_com_info"),
         "placeLabel": place,
+        "labelDecimals": label_decimals,
         "items": items,
         "xMax": rnd(xmax, 6),
         "xTicks": ticks,
@@ -1570,8 +1677,12 @@ def map_rails(shapes, group, charts, warnings, map_sources):
         slices.append(sl)
     status_title = ""
     for s in inside(shapes, group["path"]):
-        if "статусу" in s["text"]:
+        low = s["text"].lower()
+        if "статусу" in low or "by current status" in low or "par statut" in low or (
+            "status" in low and ("rail" in low or "chemin" in low or "ж/д" in low or "railway" in low)
+        ):
             status_title = s["text"].strip()
+            break
     source = ""
     for src in map_sources:
         if src["y"] >= group["y"] + group["h"] - 0.05 and src["y"] <= group["y"] + group["h"] + 0.45:
@@ -1603,8 +1714,18 @@ def parse_port_card(text):
     if not m:
         return None
     name, ships = m.group(1).strip(), m.group(2).strip()
-    imp = re.search(r"импорта\s*[–—-]\s*([^,\n]+)", text)
-    exp = re.search(r"экспорта\s*[–—-]\s*([^\n,]+)", text)
+    # RU: импорта – 29% / EN: imports – 29% / FR: import. maritimes – 29 %
+    share = r"([0-9\s\u00a0]+%?)"
+    imp = re.search(
+        rf"(?:импорта|import\.?|imports?|importations?)\s*(?:maritimes?\s*)?[–—-]\s*{share}",
+        text,
+        re.IGNORECASE,
+    )
+    exp = re.search(
+        rf"(?:экспорта|export\.?|exports?|exportations?)\s*(?:maritimes?\s*)?[–—-]\s*{share}",
+        text,
+        re.IGNORECASE,
+    )
     groups = [g.strip() for g in re.findall(r"[●•]\s*([^●•\n]+)", text)]
     card = {
         "name": name,
@@ -1627,8 +1748,14 @@ def map_ports(shapes, group, warnings):
         card = parse_port_card(raw)
         if card:
             cards.append(card)
+    title = "Порты"
+    for s in inside(shapes, group["path"]):
+        t = (s.get("text") or "").strip()
+        if re.fullmatch(r"(порты|ports)", t, re.IGNORECASE):
+            title = t
+            break
     props = {
-        "title": {"ru": "Порты", "en": "Ports", "fr": "Ports"},
+        "title": title,
         "caption": one(tx, "ports_title"),
         "subtitle": one(tx, "ports_caption"),
         "ports": cards,
@@ -2076,6 +2203,17 @@ def map_digit(shapes, group, social_groups, warnings):
             or "оптоволокон" in low
             or "столиц" in low
             or "международн" in low
+            or "cable" in low
+            or "fiber" in low
+            or "fibre" in low
+            or "cities" in low
+            or "city" in low
+            or re.search(r"\broads?\b", low)
+            or "capital" in low
+            or "international" in low
+            or "villes" in low
+            or "routes" in low
+            or "capitale" in low
         ):
             rx, ry = _rel(group, s)
             notes.append(
@@ -2087,6 +2225,7 @@ def map_digit(shapes, group, social_groups, warnings):
                     "sizePt": s.get("sizePt"),
                 }
             )
+    notes.sort(key=lambda n: (round(n["y"], 3), round(n["x"], 3)))
     legends = []
     for s in inside(shapes, group["path"]):
         stroke, stroke_w = stroke_of(s["el"])
@@ -2230,55 +2369,133 @@ def map_agro_alt(shapes, group, charts, warnings):
 
 
 def map_rails_alt(shapes, group, warnings):
-    tx = texts_under(shapes, group["path"])
-    lead = ""
-    body = ""
-    title = one(tx, "rails_alt_title") or "Железные дороги"
-    for name, vals in tx.items():
-        if "rails_alt" in name and name.endswith("_text") and "title" not in name:
-            if "mali" in name or not lead:
-                lead = vals[0]
-            else:
-                body = vals[0]
-        elif name == "rails_alt_text":
-            body = vals[0]
-    # both keys
-    for s in inside(shapes, group["path"]):
-        if s["name"].startswith("rails_alt") and s["name"].endswith("_text") and "title" not in s["name"]:
-            if not lead:
-                lead = s["text"]
-            elif s["text"] != lead:
-                body = s["text"]
-        if s["name"] == "rails_alt_text":
-            body = s["text"]
-    props = {"title": title, "lead": lead, "body": body}
+    kids = [s for s in inside(shapes, group["path"]) if s.get("text")]
+    title_s = next((s for s in kids if s["name"] == "rails_alt_title"), None)
+    cols = [
+        s
+        for s in kids
+        if s["name"].startswith("rails_alt") and s["name"].endswith("_text") and "title" not in s["name"]
+    ]
+    cols.sort(key=lambda s: s["x"])
+    pieces = []
+    if title_s:
+        pieces.append({**frac_box(group, title_s), "role": "title"})
+    for s in cols:
+        pieces.append({**frac_box(group, s), "role": "col"})
+    props = {
+        "title": title_s["text"] if title_s else "Железные дороги",
+        "lead": cols[0]["text"] if cols else "",
+        "body": cols[1]["text"] if len(cols) > 1 else "",
+        "nativeW": rnd(group["w"], 4),
+        "nativeH": rnd(group["h"], 4),
+        "pieces": pieces,
+    }
     return block("rails-alt", group, props)
 
 
 def map_topcom_alt(shapes, group, warnings):
     tx = texts_under(shapes, group["path"])
-    text = ""
-    info = ""
-    for name, vals in tx.items():
-        if name.startswith("top_com_alt_text"):
-            text = vals[0]
-        if name.startswith("top_com_info"):
-            info = vals[0]
+    kids = [s for s in inside(shapes, group["path"]) if s.get("text")]
+    named = {
+        "title": next((s for s in kids if s["name"] == "top_com_subtitle"), None),
+        "info": next((s for s in kids if s["name"].startswith("top_com_info")), None),
+        "share": next((s for s in kids if s["name"] == "top_com_1_share"), None),
+        "rank": next((s for s in kids if s["name"] == "top_com_1_rank"), None),
+        "place": next((s for s in kids if s["name"] == "top_com_text"), None),
+        "text": next((s for s in kids if s["name"].startswith("top_com_alt_text")), None),
+        "source": next((s for s in kids if s["name"] == "top_com_source"), None),
+    }
+    pieces = []
+    for role, s in named.items():
+        if s:
+            pieces.append({**frac_box(group, s), "role": role})
+    info = named["info"]["text"] if named["info"] else ""
+    text = named["text"]["text"] if named["text"] else ""
     props = {
-        "title": one(tx, "top_com_subtitle") or "Добывающий сектор",
+        "title": named["title"]["text"] if named["title"] else (one(tx, "top_com_subtitle") or "Добывающий сектор"),
         "info": info,
-        "share": one(tx, "top_com_1_share"),
-        "rank": one(tx, "top_com_1_rank"),
-        "placeLabel": one(tx, "top_com_text") or "место в мире",
+        "share": named["share"]["text"] if named["share"] else one(tx, "top_com_1_share"),
+        "rank": named["rank"]["text"] if named["rank"] else one(tx, "top_com_1_rank"),
+        "placeLabel": named["place"]["text"] if named["place"] else (one(tx, "top_com_text") or "место в мире"),
         "text": text,
-        "source": one(tx, "top_com_source"),
+        "source": named["source"]["text"] if named["source"] else one(tx, "top_com_source"),
+        "nativeW": rnd(group["w"], 4),
+        "nativeH": rnd(group["h"], 4),
+        "pieces": pieces,
     }
     return block("top-com-alt", group, props)
 
 
+def frac_box(group, s):
+    gw = group["w"] or 1
+    gh = group["h"] or 1
+    item = {
+        "text": s["text"],
+        "x": rnd((s["x"] - group["x"]) / gw, 4),
+        "y": rnd((s["y"] - group["y"]) / gh, 4),
+        "w": rnd(s["w"] / gw, 4),
+        "h": rnd(s["h"] / gh, 4),
+    }
+    if s.get("sizePt"):
+        item["sizePt"] = s["sizePt"]
+    el = s.get("el")
+    if el is not None:
+        for rPr in el.findall(f".//{A}rPr"):
+            if rPr.get("b") in ("1", "true"):
+                item["bold"] = True
+                break
+    return item
+
+
+def map_ports_alt(shapes, group, warnings):
+    kids = [s for s in inside(shapes, group["path"]) if s.get("text")]
+    headings = [
+        s
+        for s in kids
+        if s["name"].startswith("TextBox") and s["y"] <= group["y"] + 0.3
+    ]
+    headings.sort(key=lambda s: (s["y"], s["x"]))
+    heading = headings[0] if headings else None
+    sub = sorted((s for s in kids if s["name"] == "ports_alt_title"), key=lambda s: (s["y"], s["x"]))
+    caps = sorted((s for s in kids if s["name"] == "ports_alt_caption"), key=lambda s: (s["x"], s["y"]))
+    main = sorted((s for s in kids if s["name"] == "landlocked_ports_general"), key=lambda s: (s["y"], s["x"]))
+    alts = sorted(
+        (s for s in kids if s["name"].startswith("landlocked_ports_alternative")),
+        key=lambda s: (s["y"], s["x"]),
+    )
+    comments = sorted(
+        (s for s in kids if s["name"].startswith("landlocked_ports_comments")),
+        key=lambda s: (s["y"], s["x"]),
+    )
+    pieces = []
+    if heading:
+        pieces.append({**frac_box(group, heading), "role": "heading"})
+    if sub:
+        pieces.append({**frac_box(group, sub[0]), "role": "title"})
+    for s in caps:
+        pieces.append({**frac_box(group, s), "role": "caption"})
+    if main:
+        pieces.append({**frac_box(group, main[0]), "role": "main"})
+    for s in alts:
+        pieces.append({**frac_box(group, s), "role": "alt"})
+    if comments:
+        pieces.append({**frac_box(group, comments[0]), "role": "comment"})
+    props = {
+        "title": heading["text"] if heading else "Выходы к портам",
+        "subtitle": sub[0]["text"] if sub else "",
+        "nativeW": rnd(group["w"], 4),
+        "nativeH": rnd(group["h"], 4),
+        "pieces": pieces,
+    }
+    return block("ports-alt", group, props)
+
+
 def map_str_econ(shapes, group, warnings):
     tx = texts_under(shapes, group["path"])
-    sector = ""
+    title_s = next((s for s in inside(shapes, group["path"]) if s["name"] == "str_econ_title" and s["text"]), None)
+    year_s = next((s for s in inside(shapes, group["path"]) if s["name"] == "gdp_str_year" and s["text"]), None)
+    source_s = next((s for s in inside(shapes, group["path"]) if s["name"] == "gdp_str_source" and s["text"]), None)
+    sector_s = None
     for s in inside(shapes, group["path"]):
         if (
             s["name"].startswith("TextBox")
@@ -2288,13 +2505,24 @@ def map_str_econ(shapes, group, warnings):
             and "GDP" not in s["text"]
             and "PIB" not in s["text"]
         ):
-            sector = s["text"]
+            sector_s = s
+            break
     props = {
-        "title": one(tx, "str_econ_title") or "Структура экономики",
-        "subtitle": one(tx, "gdp_str_year"),
-        "source": one(tx, "gdp_str_source"),
-        "sector": sector,
+        "title": title_s["text"] if title_s else (one(tx, "str_econ_title") or "Структура экономики"),
+        "subtitle": year_s["text"] if year_s else one(tx, "gdp_str_year"),
+        "source": source_s["text"] if source_s else one(tx, "gdp_str_source"),
+        "sector": sector_s["text"] if sector_s else "",
+        "nativeW": rnd(group["w"], 4),
+        "nativeH": rnd(group["h"], 4),
     }
+    if title_s:
+        props["titleBox"] = frac_box(group, title_s)
+    if year_s:
+        props["subtitleBox"] = frac_box(group, year_s)
+    if source_s:
+        props["sourceBox"] = frac_box(group, source_s)
+    if sector_s:
+        props["sectorBox"] = frac_box(group, sector_s)
     return block("str-econ", group, props)
 
 
@@ -2307,15 +2535,19 @@ def map_cells(shapes):
             continue
         kind, num = m.group(1), int(m.group(2))
         if kind == "label":
-            labels[num] = s["text"]
+            labels[num] = s
         else:
             cells.append((num, s))
     out = []
     for num, s in cells:
         if s["w"] < 0.03 or s["h"] < 0.03:
             continue
-        text = labels.get(num, "")
+        label = labels.get(num)
+        text = label["text"] if label else ""
         fill = s["fill"] or "#112C3F"
+        props = {"text": text, "fill": fill, "color": label_ink(fill)}
+        if label and label.get("sizePt"):
+            props["sizePt"] = label["sizePt"]
         out.append(
             {
                 "type": "treemap-cell",
@@ -2323,10 +2555,48 @@ def map_cells(shapes):
                 "y": rnd(s["y"], 4),
                 "w": rnd(s["w"], 4),
                 "h": rnd(s["h"], 4),
-                "props": {"text": text, "fill": fill, "color": label_ink(fill)},
+                "props": props,
             }
         )
     return out
+
+
+def absorb_treemap(blocks):
+    """Park GDP treemap cells inside the str-econ block that contains them."""
+    hosts = [b for b in blocks if b["type"] == "str-econ"]
+    kept = []
+    for b in blocks:
+        if b["type"] != "treemap-cell":
+            kept.append(b)
+            continue
+        cx = b["x"] + b["w"] / 2
+        cy = b["y"] + b["h"] / 2
+        host = next(
+            (
+                h
+                for h in hosts
+                if h["x"] - 0.08 <= cx <= h["x"] + h["w"] + 0.08
+                and h["y"] - 0.08 <= cy <= h["y"] + h["h"] + 0.08
+            ),
+            None,
+        )
+        if host is None or not host["w"] or not host["h"]:
+            kept.append(b)
+            continue
+        cell = {
+            "text": (b.get("props") or {}).get("text") or "",
+            "fill": (b.get("props") or {}).get("fill"),
+            "color": (b.get("props") or {}).get("color"),
+            "x": rnd((b["x"] - host["x"]) / host["w"], 4),
+            "y": rnd((b["y"] - host["y"]) / host["h"], 4),
+            "w": rnd(b["w"] / host["w"], 4),
+            "h": rnd(b["h"] / host["h"], 4),
+        }
+        size = (b.get("props") or {}).get("sizePt")
+        if size:
+            cell["sizePt"] = size
+        host["props"].setdefault("cells", []).append(cell)
+    return kept
 
 
 def build_slide(slide, meta, warnings):
@@ -2396,6 +2666,8 @@ def build_slide(slide, meta, warnings):
         blocks.append(map_health(shapes, group, warnings))
     for group, _m in ancestor_box(shapes, "port_1_card", max_h=2.7, max_w=4.2):
         blocks.append(map_ports(shapes, group, warnings))
+    for group, _m in ancestor_box(shapes, "ports_alt_title", max_h=2.7, max_w=4.2):
+        blocks.append(map_ports_alt(shapes, group, warnings))
     for group, _m in ancestor_box(shapes, "debt_title", max_h=2.7, max_w=4.5):
         blocks.append(map_debt(shapes, group, slide, warnings))
     for group, _m in ancestor_box(shapes, "digital_title", max_h=2.4, max_w=11):
@@ -2458,6 +2730,7 @@ def build_slide(slide, meta, warnings):
         seen.add(key)
         dedup.append(b)
     dedup.sort(key=lambda b: (b["y"], b["x"]))
+    dedup = absorb_treemap(dedup)
     attach_digit_map(slide, shapes, dedup, meta[0])
 
     return {

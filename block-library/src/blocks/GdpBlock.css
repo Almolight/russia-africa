@@ -7,7 +7,7 @@
 }
 
 .gdp-block .block-shell__meta {
-  margin: 6px 10px 4px;
+  margin: calc(6px * var(--u, 1)) calc(10px * var(--u, 1)) calc(4px * var(--u, 1));
 }
 
 .gdp-block .block-shell__body {
@@ -24,8 +24,8 @@
 
 .gdp {
   position: relative;
-  width: 527px;
-  height: 350px;
+  width: calc(527px * var(--u, 1));
+  height: calc(350px * var(--u, 1));
   background: #fff;
   color: #000;
   font-family: Arial, Helvetica, sans-serif;
@@ -45,10 +45,10 @@
 .gdp__title {
   left: 0;
   top: 0;
-  width: 261px;
-  height: 42px;
-  padding: 6px 12px 0;
-  font-size: 24px;
+  width: calc(261px * var(--u, 1));
+  height: calc(42px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  font-size: calc(24px * var(--u, 1));
   font-weight: 700;
   line-height: 1.05;
   z-index: 1;
@@ -62,10 +62,10 @@
 /* gdp_chart */
 .gdp__chart {
   position: absolute;
-  left: 4px;
-  top: 52px;
-  width: 341px;
-  height: 270px;
+  left: calc(4px * var(--u, 1));
+  top: calc(52px * var(--u, 1));
+  width: calc(341px * var(--u, 1));
+  height: calc(270px * var(--u, 1));
   overflow: visible;
   z-index: 1;
 }
@@ -77,10 +77,10 @@
 /* легенда chart, 5pt, справа от плота */
 .gdp__legend {
   position: absolute;
-  left: 208px;
-  top: 80px;
-  width: 148px;
-  height: 178px;
+  left: calc(208px * var(--u, 1));
+  top: calc(80px * var(--u, 1));
+  width: calc(148px * var(--u, 1));
+  height: calc(178px * var(--u, 1));
   margin: 0;
   padding: 0;
   list-style: none;
@@ -88,21 +88,21 @@
   flex-direction: column;
   justify-content: space-evenly;
   z-index: 2;
-  font-size: 13px;
+  font-size: calc(13px * var(--u, 1));
   line-height: 1.15;
 }
 
 .gdp__legend li {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: calc(6px * var(--u, 1));
 }
 
 .gdp__legend i {
   display: block;
-  width: 22px;
-  height: 3px;
-  margin-top: 6px;
+  width: calc(22px * var(--u, 1));
+  height: calc(3px * var(--u, 1));
+  margin-top: calc(6px * var(--u, 1));
   flex: none;
   border-radius: 1px;
 }
@@ -114,35 +114,35 @@
 /* gdp_note: tx2 lumMod 20% lumOff 80% = #CDDEEF, 5pt */
 .gdp__note {
   position: absolute;
-  left: 361px;
-  top: 40px;
-  width: 166px;
-  height: 272px;
+  left: calc(361px * var(--u, 1));
+  top: calc(40px * var(--u, 1));
+  width: calc(166px * var(--u, 1));
+  height: calc(272px * var(--u, 1));
   box-sizing: border-box;
-  padding: 14px 11px 8px 14px;
+  padding: calc(14px * var(--u, 1)) calc(11px * var(--u, 1)) calc(8px * var(--u, 1)) calc(14px * var(--u, 1));
   background: #cddeef;
   z-index: 1;
 }
 
 .gdp__note p {
   margin: 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--u, 1));
   font-weight: 400;
   line-height: 1.15;
 }
 
 .gdp__note p + p {
-  margin-top: 10px;
+  margin-top: calc(10px * var(--u, 1));
 }
 
 /* gdp_source: 5pt italic */
 .gdp__source {
   left: 0;
-  top: 321px;
-  width: 457px;
-  height: 29px;
-  padding: 6px 12px 0;
-  font-size: 13px;
+  top: calc(321px * var(--u, 1));
+  width: calc(457px * var(--u, 1));
+  height: calc(29px * var(--u, 1));
+  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  font-size: calc(13px * var(--u, 1));
   font-style: italic;
   line-height: 1.1;
   z-index: 1;

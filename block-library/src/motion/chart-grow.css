@@ -1,9 +1,9 @@
 /* Рост графиков (CSS-бары / treemap). Recharts — своими props. */
 
 :root {
-  --chart-grow-dur: 380ms;
-  --chart-grow-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --chart-grow-stagger: 50ms;
+  --chart-grow-dur: 720ms;
+  --chart-grow-ease: cubic-bezier(0.22, 0.82, 0.2, 1);
+  --chart-grow-stagger: 70ms;
 }
 
 .t-chart-grow .energy__bar,

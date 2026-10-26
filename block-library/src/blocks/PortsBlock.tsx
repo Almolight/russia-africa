@@ -1,6 +1,7 @@
+import { TextSwap } from '../motion/TextSwap'
+import type { Lang } from '../panel/types'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './PortsBlock.css'
-import { TextSwap } from '../motion/TextSwap'
 
 export type PortCard = {
   name: string
@@ -18,6 +19,19 @@ export type PortsBlockProps = {
   subtitle: string
   ports: PortCard[]
   width?: number | string
+  lang?: Lang
+}
+
+const SHARE_LINE: Record<Lang, (imp: string, exp: string) => string> = {
+  ru: (imp, exp) => `Доля морского импорта – ${imp}, экспорта – ${exp}`,
+  en: (imp, exp) => `Share of seaborne imports – ${imp}, exports – ${exp}`,
+  fr: (imp, exp) => `Part des import. maritimes – ${imp}, export. – ${exp}`,
+}
+
+const GROUPS_LABEL: Record<Lang, string> = {
+  ru: 'Основные проходящие отраслевые группы торговли:',
+  en: 'Main product groups in transit:',
+  fr: 'Principaux groupes de produits en transit :',
 }
 
 function AnchorIcon() {
@@ -38,6 +52,7 @@ export function PortsBlock({
   subtitle,
   ports,
   width = 606,
+  lang = 'ru',
 }: PortsBlockProps) {
   return (
     <BlockShell id="ports" status={status} width={width} className="ports-block">
@@ -51,21 +66,23 @@ export function PortsBlock({
               <AnchorIcon />
               <div className="ports__body">
                 <div className="ports__name">
-                  {p.name} ({p.ships})
+                  <TextSwap text={`${p.name} (${p.ships})`} />
                 </div>
-                <div className="ports__share">
-                  Доля морского импорта – {p.importShare}, экспорта – {p.exportShare}
-                </div>
+                {p.importShare || p.exportShare ? (
+                  <div className="ports__share">
+                    <TextSwap text={SHARE_LINE[lang](p.importShare, p.exportShare)} />
+                  </div>
+                ) : null}
                 {p.groups && p.groups.length > 0 ? (
                   <>
                     <div className="ports__groups-label">
-                      Основные проходящие отраслевые группы торговли:
+                      <TextSwap text={GROUPS_LABEL[lang]} />
                     </div>
                     <div className="ports__groups">
-                      {p.groups.map((g) => (
-                        <span key={g} className="ports__group">
+                      {p.groups.map((g, gi) => (
+                        <span key={gi} className="ports__group">
                           <span className="ports__dot">●</span>
-                          {g}
+                          <TextSwap text={g} />
                         </span>
                       ))}
                     </div>

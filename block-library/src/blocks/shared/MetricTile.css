@@ -1,30 +1,30 @@
 .metric-tile {
   background: var(--bg-soft);
-  border-left: 3px solid var(--blue);
-  padding: 6px 8px;
+  border-left: calc(3px * var(--u, 1)) solid var(--blue);
+  padding: calc(6px * var(--u, 1)) calc(8px * var(--u, 1));
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: calc(2px * var(--u, 1));
   min-width: 0;
 }
 
 .metric-tile__value {
-  font-size: 18px;
+  font-size: calc(18px * var(--u, 1));
   font-weight: 700;
   color: var(--navy);
   line-height: 1.05;
 }
 
 .metric-tile__label {
-  font-size: 9px;
+  font-size: calc(9px * var(--u, 1));
   color: #333;
   line-height: 1.2;
 }
 
 .metric-tile__meta {
   display: flex;
-  gap: 8px;
-  font-size: 9px;
+  gap: calc(8px * var(--u, 1));
+  font-size: calc(9px * var(--u, 1));
 }
 
 .metric-tile__rank {
@@ -40,17 +40,17 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
-  margin-top: 2px;
+  margin-top: calc(2px * var(--u, 1));
 }
 
 .metric-tile__bench-val {
-  font-size: 10px;
+  font-size: calc(10px * var(--u, 1));
   font-weight: 700;
   color: var(--danger);
 }
 
 .metric-tile__bench-lbl {
-  font-size: 7px;
+  font-size: calc(7px * var(--u, 1));
   color: var(--muted);
   line-height: 1.15;
 }
