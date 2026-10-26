@@ -896,39 +896,6 @@ type EconCell = {
   vert?: string
 }
 
-function fracScale(width: number, height: number, nativeW?: number, nativeH?: number) {
-  if (!nativeW || !nativeH || width <= 0 || height <= 0) return 1
-  return Math.min(width / (nativeW * PPI), height / (nativeH * PPI))
-}
-
-function fracFont(box: { sizePt?: number }, width: number, height: number, nativeW?: number, nativeH?: number) {
-  if (!box.sizePt || !nativeW || !nativeH) return 13
-  return box.sizePt * (PPI / 72) * fracScale(width, height, nativeW, nativeH)
-}
-
-function fracStyle(
-  box: FracBox,
-  width: number,
-  height: number,
-  nativeW?: number,
-  nativeH?: number,
-): CSSProperties {
-  return {
-    position: 'absolute',
-    left: `${box.x * 100}%`,
-    top: `${box.y * 100}%`,
-    width: `${box.w * 100}%`,
-    height: `${box.h * 100}%`,
-    margin: 0,
-    fontSize: fracFont(box, width, height, nativeW, nativeH),
-    lineHeight: 1.05,
-    fontWeight: box.bold ? 700 : 400,
-    overflow: 'hidden',
-    whiteSpace: 'pre-line',
-    ...(box.color ? { color: box.color } : {}),
-  }
-}
-
 export type StrEconProps = {
   title?: string
   subtitle?: string

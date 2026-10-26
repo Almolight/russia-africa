@@ -1,0 +1,155 @@
+/* Тематические экраны: вёрстка слайда брошюры, анимации как у кропов. */
+
+.th-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #173a54;
+  background: #fff;
+}
+
+.th-col {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 984px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.th-stage > .ra-strip {
+  z-index: 4;
+}
+
+.th-rise {
+  overflow: visible;
+  box-sizing: border-box;
+}
+
+.th-pic,
+.th-photo {
+  overflow: hidden;
+}
+
+.th-bg {
+  position: absolute;
+  z-index: 0;
+}
+
+.th-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.th-body.is-t {
+  justify-content: flex-start;
+}
+
+.th-body.is-ctr {
+  justify-content: center;
+}
+
+.th-body.is-b {
+  justify-content: flex-end;
+}
+
+.th-swap.t-text-swap {
+  display: flex;
+  flex-direction: column;
+  justify-content: inherit;
+  width: 100%;
+  max-width: none;
+  flex: 1 1 auto;
+}
+
+.th-p {
+  margin: 0;
+  position: relative;
+}
+
+.th-run {
+  white-space: pre-wrap;
+}
+
+.th-p[data-bu]::before {
+  content: attr(data-bu);
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 400;
+}
+
+.th-crop {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+.th-line {
+  overflow: visible;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.th-line--v {
+  flex-direction: column;
+}
+
+.th-line__rule {
+  flex: 1 1 auto;
+  background: currentColor;
+}
+
+.th-line--v .th-line__rule {
+  width: var(--stroke);
+  height: auto;
+}
+
+.th-line--h .th-line__rule {
+  height: var(--stroke);
+  width: auto;
+}
+
+.th-dia {
+  position: absolute;
+  top: 50%;
+  transform: rotate(45deg);
+  flex: 0 0 auto;
+}
+
+.th-line--v .th-dia {
+  left: 50%;
+  top: auto;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.th-dia--l {
+  left: 0;
+  margin-left: 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.th-dia--r {
+  right: 0;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.th-dia--t {
+  top: 0;
+}
+
+.th-dia--b {
+  bottom: 0;
+}
+
+.theme-overlay.is-shot .ra-blk,
+.theme-overlay.is-shot .ra-strip,
+.theme-overlay.is-shot .ra-blk.photo img {
+  animation: none !important;
+}

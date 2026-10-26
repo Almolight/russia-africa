@@ -15,6 +15,7 @@ import {
   themeLayoutImg,
   type ThemeCropBlock,
 } from './themeLayouts'
+import { THEME_SCENES, ThemeSlide } from './ThemeSlide'
 import { UI } from './ui'
 
 export type ThemePageHandle = {
@@ -67,20 +68,27 @@ export const ThemePage = forwardRef<
 >(function ThemePage({ catalog, themeId, lang, onClose }, ref) {
   const panelRef = useRef<HTMLElement>(null)
   const pendingHref = useRef<string | null>(null)
-  const [open, setOpen] = useState(false)
+  const shot =
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('shot')
+  const [open, setOpen] = useState(shot)
   const theme = deck.themes.find((item) => item.id === themeId)
+  const scene = THEME_SCENES[themeId]
   const layout = THEME_LAYOUTS[themeId]
   const themeImg = layout ? themeLayoutImg(layout, lang) : ''
   const title = theme ? themeTitle(theme, lang) : themeId
 
   useEffect(() => {
     pendingHref.current = null
+    if (shot) {
+      setOpen(true)
+      return
+    }
     setOpen(false)
     const id = requestAnimationFrame(() => {
       requestAnimationFrame(() => setOpen(true))
     })
     return () => cancelAnimationFrame(id)
-  }, [themeId])
+  }, [themeId, shot])
 
   function requestClose(href: string) {
     if (pendingHref.current) return
@@ -109,7 +117,7 @@ export const ThemePage = forwardRef<
   })
 
   return (
-    <div className={`theme-overlay${open ? ' is-open' : ''}`}>
+    <div className={`theme-overlay${open ? ' is-open' : ''}${shot ? ' is-shot' : ''}`}>
       <button
         type="button"
         className="theme-overlay__scrim"
@@ -124,7 +132,9 @@ export const ThemePage = forwardRef<
         <h1 className="ra-sr">
           <TextSwap text={title} />
         </h1>
-        {layout ? (
+        {scene ? (
+          <ThemeSlide scene={scene} lang={lang} />
+        ) : layout ? (
           <>
             <div className="ra-tl" style={{ width: layout.lw, background: layout.bg }}>
               {layout.L.map((block, i) => (

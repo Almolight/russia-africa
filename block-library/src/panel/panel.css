@@ -1092,6 +1092,7 @@ body,
 }
 
 .ra-blk.line {
+  overflow: visible;
   animation: raWipe 0.7s ease-out both;
 }
 
