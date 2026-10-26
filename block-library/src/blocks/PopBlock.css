@@ -50,7 +50,7 @@
   width: 100%;
   height: calc(42px * var(--u, 1));
   padding: calc(6px * var(--u, 1)) 0 0 calc(12px * var(--u, 1));
-  font-size: calc(28px * var(--u, 1));
+  font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
   line-height: 0.97;
 }

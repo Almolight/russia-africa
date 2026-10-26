@@ -21,6 +21,7 @@ export type InvestorsBlockProps = {
   slices: InvestorSlice[]
   source: string
   width?: number | string
+  height?: number | string
 }
 
 type SliceLabelProps = {
@@ -66,6 +67,7 @@ export function InvestorsBlock({
   slices,
   source,
   width = 560,
+  height,
 }: InvestorsBlockProps) {
   const u = useBlockScale()
   const { ref: chartRef, chartOn, charts, anim } = useChartEnter(
@@ -73,12 +75,13 @@ export function InvestorsBlock({
   )
 
   return (
-    <BlockShell id="investors" status={status} width={width} className="investors-block">
+    <BlockShell id="investors" status={status} width={width} height={height ?? 350} className="investors-block">
       <div className="inv">
         <h3 className="inv__title"><TextSwap text={title} /></h3>
         <p className="inv__sub"><TextSwap text={subtitle} /></p>
 
-        <div className="inv__chart" ref={chartRef}>
+        <div className="inv__stage">
+          <div className="inv__chart" ref={chartRef}>
           {chartOn || !charts ? (
             <PieChart width={Math.round(504 * u)} height={Math.round(248 * u)}>
               <Pie
@@ -86,7 +89,7 @@ export function InvestorsBlock({
                 dataKey="value"
                 nameKey="name"
                 cx={162 * u}
-                cy={114 * u}
+                cy={124 * u}
                 innerRadius={53 * u}
                 outerRadius={88 * u}
                 startAngle={90}
@@ -113,6 +116,7 @@ export function InvestorsBlock({
           ))}
         </ul>
 
+        </div>
         <footer className="inv__source"><TextSwap text={source} /></footer>
       </div>
     </BlockShell>

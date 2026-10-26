@@ -17,11 +17,12 @@ body,
 
 .ra {
   position: absolute;
-  left: 0;
-  top: 0;
+  left: var(--shell-x, 0px);
+  top: var(--shell-y, 0px);
   width: 1920px;
   height: 1080px;
-  transform-origin: top left;
+  /* Whole frame only. Chromium zoom repaints glyphs; transform:scale on this node blurs them. */
+  zoom: var(--shell-zoom, 1);
   font-family: 'Montserrat', Arial, sans-serif;
   color: #0e2a47;
   overflow: hidden;
@@ -377,11 +378,12 @@ body,
 .ra-ctitle {
   position: absolute;
   left: 40px;
-  top: 38px;
+  top: 28px;
   z-index: 4;
   display: flex;
   align-items: center;
   gap: 20px;
+  max-width: 1440px;
   animation: raRise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   pointer-events: none;
 }
@@ -390,17 +392,19 @@ body,
   height: 52px;
   width: auto;
   display: block;
+  flex: none;
   box-shadow: 0 0 0 1px rgba(14, 42, 71, 0.16);
 }
 
 .ra-ctitle h1 {
   margin: 0;
-  font-size: 46px;
-  line-height: 1;
+  font-size: 36px;
+  line-height: 1.08;
   font-weight: 800;
   text-transform: uppercase;
   color: #173a56;
   letter-spacing: 0.01em;
+  max-width: 1260px;
 }
 
 @keyframes raLine {
@@ -506,9 +510,9 @@ body,
   justify-content: stretch;
 }
 
-/* agro | food-alt (два доната) | water */
+/* agro-alt | food-alt | water — центр чуть шире, чтобы донаты+легенда влезли */
 .ra-lane__row--grid.ra-lane__row--mid2 {
-  grid-template-columns: 1fr 2fr 1fr;
+  grid-template-columns: 4fr 5fr 4fr;
 }
 
 .ra-lane__cell {
@@ -576,7 +580,9 @@ body,
 
 .ra-nodata h2 {
   margin: 0;
-  font-size: 56px;
+  max-width: 1200px;
+  font-size: 40px;
+  line-height: 1.1;
   font-weight: 800;
   text-transform: uppercase;
   color: #0e2a47;

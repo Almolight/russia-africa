@@ -21,6 +21,7 @@ export type EduBlockProps = {
   govSpend?: EduRow & { label: string }
   source: string
   width?: number | string
+  height?: number | string
 }
 
 export function EduBlock({
@@ -31,9 +32,10 @@ export function EduBlock({
   govSpend,
   source,
   width = 536,
+  height,
 }: EduBlockProps) {
   return (
-    <BlockShell id="edu" status={status} width={width} className="edu-block">
+    <BlockShell id="edu" status={status} width={width} height={height} className="edu-block">
       <div className={govSpend ? 'edu' : 'edu edu--no-gov'}>
         <h3 className="edu__title"><TextSwap text={title} /></h3>
         <div className="edu__card">

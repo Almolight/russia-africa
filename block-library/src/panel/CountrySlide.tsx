@@ -4,11 +4,11 @@ import { CHART_ANIM_MS, MOTION_BLOCK_RISE, MOTION_DASH_EXIT } from '../motion/en
 import { SlideMotionContext } from '../motion/SlideMotionContext'
 import { readMs } from '../motion/timing'
 import { TextSwap } from '../motion/TextSwap'
-import { BLOCK_DESIGN, blockFit } from './blockDesign'
+import { BLOCK_DESIGN, TITLE_REF_H, TITLE_REF_W, blockFit } from './blockDesign'
 import { BlockScaleProvider } from './blockScale'
 import { BlockView } from './BlockView'
 import {
-  catalogName,
+  catalogFullName,
   THEME_THUMB,
   type CatalogCountry,
 } from './countryCatalog'
@@ -299,8 +299,8 @@ function LaneRow({
     ? mid2
       ? (() => {
           const rest = innerW - CELL_GAP * 2
-          const u = rest / 4
-          return [Math.floor(u), Math.floor(u * 2), Math.floor(u)]
+          const u = rest / 13
+          return [Math.floor(u * 4), Math.floor(u * 5), Math.floor(u * 4)]
         })()
       : spanWidths(spans, innerW)
     : (() => {
@@ -314,6 +314,8 @@ function LaneRow({
     80,
   )
   const rowH = useGrid ? maxH : Math.min(Math.round(naturalH), maxH)
+  const unitW = (innerW - CELL_GAP * (GRID_COLS - 1)) / GRID_COLS
+  const titleU = Math.min(unitW / TITLE_REF_W, rowH / TITLE_REF_H) || 1
   const underSection = blocks.some(
     (b) => (b.type === 'food' || b.type === 'food-alt') && Boolean(b.props.sectionTitle),
   )
@@ -338,11 +340,18 @@ function LaneRow({
         top: band.top,
         width,
         height: band.height,
+        ['--title-u' as string]: String(titleU),
       }}
     >
       <div
         className={`ra-lane__row${useGrid ? ' ra-lane__row--grid' : ''}${mid2 ? ' ra-lane__row--mid2' : ''}`}
-        style={{ gap: CELL_GAP, height: rowH }}
+        style={{
+          gap: CELL_GAP,
+          height: rowH,
+          ...(mid2
+            ? { gridTemplateColumns: widths.map((w) => `${Math.max(1, w)}px`).join(' ') }
+            : {}),
+        }}
       >
         {blocks.map((block, ci) => {
           const boxW = widths[ci]!
@@ -544,7 +553,7 @@ export function CountrySlide({
             <div className="ra-ctitle">
               <img src={catalog.flag} alt="" />
               <h1>
-                <TextSwap text={catalogName(catalog, lang)} />
+                <TextSwap text={catalogFullName(catalog, lang)} />
               </h1>
             </div>
 
@@ -633,7 +642,7 @@ export function CountrySlide({
           <div className="ra-nodata">
             <img src={catalog.flag} alt="" />
             <h2>
-              <TextSwap text={catalogName(catalog, lang)} />
+              <TextSwap text={catalogFullName(catalog, lang)} />
             </h2>
             <p><TextSwap text={ui.soon} /></p>
           </div>

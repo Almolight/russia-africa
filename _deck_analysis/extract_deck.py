@@ -1775,7 +1775,7 @@ def parse_port_card(text):
         return None
     name, ships = m.group(1).strip(), m.group(2).strip()
     # RU: импорта – 29% / EN: imports – 29% / FR: import. maritimes – 29 %
-    share = r"([0-9\s\u00a0]+%?)"
+    share = r"([0-9\s\u00a0]+(?:[.,]\d+)?\s*%?)"
     imp = re.search(
         rf"(?:импорта|import\.?|imports?|importations?)\s*(?:maritimes?\s*)?[–—-]\s*{share}",
         text,
@@ -1795,6 +1795,8 @@ def parse_port_card(text):
     }
     if groups:
         card["groups"] = groups
+    elif not card["importShare"] and len(lines) > 1:
+        card["note"] = " ".join(lines[1:])
     return card
 
 
@@ -2596,6 +2598,46 @@ def map_ports_alt(shapes, group, warnings):
     return block("ports-alt", group, props)
 
 
+def ppt_table_rows(el):
+    rows = []
+    for tr in el.findall(f".//{A}tr"):
+        row = []
+        for tc in tr.findall(f"{A}tc"):
+            row.append("".join((t.text or "") for t in tc.findall(f".//{A}t")).strip())
+        if any(row):
+            rows.append(row)
+    return rows
+
+
+def map_islands(shapes, warnings):
+    """Кабо-Верде: межостровная связанность — таблица + текст, без группы."""
+    title_s = next((s for s in shapes if s["name"] == "islands_title" and s["text"]), None)
+    if not title_s:
+        return None
+    sub_s = next((s for s in shapes if s["name"] == "islands_text_1"), None)
+    body_s = next((s for s in shapes if s["name"] == "isl_text"), None)
+    tbl_s = next((s for s in shapes if s["name"] == "rails_alt_islands_pop_share"), None)
+    parts = [s for s in (title_s, sub_s, body_s, tbl_s) if s]
+    x0 = min(s["x"] for s in parts)
+    y0 = min(s["y"] for s in parts)
+    x1 = max(s["x"] + s["w"] for s in parts)
+    y1 = max(s["y"] + s["h"] for s in parts)
+    group = {"x": x0, "y": y0, "w": x1 - x0, "h": y1 - y0}
+    table = ppt_table_rows(tbl_s["el"]) if tbl_s and tbl_s.get("el") is not None else []
+    header = table[0] if table else ["", ""]
+    data = table[1:] if len(table) > 1 else []
+    rows = [{"name": r[0] if r else "", "share": r[1] if len(r) > 1 else ""} for r in data]
+    props = {
+        "title": title_s["text"],
+        "subtitle": sub_s["text"] if sub_s else "",
+        "colName": header[0] if header else "Остров",
+        "colShare": header[1] if len(header) > 1 else "% населения",
+        "rows": rows,
+        "body": body_s["text"] if body_s else "",
+    }
+    return block("islands", group, props)
+
+
 def map_str_econ(shapes, group, warnings):
     tx = texts_under(shapes, group["path"])
     title_s = next((s for s in inside(shapes, group["path"]) if s["name"] == "str_econ_title" and s["text"]), None)
@@ -2801,6 +2843,9 @@ def build_slide(slide, meta, warnings):
         blocks.append(map_topcom_alt(shapes, group, warnings))
     for group, _m in ancestor_box(shapes, "str_econ_title", max_h=2.4, max_w=4):
         blocks.append(map_str_econ(shapes, group, warnings))
+    isl = map_islands(shapes, warnings)
+    if isl:
+        blocks.append(isl)
 
     blocks.extend(map_cells(shapes))
 

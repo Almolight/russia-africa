@@ -51,9 +51,9 @@
   height: calc(42px * var(--u, 1));
   padding: calc(6px * var(--u, 1)) calc(8px * var(--u, 1)) 0 0;
   box-sizing: border-box;
-  font-size: calc(24px * var(--u, 1));
+  font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 0.97;
   font-family: Arial, Helvetica, sans-serif;
   color: #000;
 }

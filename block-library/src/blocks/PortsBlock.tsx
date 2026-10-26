@@ -10,6 +10,8 @@ export type PortCard = {
   exportShare: string
   /** Отраслевые группы на одной строке с буллетами. Нет у части портов. */
   groups?: string[]
+  /** Текст вместо доли/групп (Килифи и т.п.). */
+  note?: string
 }
 
 export type PortsBlockProps = {
@@ -59,7 +61,7 @@ export function PortsBlock({
       <div className="ports">
         <h3 className="ports__title"><TextSwap text={title} /></h3>
         <p className="ports__caption"><TextSwap text={caption} /></p>
-        <div className="ports__sub"><TextSwap text={subtitle} /></div>
+        {subtitle ? <div className="ports__sub"><TextSwap text={subtitle} /></div> : null}
         <ul className="ports__list">
           {ports.map((p, i) => (
             <li key={i} className="ports__item">
@@ -72,6 +74,9 @@ export function PortsBlock({
                   <div className="ports__share">
                     <TextSwap text={SHARE_LINE[lang](p.importShare, p.exportShare)} />
                   </div>
+                ) : null}
+                {p.note ? (
+                  <div className="ports__note"><TextSwap text={p.note} /></div>
                 ) : null}
                 {p.groups && p.groups.length > 0 ? (
                   <>

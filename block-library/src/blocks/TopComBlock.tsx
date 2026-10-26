@@ -28,6 +28,7 @@ export type TopComBlockProps = {
   /** знаков после запятой у подписи бара, как numFmt 0.0% / 0.000% */
   labelDecimals?: number
   width?: number | string
+  height?: number | string
 }
 
 function fmtBarPct(value: number, decimals = 1) {
@@ -53,15 +54,17 @@ export function TopComBlock({
   barColor = '#4190CB',
   labelDecimals = 1,
   width = 606,
+  height,
 }: TopComBlockProps) {
   const [place1, place2] = placeLabel.split('\n')
   const ticks =
     xTicks && xTicks.length > 0 ? xTicks : [0, xMax]
   const { ref: chartRef, chartClass } = useChartEnter(items.map((i) => i.value).join('|'))
+  const dense = items.length >= 8
 
   return (
-    <BlockShell id="top_com" status={status} width={width} className="topcom-block">
-      <div className="topcom">
+    <BlockShell id="top_com" status={status} width={width} height={height} className="topcom-block">
+      <div className={dense ? 'topcom topcom--dense' : 'topcom'}>
         <h3 className="topcom__title"><TextSwap text={title} /></h3>
         {info ? <p className="topcom__info"><TextSwap text={info} /></p> : null}
         <div className="topcom__place">

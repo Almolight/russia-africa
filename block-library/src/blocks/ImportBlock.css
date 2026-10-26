@@ -194,15 +194,18 @@
 .import__axis {
   flex: none;
   position: relative;
-  height: calc(16px * var(--u, 1));
+  height: calc(18px * var(--u, 1));
   font-size: calc(12px * var(--u, 1));
   line-height: 1.1;
+  overflow: visible;
 }
 
-.import__axis span {
+.import__axis > span {
   position: absolute;
   top: calc(2px * var(--u, 1));
   transform: translateX(-50%);
+  white-space: nowrap;
+  width: max-content;
 }
 
 .import__source {

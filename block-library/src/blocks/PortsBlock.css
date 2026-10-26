@@ -37,7 +37,7 @@
 
 .ports__title {
   margin: 0 0 calc(6px * var(--u, 1));
-  font-size: calc(28px * var(--u, 1));
+  font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
   line-height: 1;
   color: #000;
@@ -97,10 +97,15 @@
 }
 
 .ports__share,
+.ports__note,
 .ports__groups-label {
   font-size: calc(18px * var(--u, 1));
   font-weight: 400;
   line-height: 1.3;
+}
+
+.ports__note {
+  white-space: pre-line;
 }
 
 .ports__groups {

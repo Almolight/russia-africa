@@ -148,9 +148,9 @@ export function ImportBlock({
           className="import__axis"
           style={{ marginLeft: `${COL_NAMES * 100}%`, width: `${COL_BARS * 100}%` }}
         >
-          {AXIS.map((tick, i) => (
+          {AXIS.map((tick) => (
             <span key={tick} style={{ left: `${tick}%` }}>
-              <NumberPopIn kind="chart" value={`${tick}%`} delayMs={i * 28} />
+              {tick}%
             </span>
           ))}
         </div>

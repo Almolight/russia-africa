@@ -51,14 +51,16 @@ export function RoadsBlock({
         <h3 className="roads__title"><TextSwap text={title} /></h3>
 
         <div className="roads__legend">
-          <span className="roads__leg roads__leg--paved">
-            <i style={{ background: pavedColor }} />
-            <TextSwap text={pavedName} />
-          </span>
-          <span className="roads__leg roads__leg--open">
-            <i style={{ background: unpavedColor }} />
-            <TextSwap text={unpavedName} />
-          </span>
+          <div className="roads__legend-items">
+            <span className="roads__leg">
+              <i style={{ background: pavedColor }} />
+              <TextSwap text={pavedName} />
+            </span>
+            <span className="roads__leg">
+              <i style={{ background: unpavedColor }} />
+              <TextSwap text={unpavedName} />
+            </span>
+          </div>
         </div>
 
         <div className={`roads__plot ${chartClass}`} ref={chartRef}>

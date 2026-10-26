@@ -52,9 +52,9 @@
   width: 40.94%;
   height: 12%;
   padding: calc(6px * var(--u, 1)) 0 0;
-  font-size: calc(24px * var(--u, 1));
+  font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
-  line-height: 1.05;
+  line-height: 0.97;
   color: #000;
 }
 
@@ -82,7 +82,7 @@
   background: #fff;
   border: 1px solid #b7b7b7;
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: visible;
 }
 
 .debt__cell {
@@ -98,6 +98,26 @@
   font-size: calc(13px * var(--u, 1));
   font-weight: 400;
   line-height: 1.15;
+  box-shadow: inset 0 0 0 1px #fff;
+  overflow: hidden;
+}
+
+.debt__cell.is-narrow {
+  justify-content: center;
+  padding: calc(4px * var(--u, 1)) 1px;
+  font-size: calc(12px * var(--u, 1));
+  line-height: 1.1;
+}
+
+.debt__overflow {
+  position: absolute;
+  z-index: 2;
+  padding-left: calc(6px * var(--u, 1));
+  font-size: calc(12px * var(--u, 1));
+  line-height: 1.15;
+  color: #111;
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 .debt__legend {

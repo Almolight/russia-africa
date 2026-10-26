@@ -16,11 +16,12 @@ import './AgroBlock.css'
 import { TextSwap } from '../motion/TextSwap'
 import { useBlockScale } from '../panel/blockScale'
 
-export type AgroSegmentKey = 'consumption' | 'processing' | 'export'
+export type AgroSegmentKey = 'production' | 'consumption' | 'processing' | 'export'
 
 export type AgroCrop = {
   name: string
-  consumption: number
+  production: number
+  consumption?: number
   processing?: number
   export?: number
 }
@@ -46,7 +47,8 @@ export type AgroBlockProps = {
 }
 
 const DEFAULT_SERIES: AgroSeries[] = [
-  { key: 'consumption', label: 'Потребление и др.', color: '#112C3F' },
+  { key: 'production', label: 'Производство', color: '#112C3F' },
+  { key: 'consumption', label: 'Потребление и др.', color: '#1E5A82' },
   { key: 'processing', label: 'Переработка', color: '#4190CB' },
   { key: 'export', label: 'Экспорт', color: '#C0DAEE' },
 ]
@@ -83,21 +85,35 @@ function segmentValue(value: unknown, payload: Record<string, unknown> | undefin
   return num(value)
 }
 
+function formatAgroQty(n: number): string {
+  if (n >= 10) return String(Math.round(n))
+  if (n >= 1) {
+    const t = Math.round(n * 10) / 10
+    return Number.isInteger(t) ? String(t) : t.toFixed(1)
+  }
+  if (n >= 0.1) return (Math.round(n * 10) / 10).toFixed(1)
+  if (n >= 0.01) return (Math.round(n * 100) / 100).toFixed(2)
+  return String(Math.round(n * 1000) / 1000)
+}
+
 function SegmentLabel({ x, y, width, height, value, payload, dataKey }: LabelProps) {
   const n = segmentValue(value, payload, dataKey)
   const w = num(width) ?? 0
   const h = num(height) ?? 0
-  if (n == null || n < 0.5) return null
-  const shown = Math.round(n)
-  if (shown <= 0 || w < 4) return null
+  if (n == null || n < 0.0005) return null
+  const shown = formatAgroQty(n)
+  if (shown === '0' || shown === '0.00') return null
+  const minW = 7 + shown.length * 7
+  if (w < minW) return null
+  const dark = dataKey === 'export'
   return (
     <ChartNumberSvg
       x={(num(x) ?? 0) + w / 2}
       y={(num(y) ?? 0) + h / 2}
-      value={String(shown)}
-      className="agro__seg-label"
-      width={Math.max(22, Math.min(w, 48))}
-      height={Math.max(16, Math.min(h, 22))}
+      value={shown}
+      className={dark ? 'agro__seg-label agro__seg-label--dark' : 'agro__seg-label'}
+      width={Math.min(w - 1, Math.max(minW, shown.length * 7))}
+      height={Math.max(14, Math.min(h, 18))}
     />
   )
 }
@@ -114,8 +130,10 @@ export function AgroBlock({
   xMax = 4,
   xTicks,
 }: AgroBlockProps) {
-  const data = crops.map((c) => ({
-    name: c.name,
+  // Категория — индекс, не имя: иначе одинаковые подписи сливают ряды.
+  const data = crops.map((c, i) => ({
+    row: String(i),
+    production: c.production ?? 0,
     consumption: c.consumption ?? 0,
     processing: c.processing ?? 0,
     export: c.export ?? 0,
@@ -126,15 +144,28 @@ export function AgroBlock({
       : Array.from({ length: 5 }, (_, i) => Math.round((xMax * i) / 4))
   const u = useBlockScale()
   const { ref: chartRef, chartClass } = useChartEnter(
-    crops.map((c) => `${c.consumption}|${c.processing ?? 0}|${c.export ?? 0}`).join(';'),
+    crops
+      .map(
+        (c) =>
+          `${c.production}|${c.consumption ?? 0}|${c.processing ?? 0}|${c.export ?? 0}`,
+      )
+      .join(';'),
   )
   const xTick = useMemo(
     () =>
       makeAxisTickPop({
-        fontSize: 15 * u,
+        fontSize: Math.max(12, 15 * u),
         fill: '#111',
-        dy: 2,
-        height: Math.round(16 * u),
+        dy: 3,
+        height: Math.max(18, Math.round(20 * u)),
+        width: 42,
+        formatter: (v) => {
+          const n = typeof v === 'number' ? v : Number(v)
+          if (!Number.isFinite(n)) return String(v ?? '')
+          if (Math.abs(n) < 1e-12) return '0'
+          if (n >= 10) return String(Math.round(n))
+          return n.toFixed(3).replace(/\.?0+$/, '')
+        },
       }),
     [u],
   )
@@ -159,8 +190,8 @@ export function AgroBlock({
               <BarChart
                 layout="vertical"
                 data={data}
-                margin={{ top: 4 * u, right: 16 * u, left: 12 * u, bottom: 2 }}
-                barCategoryGap="12%"
+                margin={{ top: 4 * u, right: 8 * u, left: 4 * u, bottom: 2 }}
+                barCategoryGap="8%"
               >
                 <XAxis
                   type="number"
@@ -176,11 +207,12 @@ export function AgroBlock({
                 />
                 <YAxis
                   type="category"
-                  dataKey="name"
+                  dataKey="row"
                   width={1}
                   tick={false}
                   axisLine={axisLine}
                   tickLine={false}
+                  reversed={false}
                 />
                 {series.map((s) => (
                   <Bar
@@ -188,7 +220,7 @@ export function AgroBlock({
                     dataKey={s.key}
                     stackId="crop"
                     fill={s.color}
-                    maxBarSize={36 * u}
+                    maxBarSize={48 * u}
                     isAnimationActive={false}
                   >
                     <LabelList

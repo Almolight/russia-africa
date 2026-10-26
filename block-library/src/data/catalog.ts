@@ -37,7 +37,7 @@ export const CATALOG: CatalogEntry[] = [
     chart: 'BAR_STACKED',
     status: 'review',
     story: 'Blocks/Agro',
-    notes: 'Сверка со скрином Бурунди; stacked consumption/processing/export',
+    notes: 'FAO-таблица; stacked production/processing/export',
   },
   {
     id: 'food',

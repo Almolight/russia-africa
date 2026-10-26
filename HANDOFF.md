@@ -1,7 +1,7 @@
 # Handoff · Россия–Африка · интерактивная панель
 
 **Дата:** 2026-10-26  
-**Продукт:** hash-роутер панель (мокup chrome 1920×1080): главная 54 страны → страна → тема. Live-блоки из `deck.json` + направления. Языки RU / EN / FR.
+**Продукт:** hash-роутер панель (холст 1920×1080, на окне `zoom` целиком: Full HD ×1, 4K ×2): главная 54 страны → страна → тема. Live-блоки из `deck.json` + направления. Языки RU / EN / FR.
 
 ---
 
@@ -35,7 +35,8 @@ Junction: `d:\Projects\russia-africa` → тот же репо. **Storybook не
 |------|-----|
 | CSS | `block-library/src/kiosk/kiosk.css` — overflow/touch-action/user-select; media `pointer-events: none` + no-drag |
 | JS | `block-library/src/kiosk/installKioskGuards.ts` — Ctrl+wheel/keys, pinch, multi-touch, contextmenu, dragstart (`passive: false`); вызов из `main.tsx` |
-| Флаги | `scripts/windows/open-kiosk.ps1` — `--kiosk`, `--disable-pinch`, `--overscroll-history-navigation=0`, Translate/infobars |
+| Флаги | `scripts/windows/open-kiosk.ps1` — `--kiosk`, `--disable-pinch`, `--overscroll-history-navigation=0`, Translate/infobars. `--force-device-scale-factor=1` на обоих экранах |
+| Кадр | `shellZoom.ts` — `zoom` на `.ra`: `min(окно / 1920, окно / 1080)`, на 1920×1080 и 3840×2160 ровно 1 и 2 |
 | Opt-in | `.kiosk-scroll` / `.kiosk-keys` / `.kiosk-hit` — точечно, не на viewport |
 
 Не возвращать `user-select: text` и `touch-action: pan/manipulation` на весь экран. Свой drag — pointer capture, не HTML5 DnD; на img `draggable={false}`.
@@ -54,7 +55,8 @@ Junction: `d:\Projects\russia-africa` → тот же репо. **Storybook не
 | `_deck_analysis/` | extract, apply RU/i18n, maps/PDF crops, BLOCKS.md |
 
 Данные: `block-library/src/data/deck.json` — **54 страны**, у всех в каталоге `hasDeck: true`.  
-Каталог: `src/panel/countryCatalog.ts`.
+Каталог: `src/panel/countryCatalog.ts`. Короткое имя `ru/en/fr` и официальное `ruFull/enFull/frFull` (список Word, скрипт `_apply_country_names.py`). Порядок массива — список дашборда; на экране сортировка A–Z текущего языка (`catalogSorted`).  
+`deck` `chrome.title` и `countryName()` в UI **не** используются.
 
 **Пайплайн данных**
 
@@ -64,6 +66,9 @@ Junction: `d:\Projects\russia-africa` → тот же репо. **Storybook не
 | `apply_ru_decks.py` | RU 19+35 → `deck.json`, graft EN/FR если RU-текст не менялся |
 | `apply_i18n_decks.py` | EN/FR 19+35 → overlay строк на текущий `deck.json` (геометрия/цифры RU) |
 | `export_theme_lang_jpgs.py` | PPTX тем → `public/theme/theme_{1–7}_{en,fr}.jpg` (2200×1238) |
+| `_apply_country_names.py` | Короткие и полные имена → `countryCatalog.ts` (опечатки Word поправлены в скрипте) |
+| `apply_agro_xlsx.py` | FAO xlsx → ряды `agro` в `deck.json`. Прогон 2026-10-26: **0 правок** (уже совпадает). Нет блока agro: angola, cabo-verde, comoros, gabon, liberia, rwanda, uganda. `#N/A`: eq-guinea, eritrea |
+| `_apply_theme_crops.py` | Расширение кропов тем под EN/FR (`_theme_crop_fix.json`). **В `themeLayouts.ts` не записано** — раскладка всё ещё исходный TL |
 
 Сопоставление стран — **по id/имени** (`country_meta_by_title` + aliases).  
 `extract_deck.COUNTRIES` — неполный список; полные 54 — `CATALOG` в `_probe_titles.py` (apply_ru / apply_i18n подставляют его).  
@@ -98,7 +103,7 @@ App.tsx
 | Оси Recharts | `src/blocks/shared/chartAxis.ts` (`axisLine` / `tickLine` / `plotFoot`) |
 | Тема | `src/panel/ThemePage.tsx` + `themeLayouts.ts` (`themeLayoutImg`) |
 | Блоки | `src/panel/BlockView.tsx` + `localizeDeep` |
-| Каталог 54 | `src/panel/countryCatalog.ts` |
+| Каталог 54 | `src/panel/countryCatalog.ts` (`catalogName` короткое, `catalogFullName` официальное) |
 | UI-строки | `src/panel/ui.ts` |
 | Стили chrome | `src/panel/panel.css` |
 | Колода | `src/data/deck.json` |
@@ -110,9 +115,10 @@ App.tsx
 
 1. Главная → `#/c/{id}`.
 2. Правый столбец «Направления» (`DirsColumn`, sibling слайда) → `#/c/{id}/t/{themeId}`.
-3. Футер страны/темы: Главная · pill страны (дропдаун всех 54) · RU/EN/FR · `logo_russia_africa_white.png`. Главная: тот же лого слева. Росконгресс на главной **скрыт** (файлы `public/brand/logo_roscongress_*` остаются).
-4. Idle-warn ~60с / 10с предупреждение. **Сейчас выкл.:** `IDLE_ENABLED = false` в `PanelApp.tsx` (вернуть `true`).
-5. Уход со страны: fade стадии (`MOTION_DASH_EXIT`) и slide-out плиток dirs, затем роут. Синий фон колонки остаётся; `is-hold` прячет только плитки между exit и enter.
+3. Имена: главная, дропдаун, pill футера и чип «назад» на теме — **короткие** (`catalogName`). Заголовок странового слайда, заглушка без deck и `document.title` — **официальные** (`catalogFullName`), uppercase 36px, `max-width: 1260px`. Главная и дропдаун — A–Z языка, не порядок списка.
+4. Футер страны/темы: Главная · pill страны (дропдаун всех 54) · RU/EN/FR · `logo_russia_africa_white.png`. Главная: тот же лого слева. Росконгресс на главной **скрыт** (файлы `public/brand/logo_roscongress_*` остаются; исходники комплекта — папка `Logo/`, в UI не подключены).
+5. Idle-warn ~60с / 10с предупреждение, затем главная и язык RU. `IDLE_ENABLED = true` в `PanelApp.tsx`.
+6. Уход со страны: fade стадии (`MOTION_DASH_EXIT`) и slide-out плиток dirs, затем роут. Синий фон колонки остаётся; `is-hold` прячет только плитки между exit и enter.
 
 Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `finance` · `info` · `urban` · `human`.  
 В каталоге ещё бывают `gov` · `tech` — без TL-layout → fallback.
@@ -121,11 +127,11 @@ Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `fi
 
 ## Страновые слайды
 
-Одинаковый chrome: заголовок, **SEPY** `[128, 403, 677, 952]`, `.ra-sep` (ромбы, `z-index: 4`), `ra-dirs`.
+Одинаковый chrome: заголовок = `catalogFullName` (не текст слайда PPT), **SEPY** `[128, 403, 677, 952]`, `.ra-sep` (ромбы, `z-index: 4`), `ra-dirs`.
 
 Контент в **3 полосы (lanes)** между SEPY. Ряд **слева-сверху** (не центрировать). Сетка CSS **3 равные колонки** (`.ra-lane__row--grid`); `energy` / `tourism` (или `w ≥ 4.8″`) — `.ra-lane__cell--span2`, ровно две колонки вместе с промежутком, не ~1.5. Один блок `w ≥ 7.2″` (`digit` ~10″) — `.ra-lane__cell--span3` на всю строку. Ширины **не** из PPTX `b.w`. Буквы и `--u` — contain (`blockFit`); оболочка блока — **100% ячейки**, иначе карточка уже колонки.
 
-`STRETCH_CHARTS` (`food` `water` `agro` `tourism`) и **`digit`** — `fitH` = полная высота ячейки. Остальные считают `--u` от `boxH − LANE_PAD_Y`, но рамка всё равно на всю ячейку.
+`STRETCH_CHARTS` (`food` `water` `agro` `tourism` `food-alt` `agro-alt`) и **`digit`** — `fitH` = полная высота ячейки. Остальные считают `--u` от `boxH − LANE_PAD_Y`, но рамка всё равно на всю ячейку.
 
 Отступы: сверху **12px**, снизу **6px** (`LANE_PAD_Y` / `LANE_PAD_BOTTOM`); по бокам **16px** (`LANE_PAD_X`, padding полосы). Между колонками **40px** (`CELL_GAP`) — как на слайде PPT, не 14. Ячейки `overflow: visible` (подписи столбцов).
 
@@ -137,7 +143,7 @@ Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `fi
 
 ## Тематические экраны
 
-- Кропы из растра: `THEME_LAYOUTS` в `themeLayouts.ts` (координаты из touchpanel TL).
+- Кропы из растра: `THEME_LAYOUTS` в `themeLayouts.ts` — **одна** раскладка на все языки, координаты исходного touchpanel TL. Расширение под обрез EN/FR посчитано (`_theme_crop_fix.json`), в файл **не** применено.
 - Картинка по языку: `themeLayoutImg(layout, lang)` → `/theme/theme_N_{ru|en|fr}.jpg`.
 - Ассеты: `public/theme/theme_{1–7}_{ru,en,fr}.jpg` (все 2200×1238).
 - Переэкспорт EN/FR: `python _deck_analysis/export_theme_lang_jpgs.py`.
@@ -147,10 +153,11 @@ Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `fi
 
 ## Fit / резкость
 
-- **Не** `transform: scale` / zoom на блок — мылит ClearType.
+- Кадр `.ra` на всё окно — Chromium `zoom` (`shellZoom.ts`). На блок `transform: scale` / zoom не ставить: мылит ClearType.
 - `blockFit` + CSS `calc(Npx * var(--u))` + `useBlockScale()` для Recharts. Оболочка в ячейке — `width/height: 100%`; `--u` не задаёт ширину карточки.
 - `BLOCK_DESIGN` — родной холст 192 PPI. **tourism: 1260×350** (кегль/`--u`; серая KPI-панель **не** от этого холста — стык с 3-й колонкой сетки).
-- `BOX_NATIVE`: `map`, `digit`, `treemap-cell`, `*-alt`, `str-econ` — нет `BLOCK_DESIGN`; геометрия в дюймах/`box`.
+- `BOX_NATIVE` (scale 1, геометрия ячейки): `map`, `digit`, `treemap-cell`, `food-alt`, `ports-alt`, `top-com-alt`. `top-com-alt` есть и в `BLOCK_DESIGN`, но `BOX_NATIVE` побеждает.
+- `BLOCK_DESIGN` у alt, которые **не** в `BOX_NATIVE`: `rails-alt` 576×354, `agro-alt` 606×350, `str-econ` 606×350, `islands` 602×345.
 - **`digit`:** `blockFit` всегда считает `--u` от native `w×h×192` к ячейке (не только узкие `< 6″`). `DigitBlock` масштабирует left/top/font через `useBlockScale()`. Без этого холст ~1914×352 вылезает из полосы.
 - Узкий `pop` — отдельная ветка в `blockFit`.
 - Оси: `strokeWidth: 1` + `shapeRendering: crispEdges` (`chartAxis.ts` + CSS `.recharts-cartesian-axis-line`). Не 1.25 / 1.3.
@@ -175,6 +182,7 @@ Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `fi
 ## i18n
 
 - Тексты в deck — `LString` `{ru, en?, fr?}` (`localize.ts`).
+- Имена стран на экране — каталог, не `LString` слайда. `catalogName` / `catalogFullName`.
 - `localizeDeep` в `BlockView`; UI chrome — `UI[lang]` (`ui.ts`).
 - Overlay EN/FR **не** трогает геометрию/`SKIP_KEYS` (x/y/w/h/цвета/числа).
 - Блоки матчятся по **type + порядок (y,x)**; digit `notes` — по координатам.
@@ -200,7 +208,7 @@ Theme ids с layout (7 брошюра): `food` · `energy` · `logistics` · `fi
 **TextSwap** (`TextSwap.tsx` + `text-swap.css`):  
 exit ↑opacity → смена текста → enter-start ↓ → rest. **Без blur** (на киоске даёт mid-hitch).  
 `--text-swap-dur: 150ms`, сдвиг 4px. CSS **обязан** иметь `transition` на `.t-text-swap`.  
-Сетка главной: `key={lang}` — remount, плитки заново `raUp`.
+Сетка главной: `key={lang}` — remount и новый A–Z, плитки заново `raUp`.
 
 **Последовательность входа на страну**
 
@@ -232,7 +240,7 @@ exit ↑opacity → смена текста → enter-start ↓ → rest. **Бе
 ## Блоки (заметки по вёрстке)
 
 В `BlockView`:  
-`food` `water` `agro` `energy` `pop` `edu` `health` `top-com` `roads` `rails` `ports` `tourism` `import` `investors` `gdp` `debt` `digit` `map` + alt / `str-econ`.
+`food` `water` `agro` `energy` `pop` `edu` `health` `top-com` `roads` `rails` `ports` `tourism` `import` `investors` `gdp` `debt` `digit` `map` + `food-alt` `agro-alt` `rails-alt` `ports-alt` `top-com-alt` `str-econ` `islands` `treemap-cell`. В текущем `deck.json` типа `map` нет.
 
 Типографика (192 dpi): секция **24px** · блок 16px · info/source 13px · Arial.
 
@@ -247,7 +255,12 @@ exit ↑opacity → смена текста → enter-start ↓ → rest. **Бе
 | `ports` | title из слайда; share/groups-шаблоны в компоненте по `lang`; кегль title 28 / body 18 (× `--u`) |
 | `health` | 4–6 метрик. Младенческая смертность и **число коек** — `benchmark` + `benchmarkLabel`, не `rank`. Койки: в PPT два `beds_per_10000` (страна слева, `12` справа) + TextBox «среднее по Африке / в 2021 г.» |
 | `rails` | `statusTitle` — эвристики RU/EN/FR («статусу» / status / statut) |
-| `rails-alt` | Заголовок 24px, одна строка (`nowrap`). Серая плашка `#F2F2F2` (PPT bg1 lumMod 95%). Две колонки — `pieces` role `col`, пункты по `\n`, маркеры ▪, кегль колонок **13px**. Не `fracStyle` sizePt без override — на ячейке ~9px. 4 страны: eq-guinea, guinea-bissau, libya, mali |
+| `rails-alt` | Заголовок 24px, одна строка (`nowrap`). Серая плашка `#F2F2F2` (PPT bg1 lumMod 95%). Две колонки — `pieces` role `col`, пункты по `\n`, маркеры ▪, кегль колонок **13px**. Не `fracStyle` (функция в `AltBlocks.tsx` мёртвая и роняет `tsc`). 4 страны: eq-guinea, guinea-bissau, libya, mali |
+| `ports-alt` | `BOX_NATIVE`. Поток, не абсолют PPT: заголовок, подзаголовок, две колонки коридоров, иконка грузовика, комментарий (`pieces` role heading/title/caption/main/alt/comment). 2 страны: mali, uganda |
+| `islands` | Только cabo-verde (`w` ~3.1″, одна колонка). `BLOCK_DESIGN` 602×345. Заголовок 24px, таблица остров / % населения, справа текст. Доли — строки, без TextSwap |
+| `str-econ` | `BLOCK_DESIGN` 606×350. 3 страны: comoros, seychelles, somalia |
+| `top-com-alt` | `BOX_NATIVE` (запись в `BLOCK_DESIGN` не используется). 3 страны: eswatini, south-sudan, chad |
+| `food-alt` / `agro-alt` | Только eq-guinea. `food-alt` — `BOX_NATIVE` + stretch; `agro-alt` — `BLOCK_DESIGN` + stretch |
 
 `food`: `sectionTitle` + `headline`.  
 `water`: `headline` на линии food.headline.
@@ -266,14 +279,17 @@ exit ↑opacity → смена текста → enter-start ↓ → rest. **Бе
 - Fit через `--u` (без zoom); tourism 1260 + KPI в 3-ю колонку сетки; digit/energy/agro/food/water/ports правки.
 - Motion: rise блоков; графики одним залпом ближе к концу rise всего слайда (`seriesHide` до старта); pop-in цифр на 82% роста и тики осей (`AxisTickPop`) один раз; TextSwap и dash-exit **без blur**.
 - Dirs: синяя колонка стабильна между странами; анимируются только плитки (enter / dir-exit / hold). SEPY вместе с rise (`40 + i*70`), не после `riseDoneMs`.
-- Главная: логотип Росконгресса скрыт.
+- Главная: логотип Росконгресса скрыт. Сетка и дропдаун — короткие имена, A–Z языка.
+- Заголовок страны и `document.title` — официальное имя из каталога (`ruFull` / `enFull` / `frFull`), не заголовок слайда PPT.
+- **islands** (cabo-verde), **ports-alt** (mali, uganda) — живые блоки, не заглушки.
+- Agro сверен с FAO xlsx (`apply_agro_xlsx.py`): расхождений нет.
 - Киоск: `--force-device-scale-factor=1` для резкости FHD.
 - Оси графиков: единая толщина 1px + crispEdges (`chartAxis.ts`).
 - GDP: контрастные линии (золото / синий / зелёный), `deck.json` не трогать.
 - Сетка слайда: 3 равные колонки, span 2 = ровно две, span 3 = вся строка (`digit`); карточка на всю ячейку (не letterbox). Зазор колонок **40px**, боковые поля **16px**. Оси ряда food/water/agro на одной линии.
 - **tourism:** цифра donut в центре кольца; серая панель = 3-я колонка сетки (`50% + 20px`), на всю высоту ячейки (`STRETCH_CHARTS`).
 - **digit:** вписывается в полосу (`--u` + span 3); не рисовать в абсолютных px 192 PPI без scale.
-- Idle временно выкл. (`IDLE_ENABLED`).
+- Idle: 60 с без касания на стране или теме — предупреждение 10 с, затем главная и RU.
 - LAN-dev: `npm run dev -- --host 0.0.0.0 --port 5173`.
 - **rails-alt:** как PPT — плашка, две колонки с буллетами, заголовок 24px / текст 13px (`AltBlocks.tsx` + `AltBlocks.css`).
 - **energy:** `16%` + «среднее по Африке в 2023 г.» на все 35 стран с рядом потерь (`el_losses_africa` → `rank`/`note`; extract: `split_el_africa`).
@@ -281,12 +297,13 @@ exit ↑opacity → смена текста → enter-start ↓ → rest. **Бе
 
 ### Открыто (по приоритету)
 
-1. Вычитка визуала по странам (плотность при fit, edge-cases alt-блоков, длинные EN/FR строки).
+1. Вычитка визуала по странам (плотность при fit, edge-cases alt-блоков, длинные EN/FR строки). Длинные официальные названия в заголовке (uppercase 36px, max-width 1260) — не заходить на первую полосу SEPY.
 2. Пустые/кривые `comment` у food/water vs PPT, если всплывут.
 3. `MOTION_NUMBER_POP` по запросу.
 4. Map-layout — только если карты снова попадут в extract.
-5. Senegal EN digit: на слайде нет «International fiber…» — EN падает на RU через localize fallback.
-6. `npm run build` падает на типах `GdpBlock.tsx` (ось `tick` / `x: string \| number`) — к визуалу GDP не относится; киоск пока от уже собранного `dist` или `vite` dev.
+5. Senegal EN digit: у первой подписи легенды («Международные оптоволоконные кабели») нет `en` — localize падает на RU. Остальные подписи EN есть. У Анголы в той же строке британское *fibre*.
+6. Кропы тем под обрез EN/FR посчитаны (`_theme_crop_fix.json`), в `THEME_LAYOUTS` не залиты. Сейчас одна раскладка TL на все языки.
+7. `npm run build` падает на `TS6133`: неиспользуемый `fracStyle` в `AltBlocks.tsx` (~909). К визуалу не относится (`rails-alt` его не вызывает). Ось GDP (`GdpYearTick`, `x: string | number`) уже собирается. Киоск — от уже собранного `dist` или `vite` dev.
 
 ---
 

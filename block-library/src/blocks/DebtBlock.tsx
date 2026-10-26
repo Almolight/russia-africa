@@ -30,15 +30,23 @@ export type DebtBlockProps = {
   width?: number | string
 }
 
-type Rect = DebtCell & { x: number; y: number; w: number; h: number }
+type Rect = DebtCell & {
+  x: number
+  y: number
+  w: number
+  h: number
+  extra?: DebtCell[]
+}
 
 /** Как в PPTX-treemap: ячейки одного цвета режет белая полоса. */
 const MAP_W = 337
 const MAP_H = 240
-const GAP = 1
+const GAP = 3
+/** Уже этой доли карты не хватает на подписи — не дробить колонку, вынести имена наружу. */
+const MIN_REST_W = 0.08
 
 function visible(value: number) {
-  return Math.round(value * 100) > 0
+  return value >= 0.001
 }
 
 function frame(r: Rect) {
@@ -88,13 +96,18 @@ function layout(columns: DebtColumn[]): Rect[] {
       rects.push({ ...first, x, y: 0, w, h: 1 })
     } else {
       const firstW = (w * first.value) / colSum
-      rects.push({ ...first, x, y: 0, w: firstW, h: 1 })
-      const restSum = rest.reduce((s, c) => s + c.value, 0)
-      let ry = 0
-      for (const cell of rest) {
-        const rh = cell.value / restSum
-        rects.push({ ...cell, x: x + firstW, y: ry, w: w - firstW, h: rh })
-        ry += rh
+      const restW = w - firstW
+      if (restW < MIN_REST_W) {
+        rects.push({ ...first, x, y: 0, w, h: 1, extra: rest })
+      } else {
+        rects.push({ ...first, x, y: 0, w: firstW, h: 1 })
+        const restSum = rest.reduce((s, c) => s + c.value, 0)
+        let ry = 0
+        for (const cell of rest) {
+          const rh = cell.value / restSum
+          rects.push({ ...cell, x: x + firstW, y: ry, w: restW, h: rh })
+          ry += rh
+        }
       }
     }
     x += w
@@ -136,10 +149,11 @@ export function DebtBlock({
         <div className={`debt__map ${chartClass}`} ref={chartRef}>
           {rects.map((r, i) => {
             const box = frame(r)
+            const narrow = r.w < 0.14
             return (
               <div
                 key={i}
-                className="debt__cell"
+                className={`debt__cell${narrow ? ' is-narrow' : ''}`}
                 style={{
                   left: box.left,
                   top: box.top,
@@ -155,6 +169,20 @@ export function DebtBlock({
               </div>
             )
           })}
+          {rects.flatMap((r, i) =>
+            (r.extra ?? []).map((cell, ei) => (
+              <span
+                key={`x-${i}-${ei}`}
+                className="debt__overflow"
+                style={{
+                  left: `${(r.x + r.w) * 100}%`,
+                  top: `${(0.34 + ei * 0.12) * 100}%`,
+                }}
+              >
+                <TextSwap text={`${cell.name.replace(/\.*$/, '')}.`} />
+              </span>
+            )),
+          )}
         </div>
 
         <div className="debt__legend">

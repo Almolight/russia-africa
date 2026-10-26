@@ -51,7 +51,7 @@
   width: calc(261px * var(--u, 1));
   height: calc(42px * var(--u, 1));
   padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
-  font-size: calc(24px * var(--u, 1));
+  font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
   line-height: 1.05;
   z-index: 1;

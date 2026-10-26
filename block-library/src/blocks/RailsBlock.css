@@ -1,11 +1,3 @@
-/*
-  rails, Египет. 192 dpi (1″ = calc(192px * var(--u, 1))), координаты от левого края группы.
-  Заголовок и статус 9 pt → 24 px, b. Километраж и ранг 12 pt → 32 px, b нет. Подпись 7 pt → 19 px.
-  Легенда 5 pt → 13 px. Подписи сегментов 6 pt → 16 px, b=0.
-  Ранг accent5 #9A4937. Источник 5 pt, italic из lstStyle.
-  Столбец: plot manualLayout + gapWidth 70, одна категория.
-*/
-
 .rails-block {
   padding: 0;
   overflow: visible;
@@ -29,9 +21,13 @@
 }
 
 .rails {
-  position: relative;
+  display: flex;
+  flex-direction: column;
   width: 100%;
   height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0 calc(10px * var(--u, 1)) calc(4px * var(--u, 1));
   background: #fff;
   font-family: Arial, Helvetica, sans-serif;
   color: #000;
@@ -39,51 +35,36 @@
 
 .rails__title,
 .rails__status,
-.rails__km,
-.rails__rank,
+.rails__kpis,
 .rails__legend,
 .rails__bar,
 .rails__source {
-  position: absolute;
+  position: relative;
   margin: 0;
   box-sizing: border-box;
-}
-
-.rails__title,
-.rails__status {
-  left: calc(7px * var(--u, 1));
-  width: calc(446px * var(--u, 1));
-  height: calc(42px * var(--u, 1));
-  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
-  font-size: calc(24px * var(--u, 1));
-  font-weight: 700;
-  line-height: 1;
+  flex: none;
 }
 
 .rails__title {
-  top: 0;
+  padding: calc(6px * var(--u, 1)) calc(2px * var(--u, 1)) 0;
+  font-size: calc(28px * var(--title-u, var(--u, 1)));
+  font-weight: 700;
+  line-height: 1.05;
 }
 
-.rails__status {
-  top: calc(131px * var(--u, 1));
-  width: calc(393px * var(--u, 1));
+.rails__kpis {
+  display: flex;
+  align-items: flex-start;
+  gap: calc(24px * var(--u, 1));
+  padding: calc(8px * var(--u, 1)) calc(8px * var(--u, 1)) calc(4px * var(--u, 1));
 }
 
 .rails__km,
 .rails__rank {
-  top: calc(42px * var(--u, 1));
-  height: calc(81px * var(--u, 1));
-  padding: calc(10px * var(--u, 1)) calc(19px * var(--u, 1)) 0;
-}
-
-.rails__km {
-  left: calc(19px * var(--u, 1));
-  width: calc(200px * var(--u, 1));
+  min-width: 0;
 }
 
 .rails__rank {
-  left: calc(198px * var(--u, 1));
-  width: calc(228px * var(--u, 1));
   color: #9a4937;
 }
 
@@ -101,40 +82,46 @@
   font-size: calc(19px * var(--u, 1));
   font-weight: 400;
   line-height: 1.05;
-  white-space: nowrap;
+}
+
+.rails__status {
+  padding: calc(8px * var(--u, 1)) calc(2px * var(--u, 1)) calc(6px * var(--u, 1));
+  font-size: calc(24px * var(--u, 1));
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .rails__legend {
-  left: calc(27px * var(--u, 1));
-  top: calc(182px * var(--u, 1));
-  margin: 0;
-  padding: 0;
-  list-style: none;
   display: flex;
-  flex-wrap: nowrap;
-  gap: calc(10px * var(--u, 1));
-  width: calc(560px * var(--u, 1));
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(6px * var(--u, 1)) calc(12px * var(--u, 1));
+  padding: 0 calc(2px * var(--u, 1)) calc(6px * var(--u, 1));
+  list-style: none;
   font-size: calc(13px * var(--u, 1));
   font-weight: 400;
-  line-height: 1;
+  line-height: 1.15;
+}
+
+.rails__legend li {
+  display: flex;
+  align-items: center;
   white-space: nowrap;
 }
 
 .rails__legend i {
-  display: inline-block;
+  display: block;
   width: calc(10px * var(--u, 1));
   height: calc(10px * var(--u, 1));
   margin-right: calc(5px * var(--u, 1));
-  vertical-align: -1px;
+  flex: none;
 }
 
 .rails__bar {
-  left: calc(25px * var(--u, 1));
-  right: calc(30px * var(--u, 1));
-  top: calc(207px * var(--u, 1));
-  width: auto;
-  height: calc(50px * var(--u, 1));
   display: flex;
+  height: calc(50px * var(--u, 1));
+  margin: 0 calc(4px * var(--u, 1));
+  flex: none;
 }
 
 .rails__seg {
@@ -153,11 +140,8 @@
 }
 
 .rails__source {
-  left: 0;
-  top: calc(289px * var(--u, 1));
-  width: calc(613px * var(--u, 1));
-  height: calc(52px * var(--u, 1));
-  padding: calc(10px * var(--u, 1)) calc(19px * var(--u, 1)) 0;
+  margin-top: auto;
+  padding: calc(8px * var(--u, 1)) calc(8px * var(--u, 1)) 0;
   font-size: calc(13px * var(--u, 1));
   font-style: italic;
   font-weight: 400;

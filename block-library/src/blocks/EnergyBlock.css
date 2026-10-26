@@ -42,13 +42,7 @@
 }
 
 .energy__title,
-.energy__metric-label,
-.energy__pct,
-.energy__year,
-.energy__rank,
-.energy__note,
 .energy__source,
-.energy__rule,
 .energy__gen {
   position: absolute;
   margin: 0;
@@ -62,22 +56,56 @@
   width: calc(261px * var(--u, 1));
   height: calc(42px * var(--u, 1));
   padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
-  font-size: calc(28px * var(--u, 1));
+  font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
   line-height: 1.05;
 }
 
 .energy__metrics {
+  position: absolute;
+  left: 0;
+  top: calc(42px * var(--u, 1));
+  bottom: calc(32px * var(--u, 1));
+  width: calc(620px * var(--u, 1));
+  z-index: 1;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: calc(10px * var(--u, 1)) calc(8px * var(--u, 1)) calc(8px * var(--u, 1)) calc(8px * var(--u, 1));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  box-sizing: border-box;
+}
+
+.energy__metric {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(72px, 0.7fr) minmax(88px, 0.95fr);
+  column-gap: calc(8px * var(--u, 1));
+  align-items: start;
+  flex: 1 1 0;
+  min-height: 0;
+  padding: calc(12px * var(--u, 1)) calc(8px * var(--u, 1)) calc(12px * var(--u, 1)) calc(12px * var(--u, 1));
+}
+
+.energy__metric + .energy__metric {
+  border-top: 1px dashed #a6a6a6;
 }
 
 .energy__metric-label {
   font-size: calc(15px * var(--u, 1));
   font-weight: 400;
-  line-height: 1.15;
-  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  line-height: 1.2;
+  padding: calc(4px * var(--u, 1)) calc(8px * var(--u, 1)) 0 0;
+}
+
+.energy__metric-val,
+.energy__metric-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: calc(6px * var(--u, 1));
+  min-width: 0;
+  padding-top: calc(2px * var(--u, 1));
 }
 
 .energy__pct,
@@ -85,7 +113,6 @@
   font-size: calc(31px * var(--u, 1));
   font-weight: 400;
   line-height: 1;
-  padding: calc(4px * var(--u, 1)) calc(8px * var(--u, 1)) 0 calc(11px * var(--u, 1));
 }
 
 .energy__rank {
@@ -96,7 +123,6 @@
   font-size: calc(13px * var(--u, 1));
   font-weight: 400;
   line-height: 1;
-  padding: calc(5px * var(--u, 1)) calc(11px * var(--u, 1)) 0;
   color: #000;
 }
 
@@ -104,121 +130,13 @@
   font-size: calc(13px * var(--u, 1));
   font-weight: 400;
   font-style: normal;
-  line-height: 1.05;
-  padding: calc(2px * var(--u, 1)) 0 0;
+  line-height: 1.15;
   color: #000;
   white-space: pre-line;
 }
 
-.energy__metric--0 .energy__metric-label {
-  left: calc(19px * var(--u, 1));
-  top: calc(62px * var(--u, 1));
-  width: calc(169px * var(--u, 1));
-  height: calc(45px * var(--u, 1));
-}
-.energy__metric--0 .energy__pct {
-  left: calc(218px * var(--u, 1));
-  top: calc(62px * var(--u, 1));
-  width: calc(85px * var(--u, 1));
-  height: calc(43px * var(--u, 1));
-}
-.energy__metric--0 .energy__year {
-  left: calc(218px * var(--u, 1));
-  top: calc(100px * var(--u, 1));
-  width: calc(85px * var(--u, 1));
-  height: calc(24px * var(--u, 1));
-}
-.energy__metric--0 .energy__rank {
-  left: calc(360px * var(--u, 1));
-  top: calc(62px * var(--u, 1));
-  width: calc(98px * var(--u, 1));
-  height: calc(45px * var(--u, 1));
-}
-
-.energy__metric--1 .energy__metric-label {
-  left: calc(19px * var(--u, 1));
-  top: calc(151px * var(--u, 1));
-  width: calc(207px * var(--u, 1));
-  height: calc(61px * var(--u, 1));
-}
-.energy__metric--1 .energy__pct {
-  left: calc(219px * var(--u, 1));
-  top: calc(151px * var(--u, 1));
-  width: calc(92px * var(--u, 1));
-  height: calc(43px * var(--u, 1));
-}
-.energy__metric--1 .energy__year {
-  left: calc(219px * var(--u, 1));
-  top: calc(186px * var(--u, 1));
-  width: calc(75px * var(--u, 1));
-  height: calc(24px * var(--u, 1));
-}
-.energy__metric--1 .energy__rank {
-  left: calc(360px * var(--u, 1));
-  top: calc(151px * var(--u, 1));
-  width: calc(92px * var(--u, 1));
-  height: calc(43px * var(--u, 1));
-}
-.energy__metric--0 .energy__note {
-  left: calc(386px * var(--u, 1));
-  top: calc(65px * var(--u, 1));
-  width: calc(146px * var(--u, 1));
-  height: calc(37px * var(--u, 1));
-}
-
 .energy__metric--1 .energy__note {
-  left: calc(360px * var(--u, 1));
-  top: calc(196px * var(--u, 1));
-  width: calc(200px * var(--u, 1));
-  height: calc(36px * var(--u, 1));
   color: #9a4937;
-  font-size: calc(13px * var(--u, 1));
-}
-
-.energy__metric--2 .energy__metric-label {
-  left: calc(19px * var(--u, 1));
-  top: calc(237px * var(--u, 1));
-  width: calc(200px * var(--u, 1));
-  height: calc(45px * var(--u, 1));
-}
-.energy__metric--2 .energy__pct {
-  left: calc(218px * var(--u, 1));
-  top: calc(237px * var(--u, 1));
-  width: calc(85px * var(--u, 1));
-  height: calc(43px * var(--u, 1));
-}
-.energy__metric--2 .energy__year {
-  left: calc(218px * var(--u, 1));
-  top: calc(271px * var(--u, 1));
-  width: calc(85px * var(--u, 1));
-  height: calc(24px * var(--u, 1));
-}
-.energy__metric--2 .energy__rank {
-  left: calc(360px * var(--u, 1));
-  top: calc(237px * var(--u, 1));
-  width: calc(100px * var(--u, 1));
-  height: calc(32px * var(--u, 1));
-}
-.energy__metric--2 .energy__note {
-  left: calc(360px * var(--u, 1));
-  top: calc(270px * var(--u, 1));
-  width: calc(210px * var(--u, 1));
-  height: auto;
-  z-index: 2;
-}
-
-.energy__rule {
-  left: calc(29px * var(--u, 1));
-  width: calc(484px * var(--u, 1));
-  height: 1px;
-  padding: 0;
-  background: repeating-linear-gradient(90deg, #a6a6a6 0 calc(9px * var(--u, 1)), transparent calc(9px * var(--u, 1)) calc(14px * var(--u, 1)));
-}
-.energy__rule--1 {
-  top: calc(134px * var(--u, 1));
-}
-.energy__rule--2 {
-  top: calc(225px * var(--u, 1));
 }
 
 .energy__gen {
@@ -230,12 +148,12 @@
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0 calc(22px * var(--u, 1));
+  padding: calc(12px * var(--u, 1)) calc(12px * var(--u, 1)) 0 calc(22px * var(--u, 1));
 }
 
 .energy__gen-title {
   position: relative;
-  margin: 0 0 calc(8px * var(--u, 1));
+  margin: 0;
   padding: 0;
   flex: 0 0 auto;
   font-size: calc(17px * var(--u, 1));
@@ -245,10 +163,9 @@
 
 .energy__legend {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 0 0 auto;
   width: 100%;
-  margin: 0 0 calc(8px * var(--u, 1));
+  margin: auto 0 calc(8px * var(--u, 1));
   padding: 0;
   list-style: none;
   display: flex;

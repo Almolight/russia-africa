@@ -63,15 +63,17 @@ export function EnergyBlock({
           {metrics.map((m, i) => (
             <li key={i} className={`energy__metric energy__metric--${i}`}>
               <div className="energy__metric-label"><TextSwap text={m.label} /></div>
-              <NumberPopIn className="energy__pct" value={m.value} delayMs={i * 90} />
-              {m.year ? <span className="energy__year">{m.year}</span> : null}
-              {m.rank ? <span className="energy__rank">{m.rank}</span> : null}
-              {m.note ? <span className="energy__note"><TextSwap text={m.note} /></span> : null}
+              <div className="energy__metric-val">
+                <NumberPopIn className="energy__pct" value={m.value} delayMs={i * 90} />
+                {m.year ? <span className="energy__year">{m.year}</span> : null}
+              </div>
+              <div className="energy__metric-side">
+                {m.rank ? <span className="energy__rank">{m.rank}</span> : null}
+                {m.note ? <span className="energy__note"><TextSwap text={m.note} /></span> : null}
+              </div>
             </li>
           ))}
         </ul>
-        <i className="energy__rule energy__rule--1" />
-        <i className="energy__rule energy__rule--2" />
 
         <div className="energy__gen">
           <h4 className="energy__gen-title"><TextSwap text={generationTitle} /></h4>

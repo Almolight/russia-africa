@@ -20,6 +20,7 @@ export type HealthBlockProps = {
   metrics: HealthMetric[]
   source: string
   width?: number | string
+  height?: number | string
 }
 
 function isTfr(label: string) {
@@ -47,10 +48,11 @@ export function HealthBlock({
   metrics,
   source,
   width = 606,
+  height,
 }: HealthBlockProps) {
   const cells = healthCells(metrics)
   return (
-    <BlockShell id="health" status={status} width={width} className="health-block">
+    <BlockShell id="health" status={status} width={width} height={height} className="health-block">
       <div className={metrics.length > 4 ? 'health health--tall' : 'health'}>
         <h3 className="health__title"><TextSwap text={title} /></h3>
         <div className="health__card">

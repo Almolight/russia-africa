@@ -46,7 +46,8 @@ $flags.Add("--disable-infobars")
 $flags.Add("--disable-features=TranslateUI,Translate")
 $flags.Add("--disable-pinch")
 $flags.Add("--overscroll-history-navigation=0")
-# 1 CSS px = 1 physical px on a fixed 1920x1080 panel (ignore Windows DPI scaling).
+# Layout stays 1920x1080. The app zooms the shell to the window (x2 on 4K).
+# Keep this at 1 so Windows DPI does not stack on that zoom.
 $flags.Add("--force-device-scale-factor=1")
 $flags.Add("--high-dpi-support=1")
 $flags.Add("--kiosk")

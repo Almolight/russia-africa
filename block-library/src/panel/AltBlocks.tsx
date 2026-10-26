@@ -467,12 +467,11 @@ function pieMarks(slices: Slice[], cx: number, cy: number, r: number): PieMark[]
     const mid = acc - sweep / 2
     acc -= sweep
     const rad = (-mid * Math.PI) / 180
-    const cos = Math.cos(rad)
     return {
       pct: Math.round((s.value / sum) * 100),
       x: cx + r * Math.cos(rad),
       y: cy + r * Math.sin(rad),
-      anchor: (cos > 0.38 ? 'start' : cos < -0.38 ? 'end' : 'middle') as PieMark['anchor'],
+      anchor: 'middle' as PieMark['anchor'],
     }
   })
 }
@@ -502,10 +501,11 @@ function FoodAltPie({
   }, [])
   const cx = box / 2
   const cy = box / 2
-  const outer = box * 0.28
+  const pad = Math.max(14, Math.round(box * 0.2))
+  const outer = Math.max(16, box / 2 - pad)
   const inner = outer * 0.58
-  const marks = box > 0 ? pieMarks(slices, cx, cy, outer + Math.max(7, box * 0.05)) : []
-  const fs = Math.max(11, Math.round(box * 0.07))
+  const marks = box > 0 ? pieMarks(slices, cx, cy, outer + Math.min(pad - 1, Math.max(9, box * 0.11))) : []
+  const fs = Math.max(9, Math.min(12, Math.round(box * 0.07)))
   return (
     <div className="food-alt__ring" ref={host}>
       {show && box > 0 ? (
@@ -756,15 +756,6 @@ export type RailsAltProps = {
   height?: number
 }
 
-/** Серая плашка rails-alt: доля группы (Прямоугольник в PPT, bg1 lumMod 95% = #F2F2F2). */
-const RAILS_PANEL = { x: 0.0152, y: 0.1267, w: 0.9848, h: 0.8733 }
-/** bodyPr l/r и t/b, дюймы. */
-const RAILS_INSET_X = 64922 / 914400
-const RAILS_INSET_Y = 32461 / 914400
-/** Висячий отступ маркера ▪, дюймы; интервал после пункта, пт. */
-const RAILS_BULLET_IN = 72390 / 914400
-const RAILS_GAP_PT = 6
-
 function railsLines(text: string | undefined) {
   return (text ?? '')
     .split('\n')
@@ -776,86 +767,33 @@ export function RailsAltBlock({
   title,
   lead,
   body,
-  nativeW,
-  nativeH,
   pieces,
   width = 0,
   height = 0,
 }: RailsAltProps & { nativeW?: number; nativeH?: number; pieces?: FracBox[] }) {
-  if (pieces?.length) {
-    const scale = fracScale(width, height, nativeW, nativeH)
-    const padX = RAILS_INSET_X * PPI * scale
-    const padY = RAILS_INSET_Y * PPI * scale
-    const bullet = RAILS_BULLET_IN * PPI * scale
-    const gap = ((RAILS_GAP_PT * PPI) / 72) * scale
-    return (
-      <div className="rails-alt rails-alt--abs" style={{ width, height }}>
-        <div
-          className="rails-alt__panel"
-          style={{
-            left: `${RAILS_PANEL.x * 100}%`,
-            top: `${RAILS_PANEL.y * 100}%`,
-            width: `${RAILS_PANEL.w * 100}%`,
-            height: `${RAILS_PANEL.h * 100}%`,
-          }}
-        />
-        {pieces.map((box, i) => {
-          if (box.role === 'col') {
-            const lines = railsLines(box.text)
-            return (
-              <ul
-                key={i}
-                className="rails-alt__items"
-                style={{
-                  ...fracStyle(box, width, height, nativeW, nativeH),
-                  fontSize: undefined,
-                  boxSizing: 'border-box',
-                  padding: `${padY}px ${padX}px`,
-                  whiteSpace: 'normal',
-                  overflow: 'visible',
-                  zIndex: 1,
-                  color: '#000',
-                }}
-              >
-                {lines.map((line, li) => (
-                  <li
-                    key={li}
-                    style={{ paddingLeft: bullet, marginBottom: li < lines.length - 1 ? gap : 0 }}
-                  >
-                    <TextSwap text={line} className="rails-alt__line" />
-                  </li>
-                ))}
-              </ul>
-            )
-          }
-          return (
-            <p
-              key={i}
-              className="rails-alt__title"
-              style={{
-                ...fracStyle(box, width, height, nativeW, nativeH),
-                fontSize: undefined,
-                width: 'auto',
-                maxWidth: '100%',
-                height: 'auto',
-                whiteSpace: 'nowrap',
-                overflow: 'visible',
-                zIndex: 1,
-                color: '#000',
-              }}
-            >
-              <TextSwap text={box.text ?? ''} />
-            </p>
-          )
-        })}
-      </div>
-    )
-  }
+  const cols = (pieces?.filter((p) => p.role === 'col').map((p) => railsLines(p.text)) ?? []).filter(
+    (c) => c.length,
+  )
+  const fallback = [railsLines(lead), railsLines(body)].filter((c) => c.length)
+  const columns = cols.length ? cols : fallback
   return (
-    <div className="rails-alt" style={{ width, height }}>
-      {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
-      {lead ? <p className="rails-alt__lead"><TextSwap text={lead} /></p> : null}
-      {body ? <p className="rails-alt__body"><TextSwap text={body} /></p> : null}
+    <div className="rails-alt rails-alt--flow" style={{ width, height }}>
+      {title ? (
+        <h3 className="alt__title">
+          <TextSwap text={title} />
+        </h3>
+      ) : null}
+      <div className="rails-alt__panel rails-alt__cols">
+        {columns.map((lines, i) => (
+          <ul key={i} className="rails-alt__items">
+            {lines.map((line, li) => (
+              <li key={li}>
+                <TextSwap text={line} className="rails-alt__line" />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   )
 }
@@ -883,47 +821,53 @@ export function TopComAltBlock({
   placeLabel,
   text,
   source,
-  nativeW,
-  nativeH,
-  pieces,
   width = 0,
   height = 0,
 }: TopComAltProps) {
-  if (pieces?.length) {
-    return (
-      <div className="topcom-alt topcom-alt--abs" style={{ width, height }}>
-        {pieces.map((box, i) => {
-          const strong = box.role === 'share' || box.role === 'rank' || box.role === 'title'
-          return (
-            <p
-              key={i}
-              style={{
-                ...fracStyle({ ...box, bold: box.bold || strong }, width, height, nativeW, nativeH),
-                color: box.role === 'share' ? '#112c3f' : box.role === 'rank' ? '#9a4937' : undefined,
-              }}
-            >
-              <TextSwap text={box.text ?? ''} />
-            </p>
-          )
-        })}
-      </div>
-    )
-  }
+  const lines = railsLines(text)
   return (
-    <div className="topcom-alt" style={{ width, height }}>
-      {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
-      {info ? <p className="alt__info"><TextSwap text={info} /></p> : null}
-      <div className="topcom-alt__kpi">
-        {share ? <div className="topcom-alt__share">{share}</div> : null}
-        {rank ? (
-          <div className="topcom-alt__rank">
-            <b>{rank}</b>
-            {placeLabel ? <span><TextSwap text={placeLabel} /></span> : null}
-          </div>
+    <div className="topcom-alt topcom-alt--flow" style={{ width, height }}>
+      {title ? (
+        <h3 className="alt__title topcom-alt__title">
+          <TextSwap text={title} />
+        </h3>
+      ) : null}
+      <div className="topcom-alt__body">
+        <div className="topcom-alt__kpi">
+          {share ? (
+            <div className="topcom-alt__share">
+              <TextSwap text={share} />
+            </div>
+          ) : null}
+          {info ? (
+            <p className="topcom-alt__info">
+              <TextSwap text={info} />
+            </p>
+          ) : null}
+          {rank ? (
+            <div className="topcom-alt__rank">
+              <b>
+                <TextSwap text={rank} />
+              </b>
+              {placeLabel ? <span><TextSwap text={placeLabel} /></span> : null}
+            </div>
+          ) : null}
+        </div>
+        {lines.length ? (
+          <ul className="topcom-alt__items">
+            {lines.map((line, i) => (
+              <li key={i}>
+                <TextSwap text={line} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {source ? (
+          <footer className="alt__source topcom-alt__src">
+            <TextSwap text={source} />
+          </footer>
         ) : null}
       </div>
-      {text ? <p className="topcom-alt__text"><TextSwap text={text} /></p> : null}
-      {source ? <footer className="alt__source"><TextSwap text={source} /></footer> : null}
     </div>
   )
 }
@@ -1001,23 +945,25 @@ export type StrEconProps = {
   height?: number
 }
 
+function isThinEconCell(cell: EconCell) {
+  if (!cell.text || cell.h <= 0) return false
+  if (cell.vert === 'vert270') return true
+  if (cell.text.includes('\n')) return false
+  return cell.w / cell.h < 0.13
+}
+
 export function StrEconBlock({
   title,
   subtitle,
   sector,
   source,
-  nativeW,
-  nativeH,
-  titleBox,
-  subtitleBox,
   sectorBox,
-  sourceBox,
   cells,
   width = 0,
   height = 0,
 }: StrEconProps) {
-  const laidOut = Boolean(titleBox || subtitleBox || cells?.length)
-  if (!laidOut) {
+  const list = cells ?? []
+  if (!list.length) {
     return (
       <div className="str-econ" style={{ width, height }}>
         {title ? <h3 className="alt__title"><TextSwap text={title} /></h3> : null}
@@ -1027,44 +973,51 @@ export function StrEconBlock({
       </div>
     )
   }
-  const texts = [titleBox, subtitleBox, sectorBox, sourceBox].filter((b): b is FracBox => Boolean(b?.text))
+  const mapTop = Math.min(...list.map((c) => c.y))
+  const mapBot = Math.max(...list.map((c) => c.y + c.h))
+  const span = Math.max(mapBot - mapTop, 0.01)
+  const sectorColor = sectorBox?.color ?? '#80B5DC'
   return (
-    <div className="str-econ str-econ--abs" style={{ width, height }}>
-      {(cells ?? []).map((cell, i) => {
-        const vert = cell.vert === 'vert270'
-        const sc = fracScale(width, height, nativeW, nativeH)
-        return (
-          <div
-            key={i}
-            className={`treemap-cell treemap-cell--econ${vert ? ' is-vert' : ''}`}
-            style={{
-              position: 'absolute',
-              left: `${cell.x * 100}%`,
-              top: `${cell.y * 100}%`,
-              width: `${cell.w * 100}%`,
-              height: `${cell.h * 100}%`,
-              background: cell.fill ?? '#112C3F',
-              color: cell.color ?? '#fff',
-              fontSize: fracFont(cell, width, height, nativeW, nativeH),
-              padding: vert ? `${4 * sc}px 0` : `${2 * sc}px ${4 * sc}px ${8 * sc}px`,
-              zIndex: 1,
-            }}
-          >
-            {vert ? (
-              <span className="treemap-cell__spine">
-                <TextSwap text={cell.text ?? ''} />
-              </span>
-            ) : (
-              <TextSwap text={cell.text ?? ''} />
-            )}
-          </div>
-        )
-      })}
-      {texts.map((box, i) => (
-        <p key={i} className="str-econ__abs" style={{ ...fracStyle(box, width, height, nativeW, nativeH), zIndex: 2 }}>
-          <TextSwap text={box.text ?? ''} />
+    <div className="str-econ str-econ--flow" style={{ width, height }}>
+      {title ? <h3 className="str-econ__title"><TextSwap text={title} /></h3> : null}
+      {subtitle ? <p className="str-econ__sub"><TextSwap text={subtitle} /></p> : null}
+      {sector ? (
+        <p className="str-econ__sector" style={{ color: sectorColor }}>
+          <TextSwap text={sector} />
         </p>
-      ))}
+      ) : null}
+      <div className="str-econ__map">
+        {list.map((cell, i) => {
+          const vert = isThinEconCell(cell)
+          const narrow = !vert && cell.w < 0.12
+          const fontPx = ((cell.sizePt ?? 4.93) * PPI) / 72
+          return (
+            <div
+              key={i}
+              className={`treemap-cell treemap-cell--econ${vert ? ' is-vert' : ''}${narrow ? ' is-narrow' : ''}`}
+              style={{
+                position: 'absolute',
+                left: `${cell.x * 100}%`,
+                top: `${((cell.y - mapTop) / span) * 100}%`,
+                width: `${cell.w * 100}%`,
+                height: `${(cell.h / span) * 100}%`,
+                background: cell.fill ?? '#112C3F',
+                color: cell.color ?? '#fff',
+                fontSize: `calc(${fontPx}px * var(--u, 1))`,
+              }}
+            >
+              {vert ? (
+                <span className="treemap-cell__spine">
+                  <TextSwap text={cell.text ?? ''} />
+                </span>
+              ) : (
+                <TextSwap text={cell.text ?? ''} />
+              )}
+            </div>
+          )
+        })}
+      </div>
+      {source ? <footer className="str-econ__src"><TextSwap text={source} /></footer> : null}
     </div>
   )
 }
@@ -1079,20 +1032,149 @@ export type PortsAltProps = {
   height?: number
 }
 
+function TruckIcon() {
+  return (
+    <svg className="ports-alt__truck" viewBox="0 0 36 22" aria-hidden>
+      <rect x="1.2" y="2" width="18.4" height="11.6" rx="1.1" fill="currentColor" />
+      <path fill="currentColor" d="M20.4 7.1h6.8l5.2 5.1v1.4H20.4V7.1z" />
+      <circle cx="8.2" cy="16.6" r="3.05" fill="currentColor" />
+      <circle cx="8.2" cy="16.6" r="1.15" fill="#fff" />
+      <circle cx="26.4" cy="16.6" r="3.05" fill="currentColor" />
+      <circle cx="26.4" cy="16.6" r="1.15" fill="#fff" />
+    </svg>
+  )
+}
+
+function corridorLine(text: string) {
+  return text.replace(/→\s+/g, '→ ')
+}
+
 export function PortsAltBlock({
-  nativeW,
-  nativeH,
+  title,
+  subtitle,
   pieces,
   width = 0,
   height = 0,
 }: PortsAltProps) {
+  const list = pieces ?? []
+  const heading = list.find((p) => p.role === 'heading')?.text ?? title
+  const landlocked = list.find((p) => p.role === 'title')?.text ?? subtitle
+  const captions = list.filter((p) => p.role === 'caption')
+  const mainLines = list.filter((p) => p.role === 'main').map((p) => p.text ?? '')
+  const altLines = list.filter((p) => p.role === 'alt').map((p) => p.text ?? '')
+  const comment = list.find((p) => p.role === 'comment')?.text
+  const cols = [
+    { cap: captions[0]?.text, lines: mainLines },
+    { cap: captions[1]?.text, lines: altLines },
+  ].filter((c) => c.cap || c.lines.length)
   return (
-    <div className="ports-alt" style={{ width, height }}>
-      {(pieces ?? []).map((box, i) => (
-        <p key={i} className={`ports-alt__${box.role ?? 'text'}`} style={fracStyle(box, width, height, nativeW, nativeH)}>
-          <TextSwap text={box.text ?? ''} />
+    <div className="ports-alt ports-alt--flow" style={{ width, height }}>
+      {heading ? (
+        <h3 className="alt__title ports-alt__heading">
+          <TextSwap text={heading} />
+        </h3>
+      ) : null}
+      {landlocked ? (
+        <p className="ports-alt__landlocked">
+          <TextSwap text={landlocked} />
         </p>
-      ))}
+      ) : null}
+      {cols.length ? (
+        <div className="ports-alt__cols">
+          {cols.map((col, i) => (
+            <div key={i} className="ports-alt__col">
+              {col.cap ? (
+                <p className="ports-alt__cap">
+                  <TextSwap text={col.cap} />
+                </p>
+              ) : null}
+              <ul className="ports-alt__list">
+                {col.lines.map((line, li) => (
+                  <li key={li} className="ports-alt__item">
+                    <TruckIcon />
+                    <TextSwap text={corridorLine(line)} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {comment ? (
+        <p className="ports-alt__comment">
+          <TextSwap text={comment} />
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
+export type IslandsRow = { name?: string; share?: string }
+
+export type IslandsProps = {
+  title?: string
+  subtitle?: string
+  colName?: string
+  colShare?: string
+  rows?: IslandsRow[]
+  body?: string
+  width?: number
+  height?: number
+}
+
+export function IslandsBlock({
+  title,
+  subtitle,
+  colName = 'Остров',
+  colShare = '% населения',
+  rows = [],
+  body,
+  width,
+  height,
+}: IslandsProps) {
+  return (
+    <div className="isl" style={{ width, height }}>
+      {title ? (
+        <h3 className="isl__title">
+          <TextSwap text={title} />
+        </h3>
+      ) : null}
+      <div className="isl__grid">
+        <div className="isl__left">
+          {subtitle ? (
+            <p className="isl__sub">
+              <TextSwap text={subtitle} />
+            </p>
+          ) : null}
+          <table className="isl__table">
+          <thead>
+            <tr>
+              <th>
+                <TextSwap text={colName} />
+              </th>
+              <th>
+                <TextSwap text={colShare} />
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i}>
+                <td>
+                  <TextSwap text={r.name ?? ''} />
+                </td>
+                <td>{r.share ?? ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        </div>
+        {body ? (
+          <p className="isl__body">
+            <TextSwap text={body} />
+          </p>
+        ) : null}
+      </div>
     </div>
   )
 }

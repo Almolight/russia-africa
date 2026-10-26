@@ -49,7 +49,7 @@
   min-height: calc(32px * var(--u, 1));
   height: auto;
   padding: calc(4px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
-  font-size: calc(24px * var(--u, 1));
+  font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
@@ -116,6 +116,38 @@
   font-weight: 400;
   line-height: 1.1;
   text-align: right;
+  overflow: hidden;
+}
+
+.topcom--dense .topcom__chart {
+  top: calc(72px * var(--u, 1));
+  bottom: calc(22px * var(--u, 1));
+}
+
+.topcom--dense .topcom__row,
+.topcom--dense .topcom__axis {
+  grid-template-columns: minmax(0, 0.48fr) minmax(0, 1fr) calc(64px * var(--u, 1));
+  overflow: hidden;
+}
+
+.topcom--dense .topcom__name {
+  font-size: calc(12px * var(--u, 1));
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.topcom--dense .topcom__bar {
+  min-height: 0;
+  height: 48%;
+}
+
+.topcom--dense .topcom__val {
+  font-size: calc(12px * var(--u, 1));
+}
+
+.topcom--dense .topcom__rank {
+  font-size: calc(14px * var(--u, 1));
+  padding-right: calc(20px * var(--u, 1));
 }
 
 .topcom__track {
@@ -127,7 +159,9 @@
 }
 
 .topcom__bar {
-  height: calc(18px * var(--u, 1));
+  /* PPT: полоса — доля ряда; при 2–3 позициях как на макете */
+  height: 52%;
+  min-height: calc(18px * var(--u, 1));
   flex: 0 0 auto;
 }
 

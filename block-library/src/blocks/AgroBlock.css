@@ -36,7 +36,7 @@
   height: calc(42px * var(--u, 1));
   padding: calc(6px * var(--u, 1)) calc(2px * var(--u, 1)) 0;
   box-sizing: border-box;
-  font-size: calc(28px * var(--u, 1));
+  font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
   color: #000;
   line-height: 1.05;
@@ -50,10 +50,10 @@
   line-height: 1.15;
 }
 
-/* names ~1.22″ @2× ≈ calc(234px * var(--u, 1)); legend узкая справа */
+/* Макет: график шире подписей (plot ~½ карточки, имена не 1.22″). */
 .agro__body {
   display: grid;
-  grid-template-columns: calc(234px * var(--u, 1)) minmax(0, 1fr) max-content;
+  grid-template-columns: minmax(96px, 0.72fr) minmax(0, 1.9fr) max-content;
   column-gap: 0;
   flex: 1;
   min-height: 0;
@@ -86,10 +86,10 @@
   width: 100%;
   height: 100%;
   min-height: calc(42px * var(--u, 1));
-  padding: 0 calc(12px * var(--u, 1)) 0 calc(14px * var(--u, 1));
+  padding: 0 calc(8px * var(--u, 1)) 0 calc(10px * var(--u, 1));
   background: #f6f6f6;
   color: #111;
-  font-size: calc(15px * var(--u, 1));
+  font-size: calc(16px * var(--u, 1));
   line-height: 1.15;
   text-align: left;
   border-radius: 0;
@@ -110,32 +110,40 @@
 }
 
 .agro__seg-label {
-  font-size: max(12px, calc(13px * var(--u, 1)));
+  font-size: calc(12px * var(--u, 1));
   font-weight: 700;
   fill: #fff;
   color: #fff;
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.agro__seg-label--dark {
+  fill: #112c3f;
+  color: #112c3f;
+}
+
 .agro__legend {
   list-style: none;
-  margin: calc(8px * var(--u, 1)) 0 calc(30px * var(--u, 1)) calc(12px * var(--u, 1));
+  margin: 0 0 calc(30px * var(--u, 1)) calc(8px * var(--u, 1));
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: calc(10px * var(--u, 1));
-  font-size: calc(14px * var(--u, 1));
+  gap: calc(5px * var(--u, 1));
+  font-size: calc(15px * var(--u, 1));
   color: #111;
   justify-content: center;
+  align-self: stretch;
+  font-family: Arial, Helvetica, sans-serif;
   white-space: nowrap;
 }
 
 .agro__legend i {
   display: inline-block;
-  width: calc(11px * var(--u, 1));
-  height: calc(11px * var(--u, 1));
-  margin-right: calc(7px * var(--u, 1));
+  width: calc(10px * var(--u, 1));
+  height: calc(10px * var(--u, 1));
+  margin-right: calc(6px * var(--u, 1));
   vertical-align: -1px;
+  box-sizing: border-box;
 }
 
 .agro--alt .agro__title {
@@ -154,7 +162,7 @@
 
 .agro--alt .agro__names span {
   min-height: calc(28px * var(--u, 1));
-  font-size: calc(15px * var(--u, 1));
+  font-size: calc(16px * var(--u, 1));
 }
 
 .agro__source {

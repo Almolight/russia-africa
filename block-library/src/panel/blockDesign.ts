@@ -2,6 +2,10 @@
  * «Родной» размер блоков при 192 PPI — как в CSS / группах шаблона Бурунди.
  * Узкие ячейки новых стран (карта слева) масштабируем fit-scale, иначе fixed-px CSS вылезает.
  */
+/** Эталонный холст заголовка блока — один кегль на слайде, не от ширины типа. */
+export const TITLE_REF_W = 606
+export const TITLE_REF_H = 350
+
 export const BLOCK_DESIGN: Record<string, { w: number; h: number }> = {
   edu: { w: 536, h: 350 },
   pop: { w: 675, h: 346 },
@@ -21,7 +25,11 @@ export const BLOCK_DESIGN: Record<string, { w: number; h: number }> = {
   debt: { w: 606, h: 350 },
   import: { w: 606, h: 350 },
   investors: { w: 606, h: 350 },
+  'top-com-alt': { w: 606, h: 350 },
+  'rails-alt': { w: 576, h: 354 },
   'agro-alt': { w: 606, h: 350 },
+  'str-econ': { w: 606, h: 350 },
+  islands: { w: 602, h: 345 },
 }
 
 /** Типы, где геометрия уже в дюймах/box (не фиксированный CSS-макет). */
@@ -30,10 +38,7 @@ const BOX_NATIVE = new Set([
   'digit',
   'treemap-cell',
   'food-alt',
-  'rails-alt',
   'ports-alt',
-  'top-com-alt',
-  'str-econ',
 ])
 
 /**

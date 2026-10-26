@@ -177,6 +177,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 2.56,
                 "consumption": 2.38,
                 "processing": 0.18
               },
@@ -186,6 +187,7 @@
                   "en": "Bananas",
                   "fr": "Bananes"
                 },
+                "production": 1.27,
                 "consumption": 1.27
               },
               {
@@ -194,6 +196,7 @@
                   "en": "Sw. potato",
                   "fr": "Pat. douce"
                 },
+                "production": 0.81,
                 "consumption": 0.81
               },
               {
@@ -202,6 +205,7 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
+                "production": 0.51,
                 "consumption": 0.51
               },
               {
@@ -210,12 +214,22 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 1.92,
                 "consumption": 0.55,
                 "processing": 1.29,
-                "export": 0.08
+                "export": 0.081
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -223,7 +237,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -249,14 +263,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5
+              6,
+              8,
+              10
             ]
           }
         },
@@ -2062,6 +2076,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 15.27,
                 "consumption": 5.41,
                 "processing": 9.86
               },
@@ -2071,6 +2086,7 @@
                   "en": "Sugar beet",
                   "fr": "Betterave sucrière"
                 },
+                "production": 12.79,
                 "consumption": 2.3,
                 "processing": 10.5
               },
@@ -2080,8 +2096,9 @@
                   "en": "Wheat",
                   "fr": "Blé"
                 },
-                "consumption": 0,
-                "processing": 9.7
+                "production": 9.7,
+                "processing": 16.7,
+                "export": 0.003
               },
               {
                 "name": {
@@ -2089,9 +2106,10 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 7.13,
                 "consumption": 0.99,
                 "processing": 6.13,
-                "export": 0.01
+                "export": 0.006
               },
               {
                 "name": {
@@ -2099,6 +2117,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 49.39,
                 "consumption": 33.46,
                 "processing": 11.46,
                 "export": 4.47
@@ -2106,13 +2125,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -2138,14 +2166,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 100,
+            "xMax": 200,
             "xTicks": [
               0,
-              20,
               40,
-              60,
               80,
-              100
+              120,
+              160,
+              200
             ]
           }
         },
@@ -3618,6 +3646,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 5.67,
                 "consumption": 2.51,
                 "processing": 3.17
               },
@@ -3627,8 +3656,9 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0,
-                "processing": 0.63
+                "production": 0.63,
+                "processing": 1.1,
+                "export": 0.003
               },
               {
                 "name": {
@@ -3636,6 +3666,7 @@
                   "en": "Cabbage",
                   "fr": "Chou"
                 },
+                "production": 0.63,
                 "consumption": 0.63
               },
               {
@@ -3644,8 +3675,9 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
+                "production": 0.58,
                 "consumption": 0.57,
-                "processing": 0.01
+                "processing": 0.012
               },
               {
                 "name": {
@@ -3653,6 +3685,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 4.14,
                 "consumption": 2.97,
                 "processing": 1.07,
                 "export": 0.1
@@ -3660,13 +3693,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -3692,14 +3734,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10
+              12,
+              16,
+              20
             ]
           }
         },
@@ -3996,6 +4038,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 5.56,
                 "consumption": 1.79,
                 "processing": 3.77
               },
@@ -4005,8 +4048,10 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 4.29,
                 "consumption": 0.88,
-                "processing": 3.4
+                "processing": 3.4,
+                "export": 0.002
               },
               {
                 "name": {
@@ -4014,6 +4059,7 @@
                   "en": "Bananas",
                   "fr": "Bananes"
                 },
+                "production": 2.91,
                 "consumption": 2.91
               },
               {
@@ -4022,6 +4068,7 @@
                   "en": "Tea leaves",
                   "fr": "Thé"
                 },
+                "production": 2.58,
                 "consumption": 0.12,
                 "processing": 1.9,
                 "export": 0.56
@@ -4032,6 +4079,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 12.3,
                 "consumption": 9.02,
                 "processing": 2.68,
                 "export": 0.6
@@ -4039,13 +4087,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -4071,14 +4128,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 50,
             "xTicks": [
               0,
-              4,
-              8,
-              12,
-              16,
-              20
+              10,
+              20,
+              30,
+              40,
+              50
             ]
           }
         },
@@ -4489,7 +4546,11 @@
                   "en": "136 vessels/yr",
                   "fr": "136 navires/an"
                 },
-                "importShare": "0",
+                "importShare": {
+                  "ru": "0,1%",
+                  "en": "0.1%",
+                  "fr": "0,1 %"
+                },
                 "exportShare": {
                   "ru": "1%",
                   "en": "1%",
@@ -4525,7 +4586,12 @@
                   "fr": "n.d."
                 },
                 "importShare": "",
-                "exportShare": ""
+                "exportShare": "",
+                "note": {
+                  "ru": "Небольшой действующий рыболовный и туристический порт с причалом для маломерных судов. В 2026 г. построен новый рыбоприемный комплекс, ожидающий официальной передачи властям.",
+                  "en": "A small operating fishing and tourist port with a berth for small craft. In 2026 a new fish-landing complex was built and is awaiting official handover to the authorities.",
+                  "fr": "Petit port de pêche et de tourisme en activité, avec un quai pour navires de faible tonnage. En 2026, un nouveau complexe de réception du poisson a été construit et attend d'être officiellement transféré aux autorités."
+                }
               }
             ]
           }
@@ -6494,9 +6560,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -6505,8 +6571,9 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 292.41,
-                "processing": 2160.25
+                "production": 2.45,
+                "consumption": 0.29,
+                "processing": 2.16
               },
               {
                 "name": {
@@ -6514,8 +6581,8 @@
                   "en": "Pumpkins and squash",
                   "fr": "Citrouilles et courges"
                 },
-                "consumption": 32.89,
-                "export": 0.01
+                "production": 0.033,
+                "consumption": 0.033
               },
               {
                 "name": {
@@ -6523,7 +6590,8 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
-                "consumption": 20.38
+                "production": 0.02,
+                "consumption": 0.02
               },
               {
                 "name": {
@@ -6531,9 +6599,8 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 13.2,
-                "processing": 0.47,
-                "export": 0.06
+                "production": 0.014,
+                "consumption": 0.013
               },
               {
                 "name": {
@@ -6541,12 +6608,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 88.37,
-                "export": 15.83
+                "production": 0.1,
+                "processing": 0.16,
+                "export": 0.016
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -6554,7 +6630,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -6580,14 +6656,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5000,
+            "xMax": 10,
             "xTicks": [
               0,
-              1000,
-              2000,
-              3000,
-              4000,
-              5000
+              2,
+              4,
+              6,
+              8,
+              10
             ]
           }
         },
@@ -7218,7 +7294,9 @@
                   "en": "Sw. potato",
                   "fr": "Pat. douce"
                 },
-                "consumption": 7.61
+                "production": 7.61,
+                "consumption": 7.61,
+                "export": 0.001
               },
               {
                 "name": {
@@ -7226,6 +7304,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 6.2,
                 "consumption": 0.57,
                 "processing": 5.62
               },
@@ -7235,8 +7314,10 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 3.51,
                 "consumption": 0.79,
-                "processing": 2.72
+                "processing": 2.72,
+                "export": 0.003
               },
               {
                 "name": {
@@ -7244,6 +7325,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 2.65,
                 "consumption": 0.57,
                 "processing": 2.08
               },
@@ -7253,6 +7335,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 9.67,
                 "consumption": 7.93,
                 "processing": 1.54,
                 "export": 0.21
@@ -7260,13 +7343,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -7292,14 +7384,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 25,
             "xTicks": [
               0,
-              4,
-              8,
-              12,
-              16,
-              20
+              5,
+              10,
+              15,
+              20,
+              25
             ]
           }
         },
@@ -7807,7 +7899,7 @@
               "fr": "Finances"
             },
             "caption": {
-              "ru": "Уровень внешнего долга в 2024 г. – 27% ВВП\nРиск невыплаты – критический",
+              "ru": "Уровень внешнего долга в 2024 г. – 27% ВВП\nРиск невыплаты — критический",
               "en": "External debt in 2024 – 27% of GDP\nRisk of debt distress – critical",
               "fr": "Dette extérieure en 2024 – 27 % du PIB\nRisque de surendettement – critique"
             },
@@ -8415,8 +8507,8 @@
                   "en": "Wheat",
                   "fr": "Blé"
                 },
-                "consumption": 0,
-                "processing": 4.16
+                "production": 4.16,
+                "processing": 6.75
               },
               {
                 "name": {
@@ -8424,7 +8516,9 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 1.82
+                "production": 1.82,
+                "consumption": 1.82,
+                "export": 0.001
               },
               {
                 "name": {
@@ -8432,8 +8526,8 @@
                   "en": "Sugar beet",
                   "fr": "Betterave sucrière"
                 },
-                "consumption": 0,
-                "processing": 1.47
+                "production": 1.47,
+                "processing": 2.14
               },
               {
                 "name": {
@@ -8441,6 +8535,7 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
+                "production": 1.44,
                 "consumption": 0.67,
                 "processing": 0.12,
                 "export": 0.66
@@ -8451,6 +8546,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 11.33,
                 "consumption": 5.11,
                 "processing": 4.72,
                 "export": 1.5
@@ -8458,13 +8554,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -8490,14 +8595,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 25,
             "xTicks": [
               0,
-              4,
-              8,
-              12,
-              16,
-              20
+              5,
+              10,
+              15,
+              20,
+              25
             ]
           }
         },
@@ -10617,9 +10722,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -10628,8 +10733,8 @@
                   "en": "Coconuts",
                   "fr": "Noix de coco"
                 },
-                "consumption": 5.62,
-                "processing": 0.14
+                "production": 0.006,
+                "consumption": 0.006
               },
               {
                 "name": {
@@ -10637,7 +10742,8 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 2.64
+                "production": 0.003,
+                "consumption": 0.003
               },
               {
                 "name": {
@@ -10645,7 +10751,8 @@
                   "en": "Bananas",
                   "fr": "Bananes"
                 },
-                "consumption": 2
+                "production": 0.002,
+                "consumption": 0.002
               },
               {
                 "name": {
@@ -10653,7 +10760,7 @@
                   "en": "Other fruit",
                   "fr": "Autres fruits"
                 },
-                "consumption": 0.49
+                "production": 0
               },
               {
                 "name": {
@@ -10661,12 +10768,20 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 1.12,
-                "export": 0.06
+                "production": 0.001,
+                "processing": 0.002
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -10674,7 +10789,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -10700,14 +10815,11 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 0.02,
             "xTicks": [
               0,
-              2,
-              4,
-              6,
-              8,
-              10
+              0.01,
+              0.02
             ]
           }
         },
@@ -11367,9 +11479,10 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
+                "production": 5.25,
                 "consumption": 1.82,
                 "processing": 3.4,
-                "export": 0.03
+                "export": 0.032
               },
               {
                 "name": {
@@ -11377,6 +11490,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 4.45,
                 "consumption": 4.45
               },
               {
@@ -11385,6 +11499,7 @@
                   "en": "Groundnuts",
                   "fr": "Arachide"
                 },
+                "production": 2.5,
                 "consumption": 2.5
               },
               {
@@ -11393,6 +11508,7 @@
                   "en": "Millet",
                   "fr": "Mil"
                 },
+                "production": 1.68,
                 "consumption": 1.67
               },
               {
@@ -11401,12 +11517,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 8.96,
+                "production": 10.27,
+                "processing": 11.17,
                 "export": 1.31
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -11414,7 +11539,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -11440,14 +11565,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 25,
             "xTicks": [
               0,
-              4,
-              8,
-              12,
-              16,
-              20
+              5,
+              10,
+              15,
+              20,
+              25
             ]
           }
         },
@@ -12959,6 +13084,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 11.7,
                 "consumption": 1.3,
                 "processing": 10.4
               },
@@ -12968,6 +13094,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 8.01,
                 "consumption": 2.45,
                 "processing": 5.38,
                 "export": 0.17
@@ -12978,9 +13105,10 @@
                   "en": "Bananas",
                   "fr": "Bananes"
                 },
+                "production": 3.67,
                 "consumption": 3.3,
                 "processing": 0.37,
-                "export": 0.01
+                "export": 0.008
               },
               {
                 "name": {
@@ -12988,6 +13116,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 3.59,
                 "consumption": 0.52,
                 "processing": 3.07
               },
@@ -12997,6 +13126,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 17.75,
                 "consumption": 9.34,
                 "processing": 7.24,
                 "export": 1.17
@@ -13004,13 +13134,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -13036,14 +13175,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 50,
             "xTicks": [
               0,
-              4,
-              8,
-              12,
-              16,
-              20
+              10,
+              20,
+              30,
+              40,
+              50
             ]
           }
         },
@@ -14583,7 +14722,12 @@
                   "fr": "n.d."
                 },
                 "importShare": "",
-                "exportShare": ""
+                "exportShare": "",
+                "note": {
+                  "ru": "Порт утратил транзитные грузы Эфиопии после конфликта 1998–2000 гг. Коммерческая загрузка остается неясной. В 2026 г. Эритрея и Египет договорились о сотрудничестве в модернизации порта, но начало работ не подтверждено.",
+                  "en": "The port lost Ethiopian transit cargo after the 1998–2000 conflict. Commercial throughput remains unclear. In 2026 Eritrea and Egypt agreed to cooperate on modernising the port, but the start of works has not been confirmed.",
+                  "fr": "Le port a perdu le trafic de transit éthiopien après le conflit de 1998-2000. La charge commerciale reste incertaine. En 2026, l'Érythrée et l'Égypte ont convenu de coopérer à la modernisation du port, mais le début des travaux n'a pas été confirmé."
+                }
               }
             ]
           }
@@ -15031,6 +15175,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 5.62,
                 "consumption": 0.3,
                 "processing": 5.32
               },
@@ -15040,8 +15185,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0,
-                "processing": 0.09
+                "production": 0.085,
+                "processing": 0.13
               },
               {
                 "name": {
@@ -15049,7 +15194,8 @@
                   "en": "Starchy roots",
                   "fr": "Racines amylacées"
                 },
-                "consumption": 0.07
+                "production": 0.066,
+                "consumption": 0.066
               },
               {
                 "name": {
@@ -15057,8 +15203,9 @@
                   "en": "Pineapples",
                   "fr": "Ananas"
                 },
-                "consumption": 0.01,
-                "processing": 0.05
+                "production": 0.058,
+                "consumption": 0.006,
+                "processing": 0.052
               },
               {
                 "name": {
@@ -15066,12 +15213,22 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0.03,
-                "processing": 0.08,
-                "export": 0.06
+                "production": 0.17,
+                "consumption": 0.031,
+                "processing": 0.077,
+                "export": 0.065
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -15079,7 +15236,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -15105,14 +15262,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10
+              12,
+              16,
+              20
             ]
           }
         },
@@ -16300,6 +16457,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 10,
                 "consumption": 3.4,
                 "processing": 6.6
               },
@@ -16309,8 +16467,10 @@
                   "en": "Other cereals",
                   "fr": "Autres céréales"
                 },
+                "production": 6.54,
                 "consumption": 0.45,
-                "processing": 6.09
+                "processing": 6.09,
+                "export": 0.002
               },
               {
                 "name": {
@@ -16318,8 +16478,8 @@
                   "en": "Wheat",
                   "fr": "Blé"
                 },
-                "consumption": 0,
-                "processing": 5.8
+                "production": 5.8,
+                "processing": 6.99
               },
               {
                 "name": {
@@ -16327,6 +16487,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
+                "production": 4.01,
                 "consumption": 1.01,
                 "processing": 3
               },
@@ -16336,6 +16497,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 17.77,
                 "consumption": 9.22,
                 "processing": 7.49,
                 "export": 1.05
@@ -16343,13 +16505,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -16375,14 +16546,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 50,
             "xTicks": [
               0,
-              4,
-              8,
-              12,
-              16,
-              20
+              10,
+              20,
+              30,
+              40,
+              50
             ]
           }
         },
@@ -17729,6 +17900,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 17.94,
                 "consumption": 0.65,
                 "processing": 17.29
               },
@@ -17738,6 +17910,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 16.43,
                 "consumption": 6.51,
                 "processing": 5.94,
                 "export": 3.98
@@ -17748,6 +17921,7 @@
                   "en": "Soybeans",
                   "fr": "Soja"
                 },
+                "production": 2.77,
                 "consumption": 0.28,
                 "processing": 1.8,
                 "export": 0.69
@@ -17758,6 +17932,7 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
+                "production": 2.42,
                 "consumption": 2.23,
                 "processing": 0.03,
                 "export": 0.16
@@ -17768,6 +17943,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 14.87,
                 "consumption": 1.84,
                 "processing": 8.06,
                 "export": 4.97
@@ -17775,13 +17951,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -17807,14 +17992,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 50,
             "xTicks": [
               0,
-              4,
-              8,
-              12,
-              16,
-              20
+              10,
+              20,
+              30,
+              40,
+              50
             ]
           }
         },
@@ -18338,9 +18523,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2022 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2022, thous. t",
-              "fr": "Principales cultures par volume de production, 2022, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2022 г., млн тонн",
+              "en": "Largest crops by production volume, 2022, mn t",
+              "fr": "Principales cultures par volume de production, 2022, Mt"
             },
             "crops": [
               {
@@ -18349,8 +18534,9 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 320.61,
-                "processing": 1279
+                "production": 1.6,
+                "consumption": 0.32,
+                "processing": 1.28
               },
               {
                 "name": {
@@ -18358,7 +18544,8 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 759.47
+                "production": 0.76,
+                "consumption": 0.76
               },
               {
                 "name": {
@@ -18366,7 +18553,8 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 435.68
+                "production": 0.44,
+                "consumption": 0.44
               },
               {
                 "name": {
@@ -18374,7 +18562,8 @@
                   "en": "Other fruit",
                   "fr": "Autres fruits"
                 },
-                "consumption": 397.5
+                "production": 0.4,
+                "consumption": 0.4
               },
               {
                 "name": {
@@ -18382,12 +18571,22 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 715.9,
-                "processing": 358.11,
-                "export": 11.96
+                "production": 1.09,
+                "consumption": 0.72,
+                "processing": 0.36,
+                "export": 0.012
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -18395,7 +18594,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -18421,14 +18620,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2000,
+            "xMax": 5,
             "xTicks": [
               0,
-              400,
-              800,
-              1200,
-              1600,
-              2000
+              1,
+              2,
+              3,
+              4,
+              5
             ]
           }
         },
@@ -19397,7 +19596,9 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 4.63
+                "production": 4.63,
+                "consumption": 4.63,
+                "export": 0.001
               },
               {
                 "name": {
@@ -19405,7 +19606,9 @@
                   "en": "Watermelons",
                   "fr": "Pastèques"
                 },
-                "consumption": 2.51
+                "production": 2.51,
+                "consumption": 2.51,
+                "export": 0.001
               },
               {
                 "name": {
@@ -19413,8 +19616,8 @@
                   "en": "Wheat",
                   "fr": "Blé"
                 },
-                "consumption": 0,
-                "processing": 2.5
+                "production": 2.5,
+                "processing": 7.95
               },
               {
                 "name": {
@@ -19422,7 +19625,9 @@
                   "en": "Onions",
                   "fr": "Oignons"
                 },
-                "consumption": 1.81
+                "production": 1.81,
+                "consumption": 1.81,
+                "export": 0.001
               },
               {
                 "name": {
@@ -19430,6 +19635,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 14.11,
                 "consumption": 10.12,
                 "processing": 3.83,
                 "export": 0.16
@@ -19437,13 +19643,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -19469,14 +19684,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 50,
             "xTicks": [
               0,
-              4,
-              8,
-              12,
-              16,
-              20
+              10,
+              20,
+              30,
+              40,
+              50
             ]
           }
         },
@@ -21563,9 +21778,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -21574,8 +21789,9 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 5.95,
-                "processing": 49.15
+                "production": 0.055,
+                "consumption": 0.006,
+                "processing": 0.049
               },
               {
                 "name": {
@@ -21583,8 +21799,9 @@
                   "en": "Groundnuts",
                   "fr": "Arachide"
                 },
-                "consumption": 8.5,
-                "processing": 46.5
+                "production": 0.055,
+                "consumption": 0.009,
+                "processing": 0.046
               },
               {
                 "name": {
@@ -21592,8 +21809,9 @@
                   "en": "Millet",
                   "fr": "Mil"
                 },
-                "consumption": 6.46,
-                "processing": 35.54
+                "production": 0.042,
+                "consumption": 0.006,
+                "processing": 0.036
               },
               {
                 "name": {
@@ -21601,8 +21819,8 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 0.42,
-                "processing": 34.68
+                "production": 0.035,
+                "processing": 0.035
               },
               {
                 "name": {
@@ -21610,12 +21828,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 68.4,
-                "export": 37.4
+                "production": 0.11,
+                "processing": 0.072,
+                "export": 0.037
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -21623,7 +21850,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -21649,14 +21876,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 200,
+            "xMax": 0.25,
             "xTicks": [
               0,
-              40,
-              80,
-              120,
-              160,
-              200
+              0.062,
+              0.125,
+              0.188,
+              0.25
             ]
           }
         },
@@ -22616,6 +22842,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 26.52,
                 "consumption": 17.02,
                 "processing": 9.5
               },
@@ -22625,8 +22852,9 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
+                "production": 10.51,
                 "consumption": 10.47,
-                "export": 0.04
+                "export": 0.036
               },
               {
                 "name": {
@@ -22634,7 +22862,9 @@
                   "en": "Plantains",
                   "fr": "Plantains"
                 },
-                "consumption": 4.44
+                "production": 4.44,
+                "consumption": 4.44,
+                "export": 0.001
               },
               {
                 "name": {
@@ -22642,8 +22872,10 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 3.62,
                 "consumption": 2.52,
-                "processing": 1.1
+                "processing": 1.1,
+                "export": 0.001
               },
               {
                 "name": {
@@ -22651,6 +22883,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 12.72,
                 "consumption": 5.64,
                 "processing": 6.05,
                 "export": 1.02
@@ -22658,13 +22891,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -22690,14 +22932,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50,
+            "xMax": 100,
             "xTicks": [
               0,
-              10,
               20,
-              30,
               40,
-              50
+              60,
+              80,
+              100
             ]
           }
         },
@@ -23442,7 +23684,12 @@
                   "fr": "n.d."
                 },
                 "importShare": "",
-                "exportShare": ""
+                "exportShare": "",
+                "note": {
+                  "ru": "Проект глубоководного порта для экспорта бокситов и других грузов. Африканский банк развития (АфБР) финансирует подготовительные исследования. Начало строительства не подтверждено.",
+                  "en": "A planned deep-water port for bauxite and other cargo. The African Development Bank (AfDB) is funding preparatory studies. The start of construction has not been confirmed.",
+                  "fr": "Projet de port en eau profonde pour l'exportation de bauxite et d'autres marchandises. La Banque africaine de développement (BAD) finance les études préparatoires. Le début des travaux n'est pas confirmé."
+                }
               }
             ]
           }
@@ -23528,9 +23775,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -23539,8 +23786,9 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 13.9,
-                "processing": 212.5
+                "production": 0.23,
+                "consumption": 0.014,
+                "processing": 0.21
               },
               {
                 "name": {
@@ -23548,8 +23796,9 @@
                   "en": "Groundnuts",
                   "fr": "Arachide"
                 },
-                "consumption": 7.32,
-                "processing": 136.5
+                "production": 0.14,
+                "consumption": 0.007,
+                "processing": 0.14
               },
               {
                 "name": {
@@ -23557,8 +23806,9 @@
                   "en": "Cashew",
                   "fr": "Noix de cajou"
                 },
-                "consumption": 51.55,
-                "export": 63.02
+                "production": 0.11,
+                "consumption": 0.052,
+                "export": 0.063
               },
               {
                 "name": {
@@ -23566,7 +23816,8 @@
                   "en": "Starchy roots",
                   "fr": "Racines amylacées"
                 },
-                "consumption": 87.23
+                "production": 0.087,
+                "consumption": 0.087
               },
               {
                 "name": {
@@ -23574,12 +23825,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 281.3,
-                "processing": 185.36,
-                "export": 0.35
+                "production": 0.47,
+                "consumption": 0.28,
+                "processing": 0.19
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -23587,7 +23847,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -23613,14 +23873,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 500,
+            "xMax": 1,
             "xTicks": [
               0,
-              100,
-              200,
-              300,
-              400,
-              500
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1
             ]
           }
         },
@@ -24268,8 +24528,9 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
+                "production": 7.97,
                 "consumption": 7.94,
-                "export": 0.03
+                "export": 0.032
               },
               {
                 "name": {
@@ -24277,6 +24538,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 7.2,
                 "consumption": 5.65,
                 "processing": 1.55
               },
@@ -24286,6 +24548,7 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
+                "production": 2.75,
                 "consumption": 0.27,
                 "processing": 2.48
               },
@@ -24295,6 +24558,7 @@
                   "en": "Cocoa beans",
                   "fr": "Cacao"
                 },
+                "production": 2.38,
                 "consumption": 0.14,
                 "processing": 0.9,
                 "export": 1.34
@@ -24305,6 +24569,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 11.35,
                 "consumption": 3.66,
                 "processing": 5.89,
                 "export": 1.79
@@ -24312,13 +24577,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -24344,14 +24618,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 25,
             "xTicks": [
               0,
-              4,
-              8,
-              12,
-              16,
-              20
+              5,
+              10,
+              15,
+              20,
+              25
             ]
           }
         },
@@ -25388,9 +25662,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -25399,7 +25673,8 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 132.48
+                "production": 0.13,
+                "consumption": 0.13
               },
               {
                 "name": {
@@ -25407,9 +25682,9 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 10.03,
-                "processing": 116.92,
-                "export": 0.04
+                "production": 0.13,
+                "consumption": 0.01,
+                "processing": 0.12
               },
               {
                 "name": {
@@ -25417,9 +25692,9 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 32.45,
-                "processing": 0.68,
-                "export": 0.02
+                "production": 0.033,
+                "consumption": 0.032,
+                "processing": 0.001
               },
               {
                 "name": {
@@ -25427,8 +25702,9 @@
                   "en": "Other fruit",
                   "fr": "Autres fruits"
                 },
-                "consumption": 13.09,
-                "export": 1.8
+                "production": 0.015,
+                "consumption": 0.013,
+                "export": 0.002
               },
               {
                 "name": {
@@ -25436,12 +25712,20 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 21.62,
-                "export": 0.07
+                "production": 0.022,
+                "processing": 0.05
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -25449,7 +25733,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -25475,14 +25759,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 200,
+            "xMax": 0.5,
             "xTicks": [
               0,
-              40,
-              80,
-              120,
-              160,
-              200
+              0.125,
+              0.25,
+              0.375,
+              0.5
             ]
           }
         },
@@ -27353,9 +27636,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -27364,8 +27647,9 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 135.12,
-                "processing": 323.08
+                "production": 0.46,
+                "consumption": 0.14,
+                "processing": 0.32
               },
               {
                 "name": {
@@ -27373,8 +27657,9 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 18.61,
-                "processing": 67.39
+                "production": 0.086,
+                "consumption": 0.019,
+                "processing": 0.067
               },
               {
                 "name": {
@@ -27382,7 +27667,8 @@
                   "en": "Dates",
                   "fr": "Dattes"
                 },
-                "consumption": 22.21
+                "production": 0.022,
+                "consumption": 0.022
               },
               {
                 "name": {
@@ -27390,7 +27676,8 @@
                   "en": "Other pulses",
                   "fr": "Autres légumineuses"
                 },
-                "consumption": 22.13
+                "production": 0.022,
+                "consumption": 0.022
               },
               {
                 "name": {
@@ -27398,12 +27685,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 32.57,
-                "export": 44.32
+                "production": 0.077,
+                "processing": 0.57,
+                "export": 0.044
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -27411,7 +27707,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -27437,14 +27733,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 500,
+            "xMax": 1,
             "xTicks": [
               0,
-              100,
-              200,
-              300,
-              400,
-              500
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1
             ]
           }
         },
@@ -28674,8 +28970,10 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 3.9,
                 "consumption": 2.65,
-                "processing": 1.25
+                "processing": 1.25,
+                "export": 0.004
               },
               {
                 "name": {
@@ -28683,6 +28981,7 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
+                "production": 2.86,
                 "consumption": 2.86
               },
               {
@@ -28691,6 +28990,7 @@
                   "en": "Millet",
                   "fr": "Mil"
                 },
+                "production": 1.84,
                 "consumption": 1.84
               },
               {
@@ -28699,6 +28999,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
+                "production": 1.6,
                 "consumption": 1.6
               },
               {
@@ -28707,6 +29008,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 8.09,
                 "consumption": 1.34,
                 "processing": 6.56,
                 "export": 0.2
@@ -28714,13 +29016,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -28746,14 +29057,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10
+              12,
+              16,
+              20
             ]
           }
         },
@@ -29104,7 +29415,7 @@
               },
               {
                 "text": {
-                  "ru": "Мали →  Гвинея (Конакри)",
+                  "ru": "Мали → Гвинея (Конакри)",
                   "en": "Mali → Guinea (Conakry)",
                   "fr": "Mali → Guinée (Conakry)"
                 },
@@ -29317,6 +29628,7 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
+                "production": 1.52,
                 "consumption": 0.15,
                 "processing": 1.37
               },
@@ -29326,6 +29638,7 @@
                   "en": "Groundnuts",
                   "fr": "Arachide"
                 },
+                "production": 1.49,
                 "consumption": 0.39,
                 "processing": 1.1
               },
@@ -29335,8 +29648,9 @@
                   "en": "Watermelons",
                   "fr": "Pastèques"
                 },
+                "production": 1.49,
                 "consumption": 1.47,
-                "export": 0.02
+                "export": 0.023
               },
               {
                 "name": {
@@ -29344,8 +29658,10 @@
                   "en": "Millet",
                   "fr": "Mil"
                 },
+                "production": 1.35,
                 "consumption": 0.88,
-                "processing": 0.47
+                "processing": 0.47,
+                "export": 0.002
               },
               {
                 "name": {
@@ -29353,6 +29669,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 6.07,
                 "consumption": 1.98,
                 "processing": 3.84,
                 "export": 0.25
@@ -29360,13 +29677,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -29392,14 +29718,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10
+              12,
+              16,
+              20
             ]
           }
         },
@@ -30804,7 +31130,12 @@
                   "fr": "n.d."
                 },
                 "importShare": "",
-                "exportShare": ""
+                "exportShare": "",
+                "note": {
+                  "ru": "Действующий терминал экспорта фосфатов с пирсом длиной 1 км. В 2018 г. началась реконструкция погрузочной инфраструктуры. Сведений о новых работах в 2025–2026 гг. нет.",
+                  "en": "An operating phosphate export terminal with a 1 km pier. Reconstruction of loading infrastructure began in 2018. There is no information on new works in 2025–2026.",
+                  "fr": "Terminal d'exportation de phosphates en service, avec une jetée de 1 km. La reconstruction des infrastructures de chargement a commencé en 2018. Aucune information sur de nouveaux travaux en 2025-2026."
+                }
               }
             ]
           }
@@ -30833,8 +31164,9 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 1.22,
                 "consumption": 1.22,
-                "processing": 0.01
+                "processing": 0.009
               },
               {
                 "name": {
@@ -30842,7 +31174,9 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
-                "consumption": 0.98
+                "production": 0.98,
+                "consumption": 0.98,
+                "export": 0.001
               },
               {
                 "name": {
@@ -30850,6 +31184,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 0.96,
                 "consumption": 0.96
               },
               {
@@ -30858,6 +31193,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
+                "production": 0.28,
                 "consumption": 0.28
               },
               {
@@ -30866,12 +31202,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 0.6,
+                "production": 1.19,
+                "processing": 1.63,
                 "export": 0.6
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -30879,7 +31224,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -30905,14 +31250,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2,
+            "xMax": 5,
             "xTicks": [
               0,
-              0.4,
-              0.8,
-              1.2,
-              1.6,
-              2
+              1,
+              2,
+              3,
+              4,
+              5
             ]
           }
         },
@@ -31209,6 +31554,7 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
+                "production": 1.29,
                 "consumption": 0.42,
                 "processing": 0.84,
                 "export": 0.03
@@ -31219,7 +31565,8 @@
                   "en": "Olives",
                   "fr": "Olives"
                 },
-                "consumption": 0.06,
+                "production": 1.08,
+                "consumption": 0.064,
                 "processing": 1.01
               },
               {
@@ -31228,7 +31575,9 @@
                   "en": "Watermelons",
                   "fr": "Pastèques"
                 },
-                "consumption": 0.46
+                "production": 0.46,
+                "consumption": 0.46,
+                "export": 0.005
               },
               {
                 "name": {
@@ -31236,6 +31585,7 @@
                   "en": "Peppers",
                   "fr": "Piments"
                 },
+                "production": 0.44,
                 "consumption": 0.44
               },
               {
@@ -31244,6 +31594,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 4.58,
                 "consumption": 0.77,
                 "processing": 3.62,
                 "export": 0.19
@@ -31251,13 +31602,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -31283,14 +31643,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5
+              6,
+              8,
+              10
             ]
           }
         },
@@ -32229,6 +32589,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 4.35,
                 "consumption": 2.85,
                 "processing": 1.5
               },
@@ -32238,6 +32599,7 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
+                "production": 3.21,
                 "consumption": 3.21
               },
               {
@@ -32246,8 +32608,10 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 1.62,
                 "consumption": 1,
-                "processing": 0.61
+                "processing": 0.61,
+                "export": 0.002
               },
               {
                 "name": {
@@ -32255,8 +32619,8 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 0,
-                "processing": 0.73
+                "production": 0.73,
+                "processing": 0.8
               },
               {
                 "name": {
@@ -32264,12 +32628,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 2.9,
+                "production": 3.39,
+                "processing": 3.03,
                 "export": 0.49
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -32277,7 +32650,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -32303,14 +32676,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5
+              6,
+              8,
+              10
             ]
           }
         },
@@ -33372,9 +33745,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -33383,7 +33756,8 @@
                   "en": "Starchy roots",
                   "fr": "Racines amylacées"
                 },
-                "consumption": 105.41
+                "production": 0.11,
+                "consumption": 0.11
               },
               {
                 "name": {
@@ -33391,7 +33765,8 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 44.38
+                "production": 0.044,
+                "consumption": 0.044
               },
               {
                 "name": {
@@ -33399,9 +33774,9 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
-                "consumption": 0,
-                "processing": 35.29,
-                "export": 0.56
+                "production": 0.036,
+                "processing": 0.053,
+                "export": 0.001
               },
               {
                 "name": {
@@ -33409,9 +33784,9 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0,
-                "processing": 32.17,
-                "export": 0.57
+                "production": 0.033,
+                "processing": 0.21,
+                "export": 0.001
               },
               {
                 "name": {
@@ -33419,12 +33794,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 54.49,
-                "export": 17.68
+                "production": 0.072,
+                "processing": 0.13,
+                "export": 0.018
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -33432,7 +33816,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -33458,14 +33842,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 200,
+            "xMax": 0.5,
             "xTicks": [
               0,
-              40,
-              80,
-              120,
-              160,
-              200
+              0.125,
+              0.25,
+              0.375,
+              0.5
             ]
           }
         },
@@ -34301,6 +34684,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 2,
                 "consumption": 0.58,
                 "processing": 1.41
               },
@@ -34310,6 +34694,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
+                "production": 1.77,
                 "consumption": 0.29,
                 "processing": 1.48
               },
@@ -34319,8 +34704,9 @@
                   "en": "Other fruit",
                   "fr": "Autres fruits"
                 },
+                "production": 1.41,
                 "consumption": 1.38,
-                "processing": 0.03
+                "processing": 0.032
               },
               {
                 "name": {
@@ -34328,8 +34714,10 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
+                "production": 1.04,
                 "consumption": 1.02,
-                "processing": 0.02
+                "processing": 0.02,
+                "export": 0.003
               },
               {
                 "name": {
@@ -34337,6 +34725,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 4.93,
                 "consumption": 2.49,
                 "processing": 1.99,
                 "export": 0.45
@@ -34344,13 +34733,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -34376,14 +34774,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10
+              12,
+              16,
+              20
             ]
           }
         },
@@ -35249,6 +35647,7 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
+                "production": 3.53,
                 "consumption": 2.55,
                 "processing": 0.98
               },
@@ -35258,6 +35657,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 3,
                 "consumption": 2.5,
                 "processing": 0.5
               },
@@ -35267,6 +35667,7 @@
                   "en": "Groundnuts",
                   "fr": "Arachide"
                 },
+                "production": 1,
                 "consumption": 0.21,
                 "processing": 0.79
               },
@@ -35276,6 +35677,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 0.98,
                 "consumption": 0.82,
                 "processing": 0.16
               },
@@ -35285,6 +35687,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 6.14,
                 "consumption": 4.35,
                 "processing": 1.63,
                 "export": 0.16
@@ -35292,13 +35695,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -35324,14 +35736,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10
+              12,
+              16,
+              20
             ]
           }
         },
@@ -36320,9 +36732,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -36331,7 +36743,8 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 34.46
+                "production": 0.034,
+                "consumption": 0.034
               },
               {
                 "name": {
@@ -36339,8 +36752,9 @@
                   "en": "Beans",
                   "fr": "Haricots"
                 },
-                "consumption": 5.6,
-                "export": 1.4
+                "production": 0.007,
+                "consumption": 0.006,
+                "export": 0.001
               },
               {
                 "name": {
@@ -36348,7 +36762,8 @@
                   "en": "Lemons and limes",
                   "fr": "Citrons et limes"
                 },
-                "consumption": 2.93
+                "production": 0.003,
+                "consumption": 0.003
               },
               {
                 "name": {
@@ -36356,8 +36771,8 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
-                "consumption": 1.32,
-                "export": 0.27
+                "production": 0.002,
+                "consumption": 0.001
               },
               {
                 "name": {
@@ -36365,11 +36780,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "export": 3.15
+                "production": 0.003,
+                "processing": 0.018,
+                "export": 0.023
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -36377,7 +36802,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -36403,14 +36828,11 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50,
+            "xMax": 0.1,
             "xTicks": [
               0,
-              10,
-              20,
-              30,
-              40,
-              50
+              0.05,
+              0.1
             ]
           }
         },
@@ -37316,6 +37738,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 4.75,
                 "consumption": 0.33,
                 "processing": 4.42
               },
@@ -37325,6 +37748,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 4.45,
                 "consumption": 0.22,
                 "processing": 4.23
               },
@@ -37334,9 +37758,10 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 3.26,
                 "consumption": 0.94,
                 "processing": 2.27,
-                "export": 0.06
+                "export": 0.059
               },
               {
                 "name": {
@@ -37344,9 +37769,10 @@
                   "en": "Soybeans",
                   "fr": "Soja"
                 },
+                "production": 0.76,
                 "consumption": 0.3,
                 "processing": 0.36,
-                "export": 0.09
+                "export": 0.092
               },
               {
                 "name": {
@@ -37354,12 +37780,22 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 1.73,
                 "consumption": 0.88,
                 "processing": 0.81,
-                "export": 0.05
+                "export": 0.046
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -37367,7 +37803,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -37393,14 +37829,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5
+              6,
+              8,
+              10
             ]
           }
         },
@@ -38588,6 +39024,74 @@
           }
         },
         {
+          "type": "islands",
+          "x": 7.177,
+          "y": 3.082,
+          "w": 3.136,
+          "h": 1.796,
+          "props": {
+            "title": {
+              "ru": "Межостровная связанность",
+              "en": "Inter-island connectivity",
+              "fr": "Liaisons inter-îles"
+            },
+            "subtitle": {
+              "ru": "Всего островов – 18, обитаемых – 9",
+              "en": "18 islands in total, 9 inhabited",
+              "fr": "18 îles au total, dont 9 habitées"
+            },
+            "colName": {
+              "ru": "Остров",
+              "en": "Island",
+              "fr": "Île"
+            },
+            "colShare": {
+              "ru": "% населения",
+              "en": "% of population",
+              "fr": "% des habitants"
+            },
+            "rows": [
+              {
+                "name": {
+                  "ru": "Сантьягу",
+                  "en": "Santiago",
+                  "fr": "Santiago"
+                },
+                "share": "56%"
+              },
+              {
+                "name": {
+                  "ru": "Сан-Висенти",
+                  "en": "São Vicente",
+                  "fr": "São Vicente"
+                },
+                "share": "15%"
+              },
+              {
+                "name": {
+                  "ru": "Сал",
+                  "en": "Sal",
+                  "fr": "Sal"
+                },
+                "share": "7%"
+              },
+              {
+                "name": {
+                  "ru": "Прочие",
+                  "en": "Other",
+                  "fr": "Autres"
+                },
+                "share": "22%"
+              }
+            ],
+            "body": {
+              "ru": "Все 9 крупных населенных островов включены в маршрутную сеть (время в пути 1-13 часов). Между частью островов установлено авиасообщение (время в пути 20-30 минут). Главная проблема - ненадежность сообщения между более удаленными островами. Рейсы отменяются из-за неблагоприятной погоды и технических неисправностей судов. У основного оператора CV Interilhas всего 4 судна на 9 населенных островов (2 катамарана и 2 грузопассажирских судна).",
+              "en": "All 9 major inhabited islands are included in the route network (travel time 1–13 hours). Some islands are linked by air (20–30 minutes). The main problem is unreliable service to the more remote islands. Sailings are canceled due to bad weather and vessel breakdowns. The main operator, CV Interilhas, has only 4 vessels for 9 inhabited islands (2 catamarans and 2 ro-pax ships).",
+              "fr": "Les 9 grandes îles habitées sont toutes intégrées au réseau de lignes (1–13 heures de trajet). Certaines îles sont reliées par avion (20–30 minutes). Le principal problème est le manque de fiabilité des liaisons avec les îles les plus éloignées. Les traversées sont annulées en raison du mauvais temps et de pannes des navires. Le principal opérateur, CV Interilhas, ne dispose que de 4 navires pour 9 îles habitées (2 catamarans et 2 navires mixtes)."
+            }
+          }
+        },
+        {
           "type": "pop",
           "x": 0.3646,
           "y": 5.0479,
@@ -39069,6 +39573,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 6.45,
                 "consumption": 5.95,
                 "processing": 0.5
               },
@@ -39078,6 +39583,7 @@
                   "en": "Plantains",
                   "fr": "Plantains"
                 },
+                "production": 4.61,
                 "consumption": 2.23,
                 "processing": 2.38
               },
@@ -39087,6 +39593,7 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
+                "production": 2.88,
                 "consumption": 0.31,
                 "processing": 2.57
               },
@@ -39096,6 +39603,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 2.2,
                 "consumption": 0.83,
                 "processing": 1.37
               },
@@ -39105,6 +39613,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 12.63,
                 "consumption": 8.35,
                 "processing": 3.77,
                 "export": 0.5
@@ -39112,13 +39621,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -39144,14 +39662,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 50,
             "xTicks": [
               0,
-              4,
-              8,
-              12,
-              16,
-              20
+              10,
+              20,
+              30,
+              40,
+              50
             ]
           }
         },
@@ -40302,6 +40820,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 45.17,
                 "consumption": 45.17
               },
               {
@@ -40310,6 +40829,7 @@
                   "en": "Plantains",
                   "fr": "Plantains"
                 },
+                "production": 4.9,
                 "consumption": 4.14,
                 "processing": 0.75
               },
@@ -40319,6 +40839,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 2.43,
                 "consumption": 1.3,
                 "processing": 1.13
               },
@@ -40328,6 +40849,7 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 2.34,
                 "consumption": 0.65,
                 "processing": 1.69
               },
@@ -40337,12 +40859,22 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 9.56,
                 "consumption": 5.52,
                 "processing": 3.99,
-                "export": 0.05
+                "export": 0.048
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -40350,7 +40882,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -40376,14 +40908,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50,
+            "xMax": 100,
             "xTicks": [
               0,
-              10,
               20,
-              30,
               40,
-              50
+              60,
+              80,
+              100
             ]
           }
         },
@@ -41281,9 +41813,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -41292,8 +41824,9 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 764.73,
-                "processing": 854.78
+                "production": 1.62,
+                "consumption": 0.76,
+                "processing": 0.85
               },
               {
                 "name": {
@@ -41301,8 +41834,9 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 173.38,
-                "processing": 552.49
+                "production": 0.73,
+                "consumption": 0.17,
+                "processing": 0.55
               },
               {
                 "name": {
@@ -41310,8 +41844,9 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 1.43,
-                "processing": 153.25
+                "production": 0.15,
+                "consumption": 0.001,
+                "processing": 0.15
               },
               {
                 "name": {
@@ -41319,7 +41854,8 @@
                   "en": "Bananas",
                   "fr": "Bananes"
                 },
-                "consumption": 89.42
+                "production": 0.089,
+                "consumption": 0.089
               },
               {
                 "name": {
@@ -41327,12 +41863,22 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 149.95,
-                "processing": 266.7,
-                "export": 12.47
+                "production": 0.43,
+                "consumption": 0.15,
+                "processing": 0.27,
+                "export": 0.012
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -41340,7 +41886,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -41366,14 +41912,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2000,
+            "xMax": 5,
             "xTicks": [
               0,
-              400,
-              800,
-              1200,
-              1600,
-              2000
+              1,
+              2,
+              3,
+              4,
+              5
             ]
           }
         },
@@ -42211,9 +42757,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -42222,8 +42768,8 @@
                   "en": "Potatoes",
                   "fr": "P. de terre"
                 },
-                "consumption": 370.15,
-                "export": 0.21
+                "production": 0.37,
+                "consumption": 0.37
               },
               {
                 "name": {
@@ -42231,7 +42777,8 @@
                   "en": "Watermelons",
                   "fr": "Pastèques"
                 },
-                "consumption": 232.45
+                "production": 0.23,
+                "consumption": 0.23
               },
               {
                 "name": {
@@ -42239,8 +42786,9 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
-                "consumption": 137.7,
-                "processing": 88.92
+                "production": 0.23,
+                "consumption": 0.14,
+                "processing": 0.089
               },
               {
                 "name": {
@@ -42248,7 +42796,8 @@
                   "en": "Onions",
                   "fr": "Oignons"
                 },
-                "consumption": 188.84
+                "production": 0.19,
+                "consumption": 0.19
               },
               {
                 "name": {
@@ -42256,12 +42805,22 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 344.47,
-                "processing": 802.26,
-                "export": 7.14
+                "production": 1.15,
+                "consumption": 0.34,
+                "processing": 0.8,
+                "export": 0.007
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -42269,7 +42828,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -42295,14 +42854,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2000,
+            "xMax": 2.5,
             "xTicks": [
               0,
-              400,
-              800,
-              1200,
-              1600,
-              2000
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5
             ]
           }
         },
@@ -42883,6 +43442,7 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
+                "production": 5.12,
                 "consumption": 1.17,
                 "processing": 3.95
               },
@@ -42892,6 +43452,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 3.21,
                 "consumption": 2.38,
                 "processing": 0.84
               },
@@ -42901,6 +43462,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 2.52,
                 "consumption": 1.38,
                 "processing": 1.13
               },
@@ -42910,6 +43472,7 @@
                   "en": "Sw. potato",
                   "fr": "Pat. douce"
                 },
+                "production": 1.3,
                 "consumption": 1.3
               },
               {
@@ -42918,6 +43481,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 2.93,
                 "consumption": 2.16,
                 "processing": 0.59,
                 "export": 0.17
@@ -42925,13 +43489,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -42957,14 +43530,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10
+              12,
+              16,
+              20
             ]
           }
         },
@@ -43920,6 +44493,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 7.61,
                 "consumption": 7.28,
                 "processing": 0.33
               },
@@ -43929,9 +44503,10 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 2.12,
                 "consumption": 0.19,
                 "processing": 1.91,
-                "export": 0.02
+                "export": 0.024
               },
               {
                 "name": {
@@ -43939,6 +44514,7 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
+                "production": 1.62,
                 "consumption": 0.24,
                 "processing": 1.38
               },
@@ -43948,6 +44524,7 @@
                   "en": "Tomatoes",
                   "fr": "Tomates"
                 },
+                "production": 0.93,
                 "consumption": 0.93
               },
               {
@@ -43956,6 +44533,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 4.59,
                 "consumption": 2.42,
                 "processing": 1.4,
                 "export": 0.77
@@ -43963,13 +44541,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -43995,14 +44582,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10
+              12,
+              16,
+              20
             ]
           }
         },
@@ -45157,9 +45744,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -45168,7 +45755,8 @@
                   "en": "Starchy roots",
                   "fr": "Racines amylacées"
                 },
-                "consumption": 373.66
+                "production": 0.37,
+                "consumption": 0.37
               },
               {
                 "name": {
@@ -45176,9 +45764,8 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
-                "consumption": 0,
-                "processing": 105.53,
-                "export": 0.08
+                "production": 0.11,
+                "processing": 0.2
               },
               {
                 "name": {
@@ -45186,9 +45773,10 @@
                   "en": "Grapes",
                   "fr": "Raisin"
                 },
-                "consumption": 13.81,
-                "processing": 4.64,
-                "export": 20.49
+                "production": 0.039,
+                "consumption": 0.014,
+                "processing": 0.005,
+                "export": 0.02
               },
               {
                 "name": {
@@ -45196,8 +45784,9 @@
                   "en": "Onions",
                   "fr": "Oignons"
                 },
-                "consumption": 18.31,
-                "export": 7.97
+                "production": 0.026,
+                "consumption": 0.018,
+                "export": 0.008
               },
               {
                 "name": {
@@ -45205,12 +45794,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 138.34,
-                "export": 19.01
+                "production": 0.16,
+                "processing": 0.2,
+                "export": 0.019
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -45218,7 +45816,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -45244,14 +45842,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 500,
+            "xMax": 1,
             "xTicks": [
               0,
-              100,
-              200,
-              300,
-              400,
-              500
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1
             ]
           }
         },
@@ -45881,8 +46479,10 @@
                   "en": "Millet",
                   "fr": "Mil"
                 },
+                "production": 3.35,
                 "consumption": 1.08,
-                "processing": 2.27
+                "processing": 2.27,
+                "export": 0.001
               },
               {
                 "name": {
@@ -45890,7 +46490,9 @@
                   "en": "Cowpeas",
                   "fr": "Niébé"
                 },
-                "consumption": 2.69
+                "production": 2.69,
+                "consumption": 2.69,
+                "export": 0.001
               },
               {
                 "name": {
@@ -45898,6 +46500,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
+                "production": 1.65,
                 "consumption": 0.39,
                 "processing": 1.26
               },
@@ -45907,8 +46510,9 @@
                   "en": "Onions",
                   "fr": "Oignons"
                 },
+                "production": 1.62,
                 "consumption": 1.42,
-                "processing": 0.08,
+                "processing": 0.081,
                 "export": 0.12
               },
               {
@@ -45917,6 +46521,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 5.58,
                 "consumption": 4.07,
                 "processing": 1.47,
                 "export": 0.03
@@ -45924,13 +46529,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -45956,14 +46570,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 20,
             "xTicks": [
               0,
-              2,
               4,
-              6,
               8,
-              10
+              12,
+              16,
+              20
             ]
           }
         },
@@ -47178,6 +47792,7 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
+                "production": 62.69,
                 "consumption": 15.13,
                 "processing": 47.56
               },
@@ -47187,7 +47802,9 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
-                "consumption": 61.92
+                "production": 61.92,
+                "consumption": 61.92,
+                "export": 0.001
               },
               {
                 "name": {
@@ -47195,6 +47812,7 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
+                "production": 11.6,
                 "consumption": 0.37,
                 "processing": 11.23
               },
@@ -47204,8 +47822,10 @@
                   "en": "Maize",
                   "fr": "Maïs"
                 },
+                "production": 11.05,
                 "consumption": 3.31,
-                "processing": 7.75
+                "processing": 7.75,
+                "export": 0.002
               },
               {
                 "name": {
@@ -47213,6 +47833,7 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
+                "production": 77.97,
                 "consumption": 51.89,
                 "processing": 25.32,
                 "export": 0.76
@@ -47220,13 +47841,22 @@
             ],
             "series": [
               {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
+              {
                 "key": "consumption",
                 "label": {
                   "ru": "Потребление и др.",
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -47252,14 +47882,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 100,
+            "xMax": 200,
             "xTicks": [
               0,
-              20,
               40,
-              60,
               80,
-              100
+              120,
+              160,
+              200
             ]
           }
         },
@@ -48246,9 +48876,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -48257,7 +48887,8 @@
                   "en": "Plantains",
                   "fr": "Plantains"
                 },
-                "consumption": 41.13
+                "production": 0.041,
+                "consumption": 0.041
               },
               {
                 "name": {
@@ -48265,8 +48896,9 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 3.9,
-                "processing": 22.55
+                "production": 0.026,
+                "consumption": 0.004,
+                "processing": 0.023
               },
               {
                 "name": {
@@ -48274,7 +48906,8 @@
                   "en": "Taro",
                   "fr": "Taro"
                 },
-                "consumption": 10.94
+                "production": 0.011,
+                "consumption": 0.011
               },
               {
                 "name": {
@@ -48282,7 +48915,8 @@
                   "en": "Bananas",
                   "fr": "Bananes"
                 },
-                "consumption": 5.36
+                "production": 0.005,
+                "consumption": 0.005
               },
               {
                 "name": {
@@ -48290,12 +48924,22 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 13.9,
-                "processing": 1,
-                "export": 3.65
+                "production": 0.019,
+                "consumption": 0.014,
+                "processing": 0.001,
+                "export": 0.004
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -48303,7 +48947,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -48329,14 +48973,11 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50,
+            "xMax": 0.1,
             "xTicks": [
               0,
-              10,
-              20,
-              30,
-              40,
-              50
+              0.05,
+              0.1
             ]
           }
         },
@@ -48974,9 +49615,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2023 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2023, thous. t",
-              "fr": "Principales cultures par volume de production, 2023, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2023 г., млн тонн",
+              "en": "Largest crops by production volume, 2023, mn t",
+              "fr": "Principales cultures par volume de production, 2023, Mt"
             },
             "crops": [
               {
@@ -48985,8 +49626,9 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 848.43,
-                "processing": 1431
+                "production": 2.28,
+                "consumption": 0.85,
+                "processing": 1.43
               },
               {
                 "name": {
@@ -48994,8 +49636,9 @@
                   "en": "Rice",
                   "fr": "Riz"
                 },
-                "consumption": 342.15,
-                "processing": 1065.75
+                "production": 1.41,
+                "consumption": 0.34,
+                "processing": 1.07
               },
               {
                 "name": {
@@ -49003,8 +49646,9 @@
                   "en": "Oil palm",
                   "fr": "Palmier à huile"
                 },
-                "consumption": 59.39,
-                "processing": 361.24
+                "production": 0.42,
+                "consumption": 0.059,
+                "processing": 0.36
               },
               {
                 "name": {
@@ -49012,7 +49656,8 @@
                   "en": "Other vegetables",
                   "fr": "Autres légumes"
                 },
-                "consumption": 349.37
+                "production": 0.35,
+                "consumption": 0.35
               },
               {
                 "name": {
@@ -49020,12 +49665,22 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 778.75,
-                "processing": 305.06,
-                "export": 19.83
+                "production": 1.1,
+                "consumption": 0.78,
+                "processing": 0.31,
+                "export": 0.02
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -49033,7 +49688,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -49059,14 +49714,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2500,
+            "xMax": 5,
             "xTicks": [
               0,
-              500,
-              1000,
-              1500,
-              2000,
-              2500
+              1,
+              2,
+              3,
+              4,
+              5
             ]
           }
         },
@@ -49975,7 +50630,8 @@
                   "en": "Sugarcane",
                   "fr": "Canne à sucre"
                 },
-                "consumption": 0.01,
+                "production": 0.25,
+                "consumption": 0.012,
                 "processing": 0.24
               },
               {
@@ -49984,6 +50640,7 @@
                   "en": "Other fruit",
                   "fr": "Autres fruits"
                 },
+                "production": 0.15,
                 "consumption": 0.15
               },
               {
@@ -49992,6 +50649,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
+                "production": 0.1,
                 "consumption": 0.1
               },
               {
@@ -50000,7 +50658,8 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 0.1
+                "production": 0.098,
+                "consumption": 0.098
               },
               {
                 "name": {
@@ -50008,12 +50667,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 0.3,
-                "export": 0.06
+                "production": 0.36,
+                "processing": 0.62,
+                "export": 0.057
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -50021,7 +50689,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -50047,14 +50715,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 0.5,
+            "xMax": 2,
             "xTicks": [
               0,
-              0.1,
-              0.2,
-              0.3,
               0.4,
-              0.5
+              0.8,
+              1.2,
+              1.6,
+              2
             ]
           }
         },
@@ -50348,9 +51016,9 @@
           "h": 1.7998,
           "props": {
             "title": {
-              "ru": "Промышленной добычи нет. Страна зависит\nот импорта нефтепродуктов",
-              "en": "No industrial mining. The country depends on\nimports of petroleum products",
-              "fr": "Pas d'extraction industrielle. Le pays dépend\ndes importations de produits pétroliers"
+              "ru": "Промышленной добычи нет. Страна зависит от импорта нефтепродуктов",
+              "en": "No industrial mining. The country depends on imports of petroleum products",
+              "fr": "Pas d'extraction industrielle. Le pays dépend des importations de produits pétroliers"
             },
             "subtitle": {
               "ru": "Структура ВВП по добавленной стоимости в 2022 г.",
@@ -50371,9 +51039,9 @@
             "nativeH": 1.7998,
             "titleBox": {
               "text": {
-                "ru": "Промышленной добычи нет. Страна зависит\nот импорта нефтепродуктов",
-                "en": "No industrial mining. The country depends on\nimports of petroleum products",
-                "fr": "Pas d'extraction industrielle. Le pays dépend\ndes importations de produits pétroliers"
+                "ru": "Промышленной добычи нет. Страна зависит от импорта нефтепродуктов",
+                "en": "No industrial mining. The country depends on imports of petroleum products",
+                "fr": "Pas d'extraction industrielle. Le pays dépend des importations de produits pétroliers"
               },
               "x": 0.0005,
               "y": 0.0,
@@ -51737,7 +52405,7 @@
               },
               {
                 "text": {
-                  "ru": "Уганда →  Кения (Момбаса)",
+                  "ru": "Уганда → Кения (Момбаса)",
                   "en": "Uganda → Kenya (Mombasa)",
                   "fr": "Ouganda → Kenya (Mombasa)"
                 },
@@ -52054,9 +52722,9 @@
               "fr": "Agriculture"
             },
             "subtitle": {
-              "ru": "Крупнейшие культуры по объему производства, 2022 г., тыс. тонн",
-              "en": "Largest crops by production volume, 2022, thous. t",
-              "fr": "Principales cultures par volume de production, 2022, kt"
+              "ru": "Крупнейшие культуры по объему производства, 2022 г., млн тонн",
+              "en": "Largest crops by production volume, 2022, mn t",
+              "fr": "Principales cultures par volume de production, 2022, Mt"
             },
             "crops": [
               {
@@ -52065,8 +52733,9 @@
                   "en": "Cassava",
                   "fr": "Manioc"
                 },
-                "consumption": 369,
-                "processing": 725
+                "production": 1.09,
+                "consumption": 0.37,
+                "processing": 0.72
               },
               {
                 "name": {
@@ -52074,7 +52743,8 @@
                   "en": "Groundnuts",
                   "fr": "Arachide"
                 },
-                "consumption": 574.47
+                "production": 0.57,
+                "consumption": 0.57
               },
               {
                 "name": {
@@ -52082,7 +52752,8 @@
                   "en": "Yams",
                   "fr": "Igname"
                 },
-                "consumption": 491.25
+                "production": 0.49,
+                "consumption": 0.49
               },
               {
                 "name": {
@@ -52090,7 +52761,8 @@
                   "en": "Coffee",
                   "fr": "Café"
                 },
-                "consumption": 306.9
+                "production": 0.31,
+                "consumption": 0.31
               },
               {
                 "name": {
@@ -52098,12 +52770,22 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 182.16,
-                "processing": 1105.13,
-                "export": 0.9
+                "production": 1.29,
+                "consumption": 0.18,
+                "processing": 1.11,
+                "export": 0.001
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -52111,7 +52793,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -52137,14 +52819,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2000,
+            "xMax": 5,
             "xTicks": [
               0,
-              400,
-              800,
-              1200,
-              1600,
-              2000
+              1,
+              2,
+              3,
+              4,
+              5
             ]
           }
         },
@@ -52768,6 +53450,7 @@
                   "en": "Sorghum",
                   "fr": "Sorgho"
                 },
+                "production": 0.97,
                 "consumption": 0.14,
                 "processing": 0.83
               },
@@ -52777,6 +53460,7 @@
                   "en": "Groundnuts",
                   "fr": "Arachide"
                 },
+                "production": 0.83,
                 "consumption": 0.83
               },
               {
@@ -52785,6 +53469,7 @@
                   "en": "Millet",
                   "fr": "Mil"
                 },
+                "production": 0.69,
                 "consumption": 0.69
               },
               {
@@ -52793,6 +53478,7 @@
                   "en": "Other cereals",
                   "fr": "Autres céréales"
                 },
+                "production": 0.54,
                 "consumption": 0.54
               },
               {
@@ -52801,12 +53487,21 @@
                   "en": "Other",
                   "fr": "Autres"
                 },
-                "consumption": 0,
-                "processing": 2.7,
+                "production": 2.77,
+                "processing": 3.06,
                 "export": 0.07
               }
             ],
             "series": [
+              {
+                "key": "production",
+                "label": {
+                  "ru": "Производство",
+                  "en": "Production",
+                  "fr": "Production"
+                },
+                "color": "#112C3F"
+              },
               {
                 "key": "consumption",
                 "label": {
@@ -52814,7 +53509,7 @@
                   "en": "Consumption, etc.",
                   "fr": "Consommation, etc."
                 },
-                "color": "#112C3F"
+                "color": "#1E5A82"
               },
               {
                 "key": "processing",
@@ -52840,14 +53535,14 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5,
+            "xMax": 10,
             "xTicks": [
               0,
-              1,
               2,
-              3,
               4,
-              5
+              6,
+              8,
+              10
             ]
           }
         },
@@ -53574,7 +54269,7 @@
               {
                 "value": "56",
                 "label": {
-                  "ru": "Младенческая смертность (на 1 000 рождений)",
+                  "ru": "Младенческая смертность\n(на 1 000 рождений)",
                   "en": "Infant mortality, per 1,000 live births",
                   "fr": "Mortalité infantile, pour 1 000 naissances vivantes"
                 },

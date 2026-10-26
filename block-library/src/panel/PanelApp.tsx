@@ -2,6 +2,7 @@ import { startTransition, useCallback, useEffect, useMemo, useRef, useState } fr
 import { MOTION_DASH_EXIT } from '../motion/enabled'
 import { TextSwap } from '../motion/TextSwap'
 import {
+  catalogFullName,
   catalogName,
   catalogSorted,
   COUNTRY_CATALOG,
@@ -11,12 +12,13 @@ import {
 import { CountrySlide, DirsColumn } from './CountrySlide'
 import { HomePage } from './HomePage'
 import { ThemePage, type ThemePageHandle } from './ThemePage'
+import { useShellFrame } from './shellZoom'
 import { deck, type Lang } from './types'
 import { UI } from './ui'
 import './fonts.css'
 import './panel.css'
 
-const IDLE_ENABLED = false
+const IDLE_ENABLED = true
 const IDLE_SECONDS = 60
 const WARN_SECONDS = 10
 
@@ -58,6 +60,8 @@ function IconLeft() {
 }
 
 export function PanelApp({ hash }: { hash: string }) {
+  const [viewportEl, setViewportEl] = useState<HTMLDivElement | null>(null)
+  const shell = useShellFrame(viewportEl)
   const [lang, setLang] = useState<Lang>(readLang)
   const themeRef = useRef<ThemePageHandle>(null)
   const [entranceDoneFor, setEntranceDoneFor] = useState<string | null>(null)
@@ -180,7 +184,7 @@ export function PanelApp({ hash }: { hash: string }) {
     const place = themeId
       ? deck.themes.find((item) => item.id === themeId)?.[lang]
       : viewCatalog
-        ? catalogName(viewCatalog, lang)
+        ? catalogFullName(viewCatalog, lang)
         : ui.choose
     document.title = place ? `${place} · Россия — Африка` : 'Россия — Африка'
   }, [viewCatalog, themeId, lang, ui.choose])
@@ -243,8 +247,15 @@ export function PanelApp({ hash }: { hash: string }) {
   )
 
   return (
-    <div className="ra-viewport">
-      <div className="ra">
+    <div className="ra-viewport" ref={setViewportEl}>
+      <div
+        className="ra"
+        style={{
+          ['--shell-zoom' as string]: shell.zoom,
+          ['--shell-x' as string]: `${shell.x}px`,
+          ['--shell-y' as string]: `${shell.y}px`,
+        }}
+      >
         {isHome ? (
           <HomePage lang={lang} onOpen={(id) => go(`#/c/${id}`)} />
         ) : (

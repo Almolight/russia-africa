@@ -23,6 +23,8 @@ import {
   type FoodAltProps,
   PortsAltBlock,
   type PortsAltProps,
+  IslandsBlock,
+  type IslandsProps,
   RailsAltBlock,
   type RailsAltProps,
   StrEconBlock,
@@ -88,11 +90,11 @@ export function BlockView({
         />
       )
     case 'edu':
-      return <EduBlock {...asProps<EduBlockProps>(p)} status="approved" width={width} />
+      return <EduBlock {...asProps<EduBlockProps>(p)} status="approved" width={width} height={height} />
     case 'health':
-      return <HealthBlock {...asProps<HealthBlockProps>(p)} status="approved" width={width} />
+      return <HealthBlock {...asProps<HealthBlockProps>(p)} status="approved" width={width} height={height} />
     case 'top-com':
-      return <TopComBlock {...asProps<TopComBlockProps>(p)} status="approved" width={width} />
+      return <TopComBlock {...asProps<TopComBlockProps>(p)} status="approved" width={width} height={height} />
     case 'roads':
       return <RoadsBlock {...asProps<RoadsBlockProps>(p)} status="approved" width={width} />
     case 'rails':
@@ -106,7 +108,14 @@ export function BlockView({
     case 'import':
       return <ImportBlock {...asProps<ImportBlockProps>(p)} status="approved" width={width} height={height} />
     case 'investors':
-      return <InvestorsBlock {...asProps<InvestorsBlockProps>(p)} status="approved" width={width} />
+      return (
+        <InvestorsBlock
+          {...asProps<InvestorsBlockProps>(p)}
+          status="approved"
+          width={width}
+          height={height}
+        />
+      )
     case 'gdp':
       return <GdpBlock {...asProps<GdpBlockProps>(p)} status="approved" width={width} height={height} />
     case 'debt':
@@ -136,6 +145,8 @@ export function BlockView({
       return <TopComAltBlock {...asProps<TopComAltProps>(p)} width={width} height={height} />
     case 'str-econ':
       return <StrEconBlock {...asProps<StrEconProps>(p)} width={width} height={height} />
+    case 'islands':
+      return <IslandsBlock {...asProps<IslandsProps>(p)} width={width} height={height} />
     case 'treemap-cell':
       return (
         <TreemapCell

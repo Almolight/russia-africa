@@ -50,13 +50,13 @@ export const burundiAgro = {
   status: 'review' as const,
   title: 'Сельское хозяйство',
   subtitle: 'Крупнейшие культуры по объему производства, 2022 г., млн тонн',
-  // сверху → вниз; значения из chart XML Бурунди (млн т)
+  // сверху → вниз; FAO-таблица (млн т): производство / переработка / экспорт
   crops: [
-    { name: 'Маниока', consumption: 2.62, processing: 1.29, export: 0.08 },
-    { name: 'Бананы', consumption: 0.51 },
-    { name: 'Батат', consumption: 0.81 },
-    { name: 'Прочие овощи', consumption: 1.27 },
-    { name: 'Остальные', consumption: 2.38, processing: 0.18 },
+    { name: 'Маниока', production: 2.56, consumption: 2.38, processing: 0.18 },
+    { name: 'Бананы', production: 1.27, consumption: 1.27 },
+    { name: 'Батат', production: 0.81, consumption: 0.81 },
+    { name: 'Прочие овощи', production: 0.51, consumption: 0.51 },
+    { name: 'Остальные', production: 1.92, consumption: 0.55, processing: 1.29, export: 0.08 },
   ],
   source: 'Источник: FAO',
   width: 620,
