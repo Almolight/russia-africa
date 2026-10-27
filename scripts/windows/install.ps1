@@ -207,6 +207,46 @@ function Ensure-Chrome {
   throw "Google Chrome is required but was not installed. Open https://www.google.com/chrome/ , install Chrome, then run install.bat again. Or right-click install.bat -> Run as administrator."
 }
 
+function Get-PanelPids {
+  $ids = New-Object System.Collections.Generic.List[int]
+  try {
+    Get-NetTCPConnection -LocalPort 5173 -State Listen -ErrorAction SilentlyContinue | ForEach-Object {
+      if ($_.OwningProcess -gt 4) { $ids.Add([int]$_.OwningProcess) }
+    }
+  } catch {}
+  Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | ForEach-Object {
+    $cl = [string]$_.CommandLine
+    $id = [int]$_.ProcessId
+    if ($id -le 4 -or -not $cl) { return }
+    $hit = ($cl -match 'ensure-server\.ps1') -or
+           ($cl -match 'run-server\.bat') -or
+           ($cl -match 'russia-africa-panel') -or
+           ($cl -match 'vite' -and $cl -match '5173') -or
+           ($cl -match 'block-library' -and $cl -match 'preview')
+    if ($hit) { $ids.Add($id) }
+  }
+  return @($ids | Select-Object -Unique)
+}
+
+function Stop-PanelServer {
+  Write-Step "Stopping panel server (unlocks node_modules for npm)"
+  $stopped = $false
+  for ($round = 1; $round -le 4; $round++) {
+    $list = @(Get-PanelPids)
+    if ($list.Count -eq 0) { break }
+    Write-Host "Stopping $($list.Count) process(es), round $round..."
+    foreach ($id in $list) {
+      try {
+        Stop-Process -Id $id -Force -ErrorAction Stop
+        $stopped = $true
+        Write-Host "stopped pid $id"
+      } catch {}
+    }
+    Start-Sleep -Seconds 2
+  }
+  if ($stopped) { Start-Sleep -Seconds 1 } else { Write-Host "No panel server process found." }
+}
+
 function Install-Deps {
   Write-Step "npm ci"
   Set-Location $AppRoot
@@ -216,6 +256,11 @@ function Install-Deps {
     Write-Host "npm ci try $i/3..."
     if (Test-Path -LiteralPath $lock) {
       cmd.exe /c "npm ci"
+      if ($LASTEXITCODE -ne 0) {
+        Write-Host "npm ci failed (file in use?). Stopping server and retrying..."
+        Stop-PanelServer
+        cmd.exe /c "npm ci"
+      }
       if ($LASTEXITCODE -ne 0) {
         Write-Host "npm ci failed, retrying npm install..."
         cmd.exe /c "npm install"
@@ -228,7 +273,7 @@ function Install-Deps {
       Start-Sleep -Seconds 5
     }
   }
-  if (-not $ok) { throw "npm install failed after retries. Check internet and run install.bat again." }
+  if (-not $ok) { throw "npm install failed after retries. Close the kiosk/Chrome, then run install.bat again." }
 }
 
 function Build-App {
@@ -250,6 +295,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $AppRoot "package.json"))) {
 
 Ensure-Node
 Ensure-Chrome
+Stop-PanelServer
 Install-Deps
 Build-App
 
