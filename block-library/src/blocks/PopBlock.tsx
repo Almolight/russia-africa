@@ -60,6 +60,8 @@ export type PopBlockProps = {
   height?: number | string
   /** wide — холст Бурунди 675×346; narrow — группа ~2″ (страны с картой) */
   variant?: 'wide' | 'narrow'
+  /** Кегль подписей сегментов (px при --u=1). Только точечные страны. */
+  segLabelPx?: number
 }
 
 function px(v: unknown) {
@@ -86,6 +88,7 @@ function SegLabel({
   value,
   decimals = 0,
   ink = false,
+  minH = 14,
 }: {
   x?: unknown
   y?: unknown
@@ -95,11 +98,12 @@ function SegLabel({
   decimals?: number
   /** тёмный текст на светлом сегменте 60+ */
   ink?: boolean
+  minH?: number
 }) {
   const h = px(height)
   const raw = Number(value)
   const text = decimals > 0 ? raw.toFixed(decimals) : String(Math.round(raw))
-  if (!Number.isFinite(raw) || Number(text) <= 0 || h < 14) return <g />
+  if (!Number.isFinite(raw) || Number(text) <= 0 || h < minH) return <g />
   return (
     <ChartNumberSvg
       x={px(x) + px(width) / 2}
@@ -129,6 +133,7 @@ export function PopBlock({
   width = 675,
   height = 346,
   variant = 'wide',
+  segLabelPx,
 }: PopBlockProps) {
   const data = years.map((y) => ({
     year: y.year,
@@ -164,7 +169,14 @@ export function PopBlock({
       height={narrow ? height : undefined}
       className="pop-block"
     >
-      <div className={narrow ? 'pop pop--narrow' : 'pop'}>
+      <div
+        className={narrow ? 'pop pop--narrow' : 'pop'}
+        style={
+          segLabelPx
+            ? { ['--pop-seg-fs' as string]: `calc(${segLabelPx}px * var(--u, 1))` }
+            : undefined
+        }
+      >
         <h3 className="pop__title"><TextSwap text={title} /></h3>
         <p className="pop__sub"><TextSwap text={subtitle} /></p>
         <p className="pop__unit pop__unit--mln">{yUnit}</p>
@@ -231,7 +243,12 @@ export function PopBlock({
                   <LabelList
                     dataKey={s.key}
                     content={(p) => (
-                      <SegLabel {...p} decimals={s.decimals ?? 0} ink={s.color.toUpperCase() === '#C0DAEE'} />
+                      <SegLabel
+                        {...p}
+                        decimals={s.decimals ?? 0}
+                        ink={s.color.toUpperCase() === '#C0DAEE'}
+                        minH={segLabelPx ? 8 : 14}
+                      />
                     )}
                   />
                 ) : null}

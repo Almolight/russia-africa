@@ -22,10 +22,34 @@ export function t(value: unknown, lang: Lang, fallback = ''): string {
   return fallback
 }
 
+/** «Источник» → «Источники», если после двоеточия несколько организаций. */
+export function formatSourceLine(text: string): string {
+  if (!text) return text
+  const head = text.match(/^(Источник|Source)(\s*:)([\s\S]*)$/i)
+  if (!head) return text
+  const body = head[3].replace(/^\s+/, '')
+  if (/\bet al\.?/i.test(body) || /World Population Prospects/i.test(body)) return text
+  const orgs = body
+    .split(',')
+    .map((p) => p.replace(/\u00a0/g, ' ').trim())
+    .filter((p) => p && !/^(en\s+)?(19|20)\d{2}(\s*г\.?)?$/i.test(p))
+  if (orgs.length < 2) return text
+  if (/^Источник$/i.test(head[1])) return text.replace(/^Источник/, 'Источники')
+  if (/^Source$/i.test(head[1])) return text.replace(/^Source/i, head[1][0] === 'S' ? 'Sources' : 'sources')
+  return text
+}
+
+function sourceKey(key?: string) {
+  return !!key && /^source/i.test(key)
+}
+
 /** Resolve all LString leaves for the active language; leave numbers/colors intact. */
 export function localizeDeep<T>(value: T, lang: Lang, key?: string): T {
   if (key && COLORISH.test(key)) return value
-  if (isLString(value)) return t(value, lang) as T
+  if (isLString(value)) {
+    const s = t(value, lang)
+    return (sourceKey(key) ? formatSourceLine(s) : s) as T
+  }
   if (Array.isArray(value)) {
     return value.map((item) => localizeDeep(item, lang)) as T
   }
@@ -36,5 +60,6 @@ export function localizeDeep<T>(value: T, lang: Lang, key?: string): T {
     }
     return out as T
   }
+  if (typeof value === 'string' && sourceKey(key)) return formatSourceLine(value) as T
   return value
 }

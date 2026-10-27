@@ -80,6 +80,14 @@ function PctLabel({ x, y, width: w, value }: LabelProps) {
   )
 }
 
+function waterTickLines(label: string): string[] {
+  return String(label ?? '')
+    .replace(/\u00a0/g, ' ')
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean)
+}
+
 function makeWaterTick(u: number) {
   const lineH = Math.max(11, Math.round(15 * u))
   return function AxisTick({
@@ -95,12 +103,12 @@ function makeWaterTick(u: number) {
   }) {
     const nx = typeof x === 'number' ? x : Number(x) || 0
     const ny = typeof y === 'number' ? y : Number(y) || 0
-    const lines = String(payload?.value ?? '').split('\n').filter(Boolean)
+    const lines = waterTickLines(String(payload?.value ?? ''))
     if (!lines.length) return <g />
     const h = lines.length * lineH
-    const w = 96
+    const w = Math.max(128, Math.round(136 * u))
     return (
-      <foreignObject x={nx - w / 2} y={ny} width={w} height={h} overflow="hidden">
+      <foreignObject x={nx - w / 2} y={ny} width={w} height={h} overflow="visible">
         <div
           className="water__axis-tick chart-num-fo"
           style={{ textAlign: 'center', lineHeight: `${lineH}px` }}
@@ -135,7 +143,7 @@ export function WaterBlock({
   underSection = false,
 }: WaterBlockProps) {
   const data = bars.map((b) => ({
-    name: b.label,
+    name: String(b.label ?? '').replace(/\u00a0/g, ' '),
     value: toPercent(b.value),
     color: b.color ?? (b.highlight ? highlightColor : barColor),
   }))

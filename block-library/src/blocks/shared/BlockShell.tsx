@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useEmbed } from '../../embed/EmbedContext'
+import { formatSourceLine } from '../../panel/localize'
 import './BlockShell.css'
 import { TextSwap } from '../../motion/TextSwap'
 
@@ -48,7 +49,11 @@ export function BlockShell({
       )}
       {!embed && title ? <h3 className="block-shell__title"><TextSwap text={title} /></h3> : null}
       <div className="block-shell__body">{children}</div>
-      {!embed && source ? <footer className="block-shell__source"><TextSwap text={source} /></footer> : null}
+      {!embed && source ? (
+        <footer className="block-shell__source">
+          <TextSwap text={formatSourceLine(source)} />
+        </footer>
+      ) : null}
     </article>
   )
 }

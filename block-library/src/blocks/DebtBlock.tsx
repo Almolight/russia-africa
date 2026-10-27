@@ -35,7 +35,6 @@ type Rect = DebtCell & {
   y: number
   w: number
   h: number
-  extra?: DebtCell[]
 }
 
 /** Как в PPTX-treemap: ячейки одного цвета режет белая полоса. */
@@ -98,7 +97,12 @@ function layout(columns: DebtColumn[]): Rect[] {
       const firstW = (w * first.value) / colSum
       const restW = w - firstW
       if (restW < MIN_REST_W) {
-        rects.push({ ...first, x, y: 0, w, h: 1, extra: rest })
+        let ry = 0
+        for (const cell of col.cells) {
+          const rh = cell.value / colSum
+          rects.push({ ...cell, x, y: ry, w, h: rh })
+          ry += rh
+        }
       } else {
         rects.push({ ...first, x, y: 0, w: firstW, h: 1 })
         const restSum = rest.reduce((s, c) => s + c.value, 0)
@@ -150,6 +154,8 @@ export function DebtBlock({
           {rects.map((r, i) => {
             const box = frame(r)
             const narrow = r.w < 0.14
+            const shownPct = Math.round(r.value * 100)
+            const showPct = shownPct >= 2 || (!narrow && shownPct >= 1)
             return (
               <div
                 key={i}
@@ -165,24 +171,12 @@ export function DebtBlock({
                 }}
               >
                 <TextSwap text={r.name} />
-                <NumberPopIn kind="chart" value={pct(r.value)} delayMs={i * 40} />
+                {showPct ? (
+                  <NumberPopIn kind="chart" value={pct(r.value)} delayMs={i * 40} />
+                ) : null}
               </div>
             )
           })}
-          {rects.flatMap((r, i) =>
-            (r.extra ?? []).map((cell, ei) => (
-              <span
-                key={`x-${i}-${ei}`}
-                className="debt__overflow"
-                style={{
-                  left: `${(r.x + r.w) * 100}%`,
-                  top: `${(0.34 + ei * 0.12) * 100}%`,
-                }}
-              >
-                <TextSwap text={`${cell.name.replace(/\.*$/, '')}.`} />
-              </span>
-            )),
-          )}
         </div>
 
         <div className="debt__legend">

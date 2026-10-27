@@ -8,7 +8,7 @@ import { BLOCK_DESIGN, TITLE_REF_H, TITLE_REF_W, blockFit } from './blockDesign'
 import { BlockScaleProvider } from './blockScale'
 import { BlockView } from './BlockView'
 import {
-  catalogFullName,
+  catalogName,
   THEME_THUMB,
   type CatalogCountry,
 } from './countryCatalog'
@@ -546,6 +546,7 @@ export function CountrySlide({
     <SlideMotionContext.Provider value={motionPlay}>
       <div
         className={`ra-stage stage-wrap${exiting ? ' is-exiting' : ''}${dashExit ? ` stage-sizer${dashExit}` : ''}`}
+        data-country={catalog.id}
         onTransitionEnd={onSizerTransitionEnd}
       >
         {country ? (
@@ -553,7 +554,7 @@ export function CountrySlide({
             <div className="ra-ctitle">
               <img src={catalog.flag} alt="" />
               <h1>
-                <TextSwap text={catalogFullName(catalog, lang)} />
+                <TextSwap text={catalogName(catalog, lang)} />
               </h1>
             </div>
 
@@ -642,7 +643,7 @@ export function CountrySlide({
           <div className="ra-nodata">
             <img src={catalog.flag} alt="" />
             <h2>
-              <TextSwap text={catalogFullName(catalog, lang)} />
+              <TextSwap text={catalogName(catalog, lang)} />
             </h2>
             <p><TextSwap text={ui.soon} /></p>
           </div>

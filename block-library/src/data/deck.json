@@ -263,14 +263,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 6,
             "xTicks": [
               0,
               2,
               4,
-              6,
-              8,
-              10
+              6
             ]
           }
         },
@@ -417,7 +415,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -2166,14 +2164,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 200,
+            "xMax": 120,
             "xTicks": [
               0,
               40,
               80,
-              120,
-              160,
-              200
+              120
             ]
           }
         },
@@ -2312,7 +2308,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -3550,7 +3546,7 @@
           "h": 1.9081,
           "props": {
             "title": {
-              "ru": "Ключевые инвесторы - ЮАР и Маврикий",
+              "ru": "Ключевые инвесторы — ЮАР и Маврикий",
               "en": "Key investors – South Africa and Mauritius",
               "fr": "Principaux investisseurs – Afrique du Sud et Maurice"
             },
@@ -3734,14 +3730,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 12,
             "xTicks": [
               0,
               4,
               8,
-              12,
-              16,
-              20
+              12
             ]
           }
         },
@@ -3888,7 +3882,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -4128,14 +4122,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50,
+            "xMax": 30,
             "xTicks": [
               0,
               10,
               20,
-              30,
-              40,
-              50
+              30
             ]
           }
         },
@@ -4282,7 +4274,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -4471,7 +4463,7 @@
             "pavedColor": "#112C3F",
             "unpavedColor": "#4190CB",
             "note": {
-              "ru": "Прим.: Как правило, магистрали и национальные дороги представлены дорогами с асфальтовым покрытием, остальные - с гравийным",
+              "ru": "Прим.: Как правило, магистрали и национальные дороги представлены дорогами с асфальтовым покрытием, остальные - с гравийным.",
               "en": "Note: Highways and national roads are generally asphalt; the rest are gravel.",
               "fr": "Note : En règle générale, les grands axes et les routes nationales sont bitumés, les autres en gravier"
             }
@@ -6656,14 +6648,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 6,
             "xTicks": [
               0,
               2,
               4,
-              6,
-              8,
-              10
+              6
             ]
           }
         },
@@ -6802,7 +6792,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -6891,7 +6881,7 @@
                   "fr": "60 ans et plus"
                 },
                 "color": "#C0DAEE",
-                "showLabel": true,
+                "showLabel": false,
                 "decimals": 1
               }
             ],
@@ -6924,11 +6914,13 @@
               "fr": "Âge médian, ans (axe de droite)"
             },
             "medianColor": "#000000",
-            "yMax": 2,
+            "segLabelPx": 11,
+            "yMax": 1.5,
             "yTicks": [
               0,
+              0.5,
               1,
-              2
+              1.5
             ],
             "ageMax": 60,
             "ageTicks": [
@@ -7384,14 +7376,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 25,
+            "xMax": 20,
             "xTicks": [
               0,
               5,
               10,
               15,
-              20,
-              25
+              20
             ]
           }
         },
@@ -7529,7 +7520,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -7595,7 +7586,8 @@
                   "fr": "Produits pétroliers et autres combustibles fossiles"
                 },
                 "value": 0.04372,
-                "color": "#0C1D2A"
+                "color": "#0C1D2A",
+                "showLabel": true
               },
               {
                 "name": {
@@ -8742,7 +8734,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -10958,7 +10950,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -11719,7 +11711,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -13175,14 +13167,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50,
+            "xMax": 40,
             "xTicks": [
               0,
               10,
               20,
               30,
-              40,
-              50
+              40
             ]
           }
         },
@@ -14166,7 +14157,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -15262,14 +15253,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 12,
             "xTicks": [
               0,
               4,
               8,
-              12,
-              16,
-              20
+              12
             ]
           }
         },
@@ -16546,14 +16535,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50,
+            "xMax": 40,
             "xTicks": [
               0,
               10,
               20,
               30,
-              40,
-              50
+              40
             ]
           }
         },
@@ -16700,7 +16688,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -17992,14 +17980,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50,
+            "xMax": 40,
             "xTicks": [
               0,
               10,
               20,
               30,
-              40,
-              50
+              40
             ]
           }
         },
@@ -18137,7 +18124,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -18620,14 +18607,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5,
+            "xMax": 4,
             "xTicks": [
               0,
               1,
               2,
               3,
-              4,
-              5
+              4
             ]
           }
         },
@@ -18774,7 +18760,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -19684,14 +19670,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50,
+            "xMax": 30,
             "xTicks": [
               0,
               10,
               20,
-              30,
-              40,
-              50
+              30
             ]
           }
         },
@@ -22047,7 +22031,7 @@
               }
             ],
             "comment": {
-              "ru": "У 73% домохозяйств есть риск загрязнения питьевой воды кишечной палочкой",
+              "ru": "У 73% домохозяйств есть риск загрязнения питьевой воды кишечной палочкой.",
               "en": "73% of households are at risk of E. coli contamination of drinking water",
               "fr": "73 % des ménages risquent une contamination de l'eau potable par E. coli"
             },
@@ -22932,14 +22916,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 100,
+            "xMax": 60,
             "xTicks": [
               0,
               20,
               40,
-              60,
-              80,
-              100
+              60
             ]
           }
         },
@@ -25759,13 +25741,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 0.5,
+            "xMax": 0.375,
             "xTicks": [
               0,
               0.125,
               0.25,
-              0.375,
-              0.5
+              0.375
             ]
           }
         },
@@ -29718,14 +29699,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 16,
             "xTicks": [
               0,
               4,
               8,
               12,
-              16,
-              20
+              16
             ]
           }
         },
@@ -31250,14 +31230,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5,
+            "xMax": 4,
             "xTicks": [
               0,
               1,
               2,
               3,
-              4,
-              5
+              4
             ]
           }
         },
@@ -32821,7 +32800,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -33842,13 +33821,11 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 0.5,
+            "xMax": 0.25,
             "xTicks": [
               0,
               0.125,
-              0.25,
-              0.375,
-              0.5
+              0.25
             ]
           }
         },
@@ -33986,7 +33963,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -34774,14 +34751,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 12,
             "xTicks": [
               0,
               4,
               8,
-              12,
-              16,
-              20
+              12
             ]
           }
         },
@@ -34928,7 +34903,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -35736,14 +35711,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 16,
             "xTicks": [
               0,
               4,
               8,
               12,
-              16,
-              20
+              16
             ]
           }
         },
@@ -35882,7 +35856,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -36970,7 +36944,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -37974,7 +37948,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -39662,14 +39636,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 50,
+            "xMax": 30,
             "xTicks": [
               0,
               10,
               20,
-              30,
-              40,
-              50
+              30
             ]
           }
         },
@@ -39808,7 +39780,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -40944,9 +40916,9 @@
             "countryTotal": 2015,
             "africaTotal": 2556,
             "countryLabel": {
-              "ru": "ДР Конго",
-              "en": "DR Congo",
-              "fr": "RD Congo"
+              "ru": "ДР Конго",
+              "en": "DR Congo",
+              "fr": "RD Congo"
             },
             "africaLabel": {
               "ru": "Африка",
@@ -41053,16 +41025,16 @@
             "bars": [
               {
                 "label": {
-                  "ru": "ДР Конго",
-                  "en": "DR Congo",
-                  "fr": "RD Congo"
+                  "ru": "ДР Конго",
+                  "en": "DR Congo",
+                  "fr": "RD Congo"
                 },
                 "value": 0.356814,
                 "highlight": true
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -41912,14 +41884,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5,
+            "xMax": 4,
             "xTicks": [
               0,
               1,
               2,
               3,
-              4,
-              5
+              4
             ]
           }
         },
@@ -41948,7 +41919,7 @@
             "countryTotal": 2187,
             "africaTotal": 2556,
             "countryLabel": {
-              "ru": "Республика\nКонго",
+              "ru": "Республика Конго",
               "en": "Rep. of\nCongo",
               "fr": "Rép. du\nCongo"
             },
@@ -42057,7 +42028,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -42066,7 +42037,7 @@
               },
               {
                 "label": {
-                  "ru": "Республика\nКонго",
+                  "ru": "Республика Конго",
                   "en": "Rep. of\nCongo",
                   "fr": "Rép. du\nCongo"
                 },
@@ -43000,7 +42971,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -43129,7 +43100,7 @@
               "fr": "Le pays compte 12 ports en activité"
             },
             "subtitle": {
-              "ru": "Топ-3 порта",
+              "ru": "Три крупнейших порта",
               "en": "Top 3 ports",
               "fr": "3 principaux ports"
             },
@@ -43530,14 +43501,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 12,
             "xTicks": [
               0,
               4,
               8,
-              12,
-              16,
-              20
+              12
             ]
           }
         },
@@ -43684,7 +43653,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -44582,14 +44551,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 16,
             "xTicks": [
               0,
               4,
               8,
               12,
-              16,
-              20
+              16
             ]
           }
         },
@@ -44736,7 +44704,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -45842,14 +45810,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 1,
+            "xMax": 0.8,
             "xTicks": [
               0,
               0.2,
               0.4,
               0.6,
-              0.8,
-              1
+              0.8
             ]
           }
         },
@@ -45987,7 +45954,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -46570,14 +46537,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 20,
+            "xMax": 12,
             "xTicks": [
               0,
               4,
               8,
-              12,
-              16,
-              20
+              12
             ]
           }
         },
@@ -46724,7 +46689,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -47882,14 +47847,13 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 200,
+            "xMax": 160,
             "xTicks": [
               0,
               40,
               80,
               120,
-              160,
-              200
+              160
             ]
           }
         },
@@ -48027,7 +47991,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -49115,7 +49079,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -49859,7 +49823,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -50715,14 +50679,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 2,
+            "xMax": 1.2,
             "xTicks": [
               0,
               0.4,
               0.8,
-              1.2,
-              1.6,
-              2
+              1.2
             ]
           }
         },
@@ -50860,7 +50822,7 @@
             "bars": [
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -52819,14 +52781,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 5,
+            "xMax": 3,
             "xTicks": [
               0,
               1,
               2,
-              3,
-              4,
-              5
+              3
             ]
           }
         },
@@ -52973,7 +52933,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },
@@ -53535,14 +53495,12 @@
               "en": "Source: FAO",
               "fr": "Source : FAO"
             },
-            "xMax": 10,
+            "xMax": 6,
             "xTicks": [
               0,
               2,
               4,
-              6,
-              8,
-              10
+              6
             ]
           }
         },
@@ -53689,7 +53647,7 @@
               },
               {
                 "label": {
-                  "ru": "Африка\nюжнее Сахары",
+                  "ru": "Африка\nюжнее Сахары",
                   "en": "Sub-Saharan\nAfrica",
                   "fr": "Afrique\nsubsah."
                 },

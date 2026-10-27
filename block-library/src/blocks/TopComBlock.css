@@ -138,7 +138,7 @@
 
 .topcom--dense .topcom__bar {
   min-height: 0;
-  height: 48%;
+  height: 68%;
 }
 
 .topcom--dense .topcom__val {
@@ -159,9 +159,8 @@
 }
 
 .topcom__bar {
-  /* PPT: полоса — доля ряда; при 2–3 позициях как на макете */
-  height: 52%;
-  min-height: calc(18px * var(--u, 1));
+  height: 74%;
+  min-height: calc(22px * var(--u, 1));
   flex: 0 0 auto;
 }
 

@@ -1,10 +1,27 @@
 import { NumberPopIn } from '../motion/NumberPopIn'
 import { useChartEnter } from '../motion/useChartEnter'
+import { formatSourceLine } from '../panel/localize'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './EnergyBlock.css'
 import { TextSwap } from '../motion/TextSwap'
 
-export type EnergySlice = { name: string; value: number; color: string }
+/** «Компании с перебоями в э/э, %» → первая строка с запятой, «%…» отдельно. */
+function splitEnergyPct(label: string): [string, string | null] {
+  const flat = label.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim()
+  const m = flat.match(/^(.*?),\s*(%.+)$/)
+  if (!m) return [label, null]
+  return [`${m[1]},`, m[2]]
+}
+
+/** Сноска топлива: половина пунктов на вторую строку, чтобы влезла справа от ранга. */
+function wrapEnergyNote(note: string): string {
+  const parts = note.split(', ')
+  if (parts.length < 4) return note
+  const mid = Math.ceil(parts.length / 2)
+  return `${parts.slice(0, mid).join(', ')},\n${parts.slice(mid).join(', ')}`
+}
+
+export type EnergySlice = { name: string; value: number; color: string; showLabel?: boolean }
 
 export type EnergyMetric = {
   label: string
@@ -49,8 +66,8 @@ export function EnergyBlock({
   source,
   width = 1175,
 }: EnergyBlockProps) {
-  const leftSrc = sourceLeft || source || ''
-  const rightSrc = sourceRight || ''
+  const leftSrc = formatSourceLine(sourceLeft || source || '')
+  const rightSrc = formatSourceLine(sourceRight || '')
   const { ref: chartRef, chartClass } = useChartEnter(generation.map((g) => g.value).join('|'))
 
   return (
@@ -60,19 +77,29 @@ export function EnergyBlock({
         <h3 className="energy__title"><TextSwap text={title} /></h3>
 
         <ul className="energy__metrics">
-          {metrics.map((m, i) => (
+          {metrics.map((m, i) => {
+            const [head, unit] = splitEnergyPct(m.label)
+            return (
             <li key={i} className={`energy__metric energy__metric--${i}`}>
-              <div className="energy__metric-label"><TextSwap text={m.label} /></div>
+              <div className="energy__metric-label">
+                <TextSwap className="energy__metric-head" text={head} />
+                {unit ? <TextSwap className="energy__metric-unit" text={unit} /> : null}
+              </div>
               <div className="energy__metric-val">
                 <NumberPopIn className="energy__pct" value={m.value} delayMs={i * 90} />
                 {m.year ? <span className="energy__year">{m.year}</span> : null}
               </div>
               <div className="energy__metric-side">
                 {m.rank ? <span className="energy__rank">{m.rank}</span> : null}
-                {m.note ? <span className="energy__note"><TextSwap text={m.note} /></span> : null}
               </div>
+              {m.note ? (
+                <span className="energy__note"><TextSwap text={wrapEnergyNote(m.note)} /></span>
+              ) : (
+                <span className="energy__note energy__note--empty" />
+              )}
             </li>
-          ))}
+            )
+          })}
         </ul>
 
         <div className="energy__gen">
@@ -90,7 +117,7 @@ export function EnergyBlock({
             <div className="energy__bar" role="img" aria-label={generationTitle}>
               {generation.map((g, gi) => {
                 const pct = Math.round(g.value * 100)
-                const show = pct >= 5
+                const show = g.showLabel || pct >= 5
                 return (
                   <div
                     key={gi}

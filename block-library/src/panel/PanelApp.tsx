@@ -2,7 +2,6 @@ import { startTransition, useCallback, useEffect, useMemo, useRef, useState } fr
 import { MOTION_DASH_EXIT } from '../motion/enabled'
 import { TextSwap } from '../motion/TextSwap'
 import {
-  catalogFullName,
   catalogName,
   catalogSorted,
   COUNTRY_CATALOG,
@@ -184,7 +183,7 @@ export function PanelApp({ hash }: { hash: string }) {
     const place = themeId
       ? deck.themes.find((item) => item.id === themeId)?.[lang]
       : viewCatalog
-        ? catalogFullName(viewCatalog, lang)
+        ? catalogName(viewCatalog, lang)
         : ui.choose
     document.title = place ? `${place} · Россия — Африка` : 'Россия — Африка'
   }, [viewCatalog, themeId, lang, ui.choose])

@@ -10,6 +10,7 @@ import {
 } from 'recharts'
 import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { ChartNumberSvg } from '../motion/ChartNumber'
+import { NumberPopIn } from '../motion/NumberPopIn'
 import { useChartEnter } from '../motion/useChartEnter'
 import { axisLine, plotFoot, tickLine } from './shared/chartAxis'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
@@ -60,6 +61,52 @@ function num(v: unknown): number | undefined {
     if (Number.isFinite(n)) return n
   }
   return undefined
+}
+
+function foodTickLines(label: string): string[] {
+  return String(label ?? '')
+    .replace(/\u00a0/g, ' ')
+    .split('\n')
+    .map((s) => s.trim())
+    .filter(Boolean)
+}
+
+function makeFoodTick(u: number) {
+  const fontSize = Math.max(11, Math.round(15 * u))
+  const lineH = Math.round(fontSize * 1.1)
+  return function AxisTick({
+    x = 0,
+    y = 0,
+    payload,
+    index = 0,
+  }: {
+    x?: string | number
+    y?: string | number
+    payload?: { value?: string | number }
+    index?: number
+  }) {
+    const nx = typeof x === 'number' ? x : Number(x) || 0
+    const ny = typeof y === 'number' ? y : Number(y) || 0
+    const lines = foodTickLines(String(payload?.value ?? ''))
+    if (!lines.length) return <g />
+    const h = Math.max(lineH * lines.length, Math.round(16 * u))
+    const longest = Math.max(...lines.map((l) => l.length), 4)
+    const w = Math.max(56, Math.round(longest * fontSize * 0.62 + 8))
+    return (
+      <foreignObject x={nx - w / 2} y={ny} width={w} height={h} overflow="visible">
+        <div
+          className="food__axis-tick chart-num-fo"
+          style={{ textAlign: 'center', lineHeight: `${lineH}px`, fontSize }}
+        >
+          {lines.map((line, i) => (
+            <div key={i}>
+              <NumberPopIn kind="chart" value={line} delayMs={index * 28 + i * 16} />
+            </div>
+          ))}
+        </div>
+      </foreignObject>
+    )
+  }
 }
 
 function BarTotalLabel({
@@ -123,16 +170,7 @@ export function FoodBlock({
   const { ref: chartRef, chartClass } = useChartEnter(
     `${countryTotal}|${africaTotal}|${segments.map((s) => s.value).join(',')}`,
   )
-  const xTick = useMemo(
-    () =>
-      makeAxisTickPop({
-        fontSize: 15 * u,
-        fill: '#111',
-        dy: 2,
-        height: Math.round(16 * u),
-      }),
-    [u],
-  )
+  const xTick = useMemo(() => makeFoodTick(u), [u])
   const yTick = useMemo(
     () =>
       makeAxisTickPop({
@@ -174,6 +212,7 @@ export function FoodBlock({
                   />
                   <XAxis
                     dataKey="name"
+                    interval={0}
                     tick={xTick}
                     height={plotFoot(u)}
                     axisLine={axisLine}

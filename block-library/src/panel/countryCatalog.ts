@@ -326,7 +326,7 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
   },
   {
     "id": "comoros",
-    "ru": "Коморские Острова",
+    "ru": "Коморы",
     "en": "Comoros",
     "fr": "Comores",
     "ruFull": "Союз Коморских Островов",
@@ -342,7 +342,7 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
   },
   {
     "id": "drc",
-    "ru": "ДРК",
+    "ru": "ДР Конго",
     "en": "DRC",
     "fr": "RDC",
     "ruFull": "Демократическая Республика Конго",
@@ -358,7 +358,7 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
   },
   {
     "id": "congo",
-    "ru": "Конго",
+    "ru": "Республика Конго",
     "en": "Congo",
     "fr": "Congo",
     "ruFull": "Республика Конго",
@@ -630,7 +630,7 @@ export const COUNTRY_CATALOG: CatalogCountry[] = [
   },
   {
     "id": "seychelles",
-    "ru": "Сейшельские Острова",
+    "ru": "Сейшелы",
     "en": "Seychelles",
     "fr": "Seychelles",
     "ruFull": "Республика Сейшельские Острова",

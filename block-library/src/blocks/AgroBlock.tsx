@@ -61,6 +61,7 @@ type LabelProps = {
   value?: unknown
   payload?: Record<string, unknown>
   dataKey?: string
+  u?: number
 }
 
 function num(v: unknown): number | undefined {
@@ -96,15 +97,15 @@ function formatAgroQty(n: number): string {
   return String(Math.round(n * 1000) / 1000)
 }
 
-function SegmentLabel({ x, y, width, height, value, payload, dataKey }: LabelProps) {
+function SegmentLabel({ x, y, width, height, value, payload, dataKey, u = 1 }: LabelProps) {
   const n = segmentValue(value, payload, dataKey)
   const w = num(width) ?? 0
   const h = num(height) ?? 0
   if (n == null || n < 0.0005) return null
   const shown = formatAgroQty(n)
   if (shown === '0' || shown === '0.00') return null
-  const minW = 7 + shown.length * 7
-  if (w < minW) return null
+  const need = shown.length * 6.4 * u + 3 * u
+  if (w < need || h < 8 * u) return null
   const dark = dataKey === 'export'
   return (
     <ChartNumberSvg
@@ -112,8 +113,8 @@ function SegmentLabel({ x, y, width, height, value, payload, dataKey }: LabelPro
       y={(num(y) ?? 0) + h / 2}
       value={shown}
       className={dark ? 'agro__seg-label agro__seg-label--dark' : 'agro__seg-label'}
-      width={Math.min(w - 1, Math.max(minW, shown.length * 7))}
-      height={Math.max(14, Math.min(h, 18))}
+      width={Math.max(need, Math.min(w - 1, shown.length * 7 * u + 4 * u))}
+      height={Math.max(12 * u, Math.min(h, 16 * u))}
     />
   )
 }
@@ -225,7 +226,7 @@ export function AgroBlock({
                   >
                     <LabelList
                       dataKey={s.key}
-                      content={(props) => <SegmentLabel {...props} dataKey={s.key} />}
+                      content={(props) => <SegmentLabel {...props} dataKey={s.key} u={u} />}
                     />
                   </Bar>
                 ))}

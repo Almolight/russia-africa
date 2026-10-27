@@ -124,9 +124,14 @@ export function NumberPopIn({
       {chars.map((ch, i) => {
         const stagger =
           i === chars.length - 2 ? '1' : i === chars.length - 1 ? '2' : undefined
+        const space = ch === ' ' || ch === '\u00a0' || ch === '\u202f'
         return (
-          <span key={`${i}-${ch}`} className="t-digit" data-stagger={stagger}>
-            {ch}
+          <span
+            key={`${i}-${ch}`}
+            className={space ? 't-digit t-digit--space' : 't-digit'}
+            data-stagger={stagger}
+          >
+            {space ? '\u00a0' : ch}
           </span>
         )
       })}

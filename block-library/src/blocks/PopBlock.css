@@ -98,7 +98,7 @@
 }
 
 .pop__seg-label {
-  font-size: max(13px, calc(15px * var(--u, 1)));
+  font-size: var(--pop-seg-fs, max(13px, calc(15px * var(--u, 1))));
   font-weight: 400;
   fill: #fff;
   color: #fff;

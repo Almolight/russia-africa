@@ -124,8 +124,8 @@
 
 .edu__nums {
   display: grid;
-  grid-template-columns: max-content calc(50px * var(--u, 1)) minmax(0, 1fr);
-  column-gap: calc(12px * var(--u, 1));
+  grid-template-columns: calc(72px * var(--u, 1)) calc(50px * var(--u, 1)) minmax(0, 1fr);
+  column-gap: calc(14px * var(--u, 1));
   align-items: center;
   margin-top: 0;
 }
@@ -146,10 +146,12 @@
 }
 
 .edu__bench {
-  display: flex;
+  display: grid;
+  grid-template-columns: calc(76px * var(--u, 1)) minmax(0, 1fr);
+  column-gap: calc(16px * var(--u, 1));
   align-items: center;
-  gap: calc(8px * var(--u, 1));
   min-width: 0;
+  width: 100%;
 }
 
 .edu__bench-val {
@@ -210,4 +212,5 @@
   font-weight: 400;
   line-height: 1.15;
   color: #000;
+  white-space: nowrap;
 }

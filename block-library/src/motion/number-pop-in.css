@@ -35,6 +35,11 @@
   display: inline-block;
 }
 
+.t-digit--space {
+  width: 0.3em;
+  flex-shrink: 0;
+}
+
 .t-digit-group.is-animating .t-digit {
   animation: t-digit-pop-in var(--digit-dur) var(--digit-ease) both;
 }

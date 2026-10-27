@@ -23,6 +23,21 @@ export type HealthBlockProps = {
   height?: number | string
 }
 
+/** «Младенческая смертность» / единица — две строки, без скобок. */
+function wrapInfantLabel(label: string) {
+  const one = label.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim()
+  if (/^Младенческая смертность/i.test(one) && /рождений/i.test(one)) {
+    return 'Младенческая смертность\nНа 1000 рождений.'
+  }
+  if (/^Infant mortality/i.test(one) && /live births/i.test(one)) {
+    return 'Infant mortality\nper 1,000 live births'
+  }
+  if (/^Mortalité infantile/i.test(one) && /naissances/i.test(one)) {
+    return 'Mortalité infantile\npour 1 000 naissances vivantes'
+  }
+  return label
+}
+
 function isTfr(label: string) {
   const t = label.toLowerCase()
   return (
@@ -60,7 +75,7 @@ export function HealthBlock({
             {cells.map((m, i) =>
               m ? (
                 <div key={i} className="health__cell">
-                  <div className="health__lbl"><TextSwap text={m.label} /></div>
+                  <div className="health__lbl"><TextSwap text={wrapInfantLabel(m.label)} /></div>
                   <div className="health__nums">
                     <span className="health__lead">
                       <NumberPopIn className="health__val" value={m.value} delayMs={i * 80} />

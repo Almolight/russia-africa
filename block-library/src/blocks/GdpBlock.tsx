@@ -36,8 +36,8 @@ export type GdpBlockProps = {
   height?: number | string
 }
 
-/** PPTX даёт три близких синих; на экране — золото / синий / зелёный. */
-const LINE_COLORS = ['#C79A52', '#1A6BB5', '#2D7A4F'] as const
+/** PPTX даёт три близких синих; на экране — золото / синий / чёрный. */
+const LINE_COLORS = ['#C79A52', '#1A6BB5', '#111111'] as const
 
 function lineColor(i: number, fallback: string) {
   return LINE_COLORS[i] ?? fallback
