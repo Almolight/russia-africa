@@ -13,12 +13,12 @@ import { HomePage } from './HomePage'
 import { ThemePage, type ThemePageHandle } from './ThemePage'
 import { useShellFrame } from './shellZoom'
 import { deck, type Lang } from './types'
-import { UI } from './ui'
+import { brandLogoSrc, UI } from './ui'
 import './fonts.css'
 import './panel.css'
 
 const IDLE_ENABLED = true
-const IDLE_SECONDS = 60
+const IDLE_SECONDS = 120
 const WARN_SECONDS = 10
 
 function readLang(): Lang {
@@ -345,7 +345,7 @@ export function PanelApp({ hash }: { hash: string }) {
               <span style={{ flex: 1 }} />
               {langs}
               <span className="ra-vdiv" aria-hidden="true" />
-              <img className="ra-barlogo" src="/brand/logo_russia_africa_white.png" alt="Россия — Африка. Москва 2026" />
+              <img className="ra-barlogo" src={brandLogoSrc(lang)} alt={ui.logoAlt} />
             </>
           ) : (
             <>
@@ -381,7 +381,7 @@ export function PanelApp({ hash }: { hash: string }) {
               <span style={{ flex: 1 }} />
               {langs}
               <span className="ra-vdiv" aria-hidden="true" />
-              <img className="ra-barlogo" src="/brand/logo_russia_africa_white.png" alt="Россия — Африка. Москва 2026" />
+              <img className="ra-barlogo" src={brandLogoSrc(lang)} alt={ui.logoAlt} />
             </>
           )}
         </footer>

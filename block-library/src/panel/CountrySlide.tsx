@@ -291,18 +291,8 @@ function LaneRow({
   const maxH = Math.max(band.height - LANE_PAD_Y - LANE_PAD_BOTTOM, 80)
   const innerW = Math.max(width - LANE_PAD_X * 2, 100)
   const spans = useGrid ? rowColSpans(blocks) : blocks.map(() => 1)
-  const mid2 =
-    useGrid &&
-    blocks.length === 3 &&
-    blocks.some((b) => b.type === 'food-alt')
   const widths = useGrid
-    ? mid2
-      ? (() => {
-          const rest = innerW - CELL_GAP * 2
-          const u = rest / 13
-          return [Math.floor(u * 4), Math.floor(u * 5), Math.floor(u * 4)]
-        })()
-      : spanWidths(spans, innerW)
+    ? spanWidths(spans, innerW)
     : (() => {
         const colGap = CELL_GAP * Math.max(0, blocks.length - 1)
         const usableW = Math.max(innerW - colGap, 100)
@@ -322,7 +312,7 @@ function LaneRow({
   const fits = blocks.map((block, i) =>
     blockFit(block.type, widths[i]!, rowH, { w: block.w, h: block.h }),
   )
-  const foodI = blocks.findIndex((b) => b.type === 'food')
+  const foodI = blocks.findIndex((b) => b.type === 'food' || b.type === 'food-alt')
   const waterI = blocks.findIndex((b) => b.type === 'water')
   const commentK = blocks.map(() => 1)
   if (foodI >= 0 && waterI >= 0) {
@@ -344,18 +334,15 @@ function LaneRow({
       }}
     >
       <div
-        className={`ra-lane__row${useGrid ? ' ra-lane__row--grid' : ''}${mid2 ? ' ra-lane__row--mid2' : ''}`}
+        className={`ra-lane__row${useGrid ? ' ra-lane__row--grid' : ''}`}
         style={{
           gap: CELL_GAP,
           height: rowH,
-          ...(mid2
-            ? { gridTemplateColumns: widths.map((w) => `${Math.max(1, w)}px`).join(' ') }
-            : {}),
         }}
       >
         {blocks.map((block, ci) => {
           const boxW = widths[ci]!
-          const span = mid2 ? 1 : (spans[ci] ?? 1)
+          const span = spans[ci] ?? 1
           return (
             <div
               key={`${block.type}-${block.x}-${block.y}`}

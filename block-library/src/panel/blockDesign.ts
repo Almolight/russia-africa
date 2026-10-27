@@ -27,6 +27,7 @@ export const BLOCK_DESIGN: Record<string, { w: number; h: number }> = {
   investors: { w: 606, h: 350 },
   'top-com-alt': { w: 606, h: 350 },
   'rails-alt': { w: 576, h: 354 },
+  'food-alt': { w: 606, h: 350 },
   'agro-alt': { w: 606, h: 350 },
   'str-econ': { w: 606, h: 350 },
   islands: { w: 602, h: 345 },
@@ -37,7 +38,6 @@ const BOX_NATIVE = new Set([
   'map',
   'digit',
   'treemap-cell',
-  'food-alt',
   'ports-alt',
 ])
 

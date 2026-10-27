@@ -41,11 +41,9 @@ function SliceLabel({
 }: SliceLabelProps) {
   const u = useBlockScale()
   const rad = (-midAngle * Math.PI) / 180
-  const r = outerRadius + 16 * u
+  const r = outerRadius + 11 * u + 6
   const x = cx + r * Math.cos(rad)
   const y = cy + r * Math.sin(rad)
-  const cos = Math.cos(rad)
-  const anchor = cos > 0.4 ? 'start' : cos < -0.4 ? 'end' : 'middle'
   const n = Math.round(value * 100)
   return (
     <ChartNumberSvg
@@ -53,7 +51,7 @@ function SliceLabel({
       y={y}
       value={`${n}%`}
       className="inv__pct"
-      textAnchor={anchor}
+      textAnchor="middle"
       width={52 * u}
       height={22 * u}
     />

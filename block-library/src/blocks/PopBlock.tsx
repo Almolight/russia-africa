@@ -112,6 +112,7 @@ function SegLabel({
       className={ink ? 'pop__seg-label pop__seg-label--ink' : 'pop__seg-label'}
       width={decimals > 0 ? 48 : 40}
       height={Math.max(16, Math.min(h, 22))}
+      style={{ fontWeight: 400 }}
     />
   )
 }

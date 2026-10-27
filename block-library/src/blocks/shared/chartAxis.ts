@@ -1,5 +1,6 @@
 /** Единая линия оси и засечек Recharts (1px, без разной толщины X/Y). */
-export const AXIS_STROKE = '#111'
+export const AXIS_STROKE = '#000'
+export const AXIS_TICK_FILL = '#000'
 export const AXIS_LINE_WIDTH = 1
 
 export const axisLine = {

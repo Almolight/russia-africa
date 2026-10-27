@@ -2,7 +2,6 @@ import { useMemo } from 'react'
 import {
   Bar,
   BarChart,
-  CartesianGrid,
   LabelList,
   ResponsiveContainer,
   XAxis,
@@ -96,7 +95,7 @@ function makeFoodTick(u: number) {
       <foreignObject x={nx - w / 2} y={ny} width={w} height={h} overflow="visible">
         <div
           className="food__axis-tick chart-num-fo"
-          style={{ textAlign: 'center', lineHeight: `${lineH}px`, fontSize }}
+          style={{ textAlign: 'center', lineHeight: `${lineH}px`, fontSize, color: '#000', fontWeight: 400 }}
         >
           {lines.map((line, i) => (
             <div key={i}>
@@ -175,7 +174,7 @@ export function FoodBlock({
     () =>
       makeAxisTickPop({
         fontSize: 15 * u,
-        fill: '#111',
+        fill: '#000',
         textAnchor: 'end',
         dx: -2,
         height: Math.round(20 * u),
@@ -205,11 +204,6 @@ export function FoodBlock({
                   barCategoryGap="18%"
                   barGap={6}
                 >
-                  <CartesianGrid
-                    vertical={false}
-                    stroke="#e2e7ec"
-                    strokeWidth={1}
-                  />
                   <XAxis
                     dataKey="name"
                     interval={0}

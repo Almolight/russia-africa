@@ -36,7 +36,29 @@ body {
 
 .recharts-cartesian-axis-line,
 .recharts-cartesian-axis-tick-line {
-  stroke: #111;
+  stroke: #000;
   stroke-width: 1px;
   shape-rendering: crispEdges;
+}
+
+.recharts-cartesian-axis-tick text,
+.axis-tick-pop,
+.axis-tick-pop .t-digit,
+.food__axis-tick,
+.food__axis-tick .t-digit,
+.water__axis-tick,
+.water__axis-tick .t-digit {
+  fill: #000;
+  color: #000;
+}
+
+.energy__axis > span,
+.import__axis > span,
+.topcom__axis-track > span,
+.roads__axis span,
+.agro__names span,
+.import__name,
+.topcom__name,
+.roads__name {
+  color: #000;
 }

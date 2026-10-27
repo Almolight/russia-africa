@@ -45,7 +45,7 @@ function labelWidthPx(tile: DigitTile, tiles: DigitTile[], canvasW?: number, u =
 function scaleBox(style: CSSProperties, u: number): CSSProperties {
   if (u === 1) return style
   const next: CSSProperties = { ...style }
-  for (const key of ['left', 'top', 'width', 'height'] as const) {
+  for (const key of ['left', 'top', 'width', 'height', 'borderWidth'] as const) {
     const v = next[key]
     if (typeof v === 'number') next[key] = v * u
   }
@@ -99,13 +99,7 @@ function legendStyle(leg: DigitLegend, notes: DigitNote[], map?: DigitMap): CSSP
         background: leg.color,
       }
     }
-    return {
-      left: leg.x * PPI,
-      top: leg.y * PPI,
-      width: leg.w * PPI,
-      height: leg.h * PPI,
-      background: leg.color,
-    }
+    return digitDotBox(leg.x * PPI, leg.y * PPI, Math.max(leg.w, leg.h) * PPI, leg)
   }
   const nx = legendNoteX(note, map)
   const fontPx = pt(note.sizePt, 5)
@@ -122,12 +116,32 @@ function legendStyle(leg: DigitLegend, notes: DigitNote[], map?: DigitMap): CSSP
     }
   }
   const size = Math.max(leg.w, leg.h) * PPI
+  return digitDotBox(
+    nx * PPI - size - 8,
+    note.y * PPI + lineH * 0.5 - size / 2,
+    size,
+    leg,
+  )
+}
+
+/** Красный маркер столицы в PPT — заливка + чёрная обводка овала. */
+function digitDotBox(
+  left: number,
+  top: number,
+  size: number,
+  leg: Extract<DigitLegend, { kind: 'dot' }>,
+): CSSProperties {
+  const sw = Math.max(1, Math.round((leg.strokeW ?? 0.0104) * PPI))
   return {
-    left: nx * PPI - size - 8,
-    top: note.y * PPI + lineH * 0.5 - size / 2,
+    left,
+    top,
     width: size,
     height: size,
     background: leg.color,
+    borderWidth: sw,
+    borderStyle: 'solid',
+    borderColor: leg.stroke ?? '#000',
+    boxSizing: 'border-box',
   }
 }
 
@@ -180,6 +194,17 @@ type DigitTile = {
   labelSizePt?: number
 }
 
+function isWordDigitVal(val: string) {
+  return /[A-Za-zÀ-ÿА-Яа-яЁё]/.test(val)
+}
+
+/** Статусы вроде «План/пилот» в PPT мельче «Межсекторная» — в колонке один кегль. */
+function digitValueSizePt(tile: DigitTile, col: DigitTile[]) {
+  if (!isWordDigitVal(asPlain(tile.value))) return tile.sizePt ?? 10
+  const pts = col.filter((t) => isWordDigitVal(asPlain(t.value))).map((t) => t.sizePt ?? 9)
+  return Math.max(9, ...pts)
+}
+
 const COL_X_TOL = 0.55
 
 function clusterDigitCols(tiles: DigitTile[]): DigitTile[][] {
@@ -195,11 +220,53 @@ function clusterDigitCols(tiles: DigitTile[]): DigitTile[][] {
 
 type DigitMap = { src: string; x: number; y: number; w: number; h: number }
 
+const EDGE_PAD_PX = 12
+
+/** Макс. карта в ячейке: верх/лево как сейчас, пропорции те же, зазор до легенды/панели/низа. */
+function growDigitMap(
+  map: DigitMap,
+  titleX: number,
+  panelX: number | undefined,
+  notes: DigitNote[],
+  legends: DigitLegend[],
+  canvasWIn: number,
+  canvasHIn: number,
+  u: number,
+): { map: DigitMap; legendShift: number } {
+  const mapX = titleX
+  const mapY = map.y
+  const mapRight = mapX + map.w
+  let legendLeft = Infinity
+  let legendRight = 0
+  for (const n of notes) {
+    if ((n.x ?? 0) < 1.2) continue
+    legendLeft = Math.min(legendLeft, n.x)
+    legendRight = Math.max(legendRight, n.x + (n.w ?? 0.7))
+  }
+  for (const leg of legends) {
+    legendLeft = Math.min(legendLeft, leg.x)
+    const lw = leg.kind === 'line' ? leg.w : Math.max(leg.w, leg.h)
+    legendRight = Math.max(legendRight, leg.x + lw)
+  }
+  const gapML = Number.isFinite(legendLeft) ? Math.max(0, legendLeft - mapRight) : 0.12
+  const padIn = EDGE_PAD_PX / (PPI * (u > 0 ? u : 1))
+  const hardRight = panelX != null ? panelX - padIn : canvasWIn - padIn
+  const legendW = Number.isFinite(legendLeft) ? Math.max(0, legendRight - legendLeft) : 0
+  const maxW = Math.max(map.w, hardRight - gapML - legendW - mapX)
+  const maxH = Math.max(map.h, canvasHIn - padIn - mapY)
+  const scale = Math.max(1, Math.min(maxW / map.w, maxH / map.h))
+  if (scale <= 1.002) return { map: { ...map, x: mapX }, legendShift: 0 }
+  return {
+    map: { ...map, x: mapX, w: map.w * scale, h: map.h * scale },
+    legendShift: (scale - 1) * map.w,
+  }
+}
+
 type DigitNote = { text: string; x: number; y: number; w?: number; sizePt?: number }
 
 type DigitLegend =
   | { kind: 'line'; x: number; y: number; w: number; color: string; strokeW?: number }
-  | { kind: 'dot'; x: number; y: number; w: number; h: number; color: string }
+  | { kind: 'dot'; x: number; y: number; w: number; h: number; color: string; stroke?: string; strokeW?: number }
 
 export type DigitBlockProps = {
   title?: string
@@ -236,8 +303,24 @@ export function DigitBlock({
 }: DigitBlockProps) {
   const u = useBlockScale()
   const at = (inches: number) => inches * PPI * u
+  const padX = EDGE_PAD_PX * u
+  const atX = (inches: number) => at(inches) + padX
   const canvasW = typeof width === 'number' ? width : undefined
-  const mapBox = map ? { ...map, x: titleX } : undefined
+  const canvasWIn = canvasW != null && u > 0 ? canvasW / (PPI * u) : 10
+  const canvasHIn =
+    typeof height === 'number' && u > 0 ? height / (PPI * u) : (map ? map.y + map.h : 2)
+  const grown = map
+    ? growDigitMap(map, titleX, panels[0]?.x, notes, legends, canvasWIn, canvasHIn, u)
+    : { map: undefined as DigitMap | undefined, legendShift: 0 }
+  const mapBox = grown.map
+  const notesFit =
+    grown.legendShift > 0
+      ? notes.map((n) => ((n.x ?? 0) >= 1.2 ? { ...n, x: n.x + grown.legendShift } : n))
+      : notes
+  const legendsFit =
+    grown.legendShift > 0
+      ? legends.map((leg) => ({ ...leg, x: leg.x + grown.legendShift }))
+      : legends
   const panel = panels[0]
   const cols = clusterDigitCols(tiles)
   const gridPanel = Boolean(panel && cols.length >= 2)
@@ -247,7 +330,7 @@ export function DigitBlock({
         <div
           className="digit__panel digit__panel--grid"
           style={{
-            left: at(panel!.x),
+            left: atX(panel!.x),
             top: at(panel!.y),
             right: 0,
             bottom: 0,
@@ -258,7 +341,7 @@ export function DigitBlock({
             <div className="digit__col" key={ci}>
               {col.map((t) => {
                 const val = asPlain(t.value)
-                const numPx = pt((t.sizePt ?? 10) * 1.35, 16, u)
+                const numPx = pt(digitValueSizePt(t, col) * 1.35, 16, u)
                 return (
                   <div className="digit__metric" key={`${val}-${t.x}-${t.y}`}>
                     {t.label ? (
@@ -308,7 +391,7 @@ export function DigitBlock({
             key={`panel-${i}`}
             className="digit__panel"
             style={{
-              left: at(p.x),
+              left: atX(p.x),
               top: at(p.y),
               width: at(p.w),
               height: at(p.h),
@@ -319,7 +402,7 @@ export function DigitBlock({
       )}
       <h3
         className="digit__title"
-        style={{ left: at(titleX), top: at(titleY), fontSize: pt(titleSize, 14, u) }}
+        style={{ left: atX(titleX), top: at(titleY), fontSize: pt(titleSize, 14, u) }}
       >
         <TextSwap text={title} />
       </h3>
@@ -330,7 +413,7 @@ export function DigitBlock({
           alt=""
           draggable={false}
           style={{
-            left: at(mapBox.x),
+            left: atX(mapBox.x),
             top: at(mapBox.y),
             width: at(mapBox.w),
             height: at(mapBox.h),
@@ -342,13 +425,15 @@ export function DigitBlock({
         : tiles.map((t) => {
             const dy = tileMetricsShiftIn(t, tiles, canvasW, u)
             const val = asPlain(t.value)
+            const col = cols.find((c) => c.includes(t)) ?? [t]
+            const valPt = digitValueSizePt(t, col)
             return (
               <div key={`${val}-${t.x}-${t.y}`}>
                 {t.label ? (
                   <div
                     className="digit__lbl"
                     style={{
-                      left: at(t.labelX ?? t.x),
+                      left: atX(t.labelX ?? t.x),
                       top: at(t.labelY ?? t.y),
                       width: labelWidthPx(t, tiles, canvasW, u),
                       fontSize: pt(t.labelSizePt, 8, u),
@@ -359,7 +444,7 @@ export function DigitBlock({
                 ) : null}
                 <div
                   className="digit__val"
-                  style={{ left: at(t.x), top: at(t.y + dy), fontSize: pt(t.sizePt, 16, u) }}
+                  style={{ left: atX(t.x), top: at(t.y + dy), fontSize: pt(valPt, 16, u) }}
                 >
                   {val}
                 </div>
@@ -367,7 +452,7 @@ export function DigitBlock({
                   <div
                     className="digit__rank"
                     style={{
-                      left: at(t.rankX ?? t.x + 0.35),
+                      left: atX(t.rankX ?? t.x + 0.35),
                       top: at((t.rankY ?? t.y) + dy),
                       fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16, u) : undefined,
                     }}
@@ -379,7 +464,7 @@ export function DigitBlock({
                   <div
                     className="digit__year"
                     style={{
-                      left: at(t.yearX ?? t.x),
+                      left: atX(t.yearX ?? t.x),
                       top: at(t.yearY ?? t.y + 0.18),
                     }}
                   >
@@ -390,7 +475,7 @@ export function DigitBlock({
                   <div
                     className="digit__bench"
                     style={{
-                      left: at(t.benchX ?? t.x + 0.55),
+                      left: atX(t.benchX ?? t.x + 0.55),
                       top: at((t.benchY ?? t.y) + dy),
                       fontSize: t.sizePt != null && t.sizePt < 9 ? pt(t.sizePt, 16, u) : undefined,
                     }}
@@ -402,7 +487,7 @@ export function DigitBlock({
                   <div
                     className="digit__bench-lbl"
                     style={{
-                      left: at(t.benchLabelX ?? t.x + 0.55),
+                      left: atX(t.benchLabelX ?? t.x + 0.55),
                       top: at(t.benchLabelY ?? t.y + 0.18),
                     }}
                   >
@@ -412,19 +497,21 @@ export function DigitBlock({
               </div>
             )
           })}
-      {legends.map((leg, i) =>
-        leg.kind === 'line' ? (
-          <i key={`leg-${i}`} className="digit__leg-line" style={scaleBox(legendStyle(leg, notes, mapBox), u)} />
+      {legendsFit.map((leg, i) => {
+        const box = scaleBox(legendStyle(leg, notesFit, mapBox), u)
+        if (typeof box.left === 'number') box.left += padX
+        return leg.kind === 'line' ? (
+          <i key={`leg-${i}`} className="digit__leg-line" style={box} />
         ) : (
-          <i key={`leg-${i}`} className="digit__leg-dot" style={scaleBox(legendStyle(leg, notes, mapBox), u)} />
-        ),
-      )}
-      {notes.map((n) => (
+          <i key={`leg-${i}`} className="digit__leg-dot" style={box} />
+        )
+      })}
+      {notesFit.map((n) => (
         <div
           key={`${n.x}-${n.y}-${noteStr(n).slice(0, 12)}`}
           className="digit__note"
           style={{
-            left: at(legendNoteX(n, mapBox)),
+            left: atX(legendNoteX(n, mapBox)),
             top: at(n.y),
             width: n.w ? at(n.w) : undefined,
             fontSize: pt(n.sizePt, 8, u),
@@ -438,7 +525,7 @@ export function DigitBlock({
           className="digit__source"
           style={
             sourceX != null && sourceY != null
-              ? { left: at(sourceX), top: at(sourceY), bottom: 'auto' }
+              ? { left: atX(sourceX), top: at(sourceY), bottom: 'auto' }
               : undefined
           }
         >
@@ -458,20 +545,26 @@ type PieMark = {
   anchor: 'start' | 'middle' | 'end'
 }
 
-/** Подписи на одном радиусе, как на макете (без разъезда наружу). */
+/** Центр каждой цифры на одной окружности, по середине сектора. */
 function pieMarks(slices: Slice[], cx: number, cy: number, r: number): PieMark[] {
   const sum = slices.reduce((a, s) => a + s.value, 0) || 1
+  const maxValue = Math.max(...slices.map((s) => s.value))
   let acc = 90
   return slices.map((s) => {
     const sweep = (s.value / sum) * 360
-    const mid = acc - sweep / 2
+    const start = acc
+    let mid = start - sweep / 2
     acc -= sweep
+    const midCos = Math.cos((-mid * Math.PI) / 180)
+    if (s.value === maxValue && s.value / sum >= 0.35 && midCos < -0.45) {
+      mid = start - sweep * 0.72
+    }
     const rad = (-mid * Math.PI) / 180
     return {
       pct: Math.round((s.value / sum) * 100),
       x: cx + r * Math.cos(rad),
       y: cy + r * Math.sin(rad),
-      anchor: 'middle' as PieMark['anchor'],
+      anchor: 'middle',
     }
   })
 }
@@ -480,34 +573,24 @@ function FoodAltPie({
   slices,
   show,
   anim,
+  box,
+  hostRef,
 }: {
   slices: Slice[]
   show: boolean
   anim: ReturnType<typeof useChartEnter>['anim']
+  box: number
+  hostRef: (el: HTMLDivElement | null) => void
 }) {
-  const host = useRef<HTMLDivElement>(null)
-  const [box, setBox] = useState(0)
-  useLayoutEffect(() => {
-    const el = host.current
-    if (!el) return
-    const apply = () => {
-      const s = Math.floor(Math.min(el.clientWidth, el.clientHeight))
-      if (s > 0) setBox(s)
-    }
-    apply()
-    const ro = new ResizeObserver(apply)
-    ro.observe(el)
-    return () => ro.disconnect()
-  }, [])
   const cx = box / 2
   const cy = box / 2
-  const pad = Math.max(14, Math.round(box * 0.2))
+  const pad = Math.max(7, Math.round(box * 0.07))
   const outer = Math.max(16, box / 2 - pad)
   const inner = outer * 0.58
-  const marks = box > 0 ? pieMarks(slices, cx, cy, outer + Math.min(pad - 1, Math.max(9, box * 0.11))) : []
-  const fs = Math.max(9, Math.min(12, Math.round(box * 0.07)))
+  const fs = Math.max(9, Math.min(11, Math.round(box * 0.065)))
+  const marks = box > 0 ? pieMarks(slices, cx, cy, outer + Math.round(fs * 0.55) + 4) : []
   return (
-    <div className="food-alt__ring" ref={host}>
+    <div className="food-alt__ring" ref={hostRef}>
       {show && box > 0 ? (
         <PieChart width={box} height={box} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
           <Pie
@@ -533,8 +616,10 @@ function FoodAltPie({
       {box > 0 ? (
         <svg className="food-alt__labels" width={box} height={box} overflow="visible">
           {show
-            ? marks.map((m, i) =>
-                m.pct <= 0 ? null : (
+            ? marks.map((m, i) => {
+                if (m.pct < 7) return null
+                const label = `${m.pct}%`
+                return (
                   <text
                     key={i}
                     x={m.x}
@@ -547,10 +632,10 @@ function FoodAltPie({
                     fontFamily="Arial, Helvetica, sans-serif"
                     fill="#111"
                   >
-                    {m.pct}%
+                    {label}
                   </text>
-                ),
-              )
+                )
+              })
             : null}
         </svg>
       ) : null}
@@ -583,6 +668,23 @@ export function FoodAltBlock({
     charts.flatMap((c) => c.slices.map((s) => s.value)).join('|'),
   )
   const show = chartOn || !motionOn
+  const hosts = useRef<(HTMLDivElement | null)[]>([])
+  const [pieBox, setPieBox] = useState(0)
+  useLayoutEffect(() => {
+    const apply = () => {
+      const sizes = hosts.current
+        .filter((el): el is HTMLDivElement => Boolean(el))
+        .map((el) => Math.floor(Math.min(el.clientWidth, el.clientHeight)))
+        .filter((n) => n > 0)
+      if (!sizes.length) return
+      const next = Math.min(...sizes)
+      setPieBox((prev) => (prev === next ? prev : next))
+    }
+    apply()
+    const ro = new ResizeObserver(apply)
+    hosts.current.forEach((el) => el && ro.observe(el))
+    return () => ro.disconnect()
+  }, [charts.length])
   return (
     <BlockShell id="food-alt" status={status} width={width} height={height} className="food-alt-block">
       <div className="food-alt">
@@ -595,7 +697,15 @@ export function FoodAltBlock({
             <section key={ci} className="food-alt__chart">
               <h4><TextSwap text={chart.title} /></h4>
               <div className="food-alt__plot">
-                <FoodAltPie slices={chart.slices} show={show} anim={anim} />
+                <FoodAltPie
+                  slices={chart.slices}
+                  show={show}
+                  anim={anim}
+                  box={pieBox}
+                  hostRef={(el) => {
+                    hosts.current[ci] = el
+                  }}
+                />
                 <ul className="food-alt__legend">
                   {chart.slices.map((s, i) => (
                     <li key={i}>
@@ -688,14 +798,14 @@ export function AgroAltBlock({
     () =>
       makeAxisTickPop({
         fontSize: 15 * u,
-        fill: '#111',
+        fill: '#000',
         dy: 2,
         height: Math.round(16 * u),
       }),
     [u],
   )
   return (
-    <BlockShell id="agro-alt" status={status} width={width} height={height} className="agro-block">
+    <BlockShell id="agro-alt" status={status} width={width} height={height} className="agro-block agro-alt-block">
       <div className="agro agro--alt">
         {title ? <h3 className="agro__title"><TextSwap text={title} /></h3> : null}
         {info ? <p className="agro__subtitle"><TextSwap text={info} /></p> : null}
@@ -712,7 +822,7 @@ export function AgroAltBlock({
               <BarChart
                 layout="vertical"
                 data={data}
-                margin={{ top: 4 * u, right: 16 * u, left: 12 * u, bottom: 2 }}
+                margin={{ top: 4 * u, right: 8 * u, left: 12 * u, bottom: 2 }}
                 barCategoryGap="18%"
               >
                 <XAxis
@@ -763,6 +873,39 @@ function railsLines(text: string | undefined) {
     .filter(Boolean)
 }
 
+function fitRailsFont(panel: HTMLElement) {
+  const boxH = panel.clientHeight
+  const boxW = panel.clientWidth
+  if (boxH < 16 || boxW < 16) return
+  const cs = getComputedStyle(panel)
+  const innerH =
+    boxH - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0)
+  const cols = panel.querySelectorAll<HTMLElement>('.rails-alt__items')
+  const min = 9
+  const max = Math.min(28, Math.round(innerH * 0.2))
+  const overflows = () => {
+    if (panel.scrollHeight > boxH + 1 || panel.scrollWidth > boxW + 1) return true
+    for (const col of cols) {
+      if (col.scrollHeight > innerH + 1) return true
+    }
+    return false
+  }
+  const apply = (px: number) => {
+    panel.style.setProperty('--rails-fs', `${px}px`)
+  }
+  apply(min)
+  if (overflows()) return
+  let lo = min
+  let hi = max
+  for (let i = 0; i < 14; i++) {
+    const mid = Math.round(((lo + hi) / 2) * 10) / 10
+    apply(mid)
+    if (overflows()) hi = mid - 0.1
+    else lo = mid
+  }
+  apply(Math.max(min, Math.round(lo * 0.9 * 10) / 10))
+}
+
 export function RailsAltBlock({
   title,
   lead,
@@ -776,14 +919,34 @@ export function RailsAltBlock({
   )
   const fallback = [railsLines(lead), railsLines(body)].filter((c) => c.length)
   const columns = cols.length ? cols : fallback
+  const columnsKey = columns.map((c) => c.join('\n')).join('|')
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current
+    if (!panel) return
+    const run = () => fitRailsFont(panel)
+    run()
+    const ro = new ResizeObserver(run)
+    ro.observe(panel)
+    const t = window.setTimeout(run, 220)
+    return () => {
+      ro.disconnect()
+      window.clearTimeout(t)
+    }
+  }, [columnsKey, width, height])
+
   return (
-    <div className="rails-alt rails-alt--flow" style={{ width, height }}>
+    <div
+      className="rails-alt rails-alt--flow"
+      style={{ width: width || '100%', height: height || '100%', maxWidth: '100%', maxHeight: '100%' }}
+    >
       {title ? (
         <h3 className="alt__title">
           <TextSwap text={title} />
         </h3>
       ) : null}
-      <div className="rails-alt__panel rails-alt__cols">
+      <div ref={panelRef} className="rails-alt__panel rails-alt__cols">
         {columns.map((lines, i) => (
           <ul key={i} className="rails-alt__items">
             {lines.map((line, li) => (
@@ -1013,7 +1176,9 @@ function TruckIcon() {
 }
 
 function corridorLine(text: string) {
-  return text.replace(/→\s+/g, '→ ')
+  return text
+    .replace(/→\s+/g, '→ ')
+    .replace(/\([^)]+\)/g, (m) => m.replace(/-/g, '\u2011').replace(/ /g, '\u00a0'))
 }
 
 export function PortsAltBlock({

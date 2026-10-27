@@ -48,8 +48,8 @@
   left: 0;
   top: 0;
   width: 100%;
-  height: calc(42px * var(--u, 1));
-  padding: calc(6px * var(--u, 1)) 0 0 calc(12px * var(--u, 1));
+  height: calc(42px * var(--title-u, var(--u, 1)));
+  padding: calc(6px * var(--title-u, var(--u, 1))) 0 0 calc(12px * var(--u, 1));
   font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
   line-height: 0.97;
@@ -60,9 +60,9 @@
   left: 0;
   top: calc(47px * var(--u, 1));
   width: calc(454px * var(--u, 1));
-  height: calc(32px * var(--u, 1));
-  padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
-  font-size: calc(17px * var(--u, 1));
+  height: calc(36px * var(--u, 1));
+  padding: calc(4px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  font-size: calc(19px * var(--title-u, var(--u, 1)));
   font-weight: 700;
   line-height: 1.05;
 }
@@ -97,7 +97,8 @@
   overflow: visible;
 }
 
-.pop__seg-label {
+.pop__seg-label,
+.pop__seg-label .t-digit {
   font-size: var(--pop-seg-fs, max(13px, calc(15px * var(--u, 1))));
   font-weight: 400;
   fill: #fff;
@@ -184,7 +185,7 @@
 .pop--narrow .pop__sub {
   top: calc(32px * var(--u, 1));
   width: 70%;
-  height: calc(30px * var(--u, 1));
+  height: calc(34px * var(--u, 1));
 }
 
 .pop--narrow .pop__unit {
@@ -226,7 +227,7 @@
   width: 100%;
   height: calc(29px * var(--u, 1));
   padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
-  font-size: calc(15px * var(--u, 1));
+  font-size: calc(15px * var(--title-u, var(--u, 1)));
   font-style: italic;
   font-weight: 400;
   line-height: 1.15;

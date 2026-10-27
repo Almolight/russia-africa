@@ -167,7 +167,7 @@
   width: 39.81%;
   height: 8.29%;
   padding: calc(6px * var(--u, 1)) 0 0;
-  font-size: calc(13px * var(--u, 1));
+  font-size: calc(15px * var(--title-u, var(--u, 1)));
   font-style: italic;
   font-weight: 400;
   line-height: 1.1;

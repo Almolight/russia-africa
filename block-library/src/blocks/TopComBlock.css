@@ -43,33 +43,34 @@
 
 .topcom__title {
   left: calc(2px * var(--u, 1));
-  right: calc(4px * var(--u, 1));
+  right: calc(80px * var(--u, 1));
   top: 0;
   width: auto;
-  min-height: calc(32px * var(--u, 1));
-  height: auto;
-  padding: calc(4px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  min-height: 0;
+  height: calc(42px * var(--title-u, var(--u, 1)));
+  padding: calc(6px * var(--title-u, var(--u, 1))) calc(12px * var(--u, 1)) 0;
   font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 0.97;
   white-space: nowrap;
+  overflow: hidden;
 }
 
 .topcom__info {
   left: calc(2px * var(--u, 1));
-  top: calc(52px * var(--u, 1));
+  top: calc(42px * var(--title-u, var(--u, 1)));
   width: calc(360px * var(--u, 1));
   height: calc(32px * var(--u, 1));
-  padding: calc(4px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
+  padding: calc(2px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
   font-size: calc(17px * var(--u, 1));
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .topcom__place {
   left: auto;
   right: calc(4px * var(--u, 1));
-  top: calc(29px * var(--u, 1));
+  top: calc(4px * var(--title-u, var(--u, 1)));
   width: calc(76px * var(--u, 1));
   padding: calc(6px * var(--u, 1)) calc(13px * var(--u, 1)) 0 0;
   font-size: calc(15px * var(--u, 1));
@@ -82,7 +83,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  top: calc(88px * var(--u, 1));
+  top: calc(78px * var(--u, 1));
   bottom: calc(28px * var(--u, 1));
   width: auto;
   height: auto;
@@ -112,7 +113,7 @@
 
 .topcom__name {
   padding-right: calc(5px * var(--u, 1));
-  font-size: calc(15px * var(--u, 1));
+  font-size: calc(18px * var(--u, 1));
   font-weight: 400;
   line-height: 1.1;
   text-align: right;
@@ -120,8 +121,8 @@
 }
 
 .topcom--dense .topcom__chart {
-  top: calc(72px * var(--u, 1));
-  bottom: calc(22px * var(--u, 1));
+  top: calc(76px * var(--u, 1));
+  bottom: calc(24px * var(--u, 1));
 }
 
 .topcom--dense .topcom__row,
@@ -131,7 +132,7 @@
 }
 
 .topcom--dense .topcom__name {
-  font-size: calc(12px * var(--u, 1));
+  font-size: calc(18px * var(--u, 1));
   line-height: 1.05;
   white-space: nowrap;
 }
@@ -208,6 +209,7 @@
   font-size: calc(14px * var(--u, 1));
   line-height: 1;
   white-space: nowrap;
+  color: #000;
 }
 
 .topcom__axis-track > span > i {
@@ -226,8 +228,13 @@
   bottom: 0;
   width: calc(280px * var(--u, 1));
   padding: calc(6px * var(--u, 1)) calc(12px * var(--u, 1)) 0;
-  font-size: calc(15px * var(--u, 1));
+  font-size: calc(15px * var(--title-u, var(--u, 1)));
   font-style: italic;
   font-weight: 400;
   line-height: 1.1;
+}
+
+[data-country="benin"] .topcom__place {
+  right: calc(36px * var(--u, 1));
+  padding-right: 0;
 }

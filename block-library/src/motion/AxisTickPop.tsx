@@ -46,7 +46,7 @@ export function AxisTickPop({
   y,
   payload,
   index = 0,
-  fill = '#111',
+  fill = '#000',
   fontSize = 13,
   fontFamily = 'Arial, Helvetica, sans-serif',
   textAnchor = 'middle',
@@ -98,6 +98,8 @@ export function makeAxisTickPop(
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
 ): any {
   return function Tick(props: AxisTickPopProps) {
-    return <AxisTickPop {...opts} {...props} />
+    // Recharts tick props include fill="#666" — не давать ему перебить цвет оси.
+    const { fill: _rechartsFill, ...rest } = props
+    return <AxisTickPop fill="#000" {...rest} {...opts} />
   }
 }

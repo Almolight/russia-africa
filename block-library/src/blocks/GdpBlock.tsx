@@ -1,7 +1,7 @@
 import { Line, LineChart, ReferenceArea, ResponsiveContainer, XAxis, YAxis } from 'recharts'
 import { makeAxisTickPop } from '../motion/AxisTickPop'
 import { useChartEnter } from '../motion/useChartEnter'
-import { axisLine, plotFoot, tickLine } from './shared/chartAxis'
+import { AXIS_TICK_FILL, axisLine, plotFoot, tickLine } from './shared/chartAxis'
 import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './GdpBlock.css'
 import { TextSwap } from '../motion/TextSwap'
@@ -64,7 +64,7 @@ function GdpYearTick({
       dy={5}
       textAnchor="end"
       transform={`rotate(-90 ${px} ${py})`}
-      fill="#000"
+      fill={AXIS_TICK_FILL}
       fontSize={fontSize}
       fontFamily="Arial, Helvetica, sans-serif"
     >
@@ -151,7 +151,7 @@ export function GdpBlock({
                     axisLine={axisLine}
                     tickLine={tickLine}
                     tick={makeAxisTickPop({
-                      fill: '#000',
+                      fill: AXIS_TICK_FILL,
                       fontSize: 13 * u,
                       textAnchor: 'end',
                       dx: -2,

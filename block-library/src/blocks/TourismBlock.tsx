@@ -48,9 +48,11 @@ type SliceLabelProps = {
   showLabel?: boolean
 }
 
-const CX = 148
-const CY = 132
-const OUTER = 84
+const CX = 150
+const CY = 140
+const INNER = 56
+const OUTER = 94
+const LABEL_GAP = 11
 
 function SliceLabel({
   cx = 0,
@@ -63,16 +65,14 @@ function SliceLabel({
   const u = useBlockScale()
   if (!showLabel) return null
   const rad = (-midAngle * Math.PI) / 180
-  const r = outerRadius + 14 * u
+  const r = outerRadius + LABEL_GAP * u + 3
   const x = cx + r * Math.cos(rad)
   const y = cy + r * Math.sin(rad)
-  const cos = Math.cos(rad)
-  const anchor = cos > 0.35 ? 'start' : cos < -0.35 ? 'end' : 'middle'
   return (
     <text
       x={x}
       y={y}
-      textAnchor={anchor}
+      textAnchor="middle"
       dominantBaseline="central"
       className="tourism__pct"
       fontSize={13 * u}
@@ -115,8 +115,8 @@ export function TourismBlock({
         <div className="tourism__chart" ref={chartRef}>
           {chartOn || !charts ? (
             <PieChart
-              width={Math.round(300 * u)}
-              height={Math.round(270 * u)}
+              width={Math.round(318 * u)}
+              height={Math.round(288 * u)}
               margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
               style={{ overflow: 'visible' }}
             >
@@ -126,7 +126,7 @@ export function TourismBlock({
                 nameKey="name"
                 cx={CX * u}
                 cy={CY * u}
-                innerRadius={50 * u}
+                innerRadius={INNER * u}
                 outerRadius={OUTER * u}
                 startAngle={90}
                 endAngle={-270}
@@ -176,7 +176,9 @@ export function TourismBlock({
         <div className="tourism__panel">
           {kpis.map((k, i) => (
             <div className="tourism__kpi" data-i={i} key={i}>
-              <div className="tourism__kpi-label"><TextSwap text={k.label} /></div>
+              {k.label?.trim() ? (
+                <div className="tourism__kpi-label"><TextSwap text={k.label} /></div>
+              ) : null}
               <div className="tourism__kpi-nums">
                 <div className="tourism__kpi-pair">
                   <NumberPopIn className="tourism__kpi-val" value={k.value} delayMs={i * 90} />

@@ -5,12 +5,17 @@ import { BlockShell, type BlockStatus } from './shared/BlockShell'
 import './EnergyBlock.css'
 import { TextSwap } from '../motion/TextSwap'
 
-/** «Компании с перебоями в э/э, %» → первая строка с запятой, «%…» отдельно. */
+/** Неразрывный «э/э», чтобы слэш не стал точкой переноса. */
+function keepEeTogether(text: string) {
+  return text.replace(/э\/э/gi, 'э/\u2060э')
+}
+
+/** «Компании с перебоями в э/э, %» → голова одной строкой, «%…» на второй. */
 function splitEnergyPct(label: string): [string, string | null] {
-  const flat = label.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim()
-  const m = flat.match(/^(.*?),\s*(%.+)$/)
-  if (!m) return [label, null]
-  return [`${m[1]},`, m[2]]
+  const flat = label.replace(/\s+/g, ' ').trim()
+  const m = flat.match(/^(.*?),\s*(%.*)$/)
+  if (!m) return [keepEeTogether(flat), null]
+  return [keepEeTogether(`${m[1]},`), m[2]]
 }
 
 /** Сноска топлива: половина пунктов на вторую строку, чтобы влезла справа от ранга. */

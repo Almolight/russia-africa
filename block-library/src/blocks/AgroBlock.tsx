@@ -144,6 +144,11 @@ export function AgroBlock({
       ? xTicks
       : Array.from({ length: 5 }, (_, i) => Math.round((xMax * i) / 4))
   const u = useBlockScale()
+  const tickFs = Math.max(12, 15 * u)
+  const tickWidth = Math.max(
+    42,
+    Math.ceil(String(Math.round(Math.max(0, ...ticks))).length * tickFs * 0.62) + 6,
+  )
   const { ref: chartRef, chartClass } = useChartEnter(
     crops
       .map(
@@ -155,11 +160,11 @@ export function AgroBlock({
   const xTick = useMemo(
     () =>
       makeAxisTickPop({
-        fontSize: Math.max(12, 15 * u),
-        fill: '#111',
+        fontSize: tickFs,
+        fill: '#000',
         dy: 3,
         height: Math.max(18, Math.round(20 * u)),
-        width: 42,
+        width: tickWidth,
         formatter: (v) => {
           const n = typeof v === 'number' ? v : Number(v)
           if (!Number.isFinite(n)) return String(v ?? '')
@@ -168,7 +173,7 @@ export function AgroBlock({
           return n.toFixed(3).replace(/\.?0+$/, '')
         },
       }),
-    [u],
+    [tickFs, tickWidth],
   )
 
   return (

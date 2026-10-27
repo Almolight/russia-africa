@@ -38,8 +38,8 @@
 
 .edu__title {
   margin: 0;
-  height: calc(42px * var(--u, 1));
-  padding: calc(6px * var(--u, 1)) 0 0 calc(12px * var(--u, 1));
+  height: calc(42px * var(--title-u, var(--u, 1)));
+  padding: calc(6px * var(--title-u, var(--u, 1))) 0 0 calc(12px * var(--u, 1));
   box-sizing: border-box;
   font-size: calc(28px * var(--title-u, var(--u, 1)));
   font-weight: 700;
@@ -48,6 +48,7 @@
 }
 
 .edu__card {
+  position: relative;
   margin-left: calc(11px * var(--u, 1));
   margin-right: 0;
   margin-bottom: 0;
@@ -64,10 +65,21 @@
   flex-direction: column;
 }
 
+/* Та же высота, что у здравоохранения: от плашки, не от контента. */
+.edu:not(.edu--no-gov) .edu__card::after {
+  content: '';
+  position: absolute;
+  top: calc(20px * var(--u, 1));
+  bottom: calc(48px * var(--u, 1));
+  right: calc(178px * var(--u, 1));
+  border-left: 1px dashed #a6a6a6;
+  pointer-events: none;
+}
+
 .edu__cols {
   display: grid;
   grid-template-columns: minmax(0, 1fr) calc(158px * var(--u, 1));
-  flex: 1;
+  flex: 0 1 auto;
   min-height: 0;
   overflow: hidden;
 }
@@ -93,7 +105,7 @@
 }
 
 .edu__rows {
-  flex: 1 1 0;
+  flex: 0 1 auto;
   display: flex;
   flex-direction: column;
   margin-top: calc(4px * var(--u, 1));
@@ -101,12 +113,12 @@
 }
 
 .edu__row {
-  flex: 1 1 0;
+  flex: 0 0 auto;
   min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 calc(8px * var(--u, 1)) 0 0;
+  padding: calc(8px * var(--u, 1)) calc(8px * var(--u, 1)) calc(8px * var(--u, 1)) 0;
   border-bottom: 1px dashed #a6a6a6;
 }
 
@@ -171,8 +183,7 @@
 }
 
 .edu__right {
-  border-left: 1px dashed #a6a6a6;
-  margin: calc(4px * var(--u, 1)) 0 calc(8px * var(--u, 1));
+  margin: 0;
   padding-left: calc(18px * var(--u, 1));
   min-width: 0;
 }
@@ -207,7 +218,7 @@
   z-index: 1;
   background: #f2f2f2;
   padding-top: calc(6px * var(--u, 1));
-  font-size: calc(15px * var(--u, 1));
+  font-size: calc(15px * var(--title-u, var(--u, 1)));
   font-style: italic;
   font-weight: 400;
   line-height: 1.15;

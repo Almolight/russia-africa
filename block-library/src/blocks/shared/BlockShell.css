@@ -75,7 +75,7 @@
 .block-shell__source {
   margin-top: auto;
   padding-top: calc(4px * var(--u, 1));
-  font-size: calc(8px * var(--u, 1));
+  font-size: calc(15px * var(--title-u, var(--u, 1)));
   color: #555;
   line-height: 1.2;
 }
@@ -97,6 +97,12 @@
   background: transparent;
   padding: 0;
   overflow: visible;
+}
+
+.block-shell.is-embed.food-alt-block,
+.block-shell.is-embed.agro-alt-block,
+.block-shell.is-embed.water-block {
+  overflow: hidden;
 }
 
 .block-shell.is-embed .block-shell__body {

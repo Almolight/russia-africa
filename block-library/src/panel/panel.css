@@ -492,6 +492,14 @@ body,
   z-index: 1;
 }
 
+/* «Источник» — один кегль на слайде (как заголовки), не от --u блока */
+.ra-lane [class*='__source'],
+.ra-lane [class*='__src'],
+.ra-lane .alt__source,
+.ra-lane .roads__note {
+  font-size: calc(15px * var(--title-u, var(--u, 1)));
+}
+
 .ra-lane__row {
   display: flex;
   flex-direction: row;
@@ -506,22 +514,28 @@ body,
 .ra-lane__row--grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
   align-items: stretch;
   justify-content: stretch;
-}
-
-/* agro-alt | food-alt | water — центр чуть шире, чтобы донаты+легенда влезли */
-.ra-lane__row--grid.ra-lane__row--mid2 {
-  grid-template-columns: 4fr 5fr 4fr;
 }
 
 .ra-lane__cell {
   position: relative;
   flex: 0 0 auto;
   min-width: 0;
+  min-height: 0;
   height: 100%;
   overflow: visible;
   pointer-events: auto;
+}
+
+.ra-lane__cell:has(.food-alt),
+.ra-lane__cell:has(.agro--alt),
+.ra-lane__cell:has(.rails-alt),
+.ra-lane__cell:has(.water),
+.ra-lane__cell:has(.ports-block),
+.ra-lane__cell:has(.import-block) {
+  overflow: hidden;
 }
 
 .ra-lane__cell--span2 {
@@ -535,6 +549,15 @@ body,
 .ra-lane__cell .stage-block {
   position: relative;
   overflow: visible;
+}
+
+.ra-lane__cell:has(.food-alt) .stage-block,
+.ra-lane__cell:has(.agro--alt) .stage-block,
+.ra-lane__cell:has(.rails-alt) .stage-block,
+.ra-lane__cell:has(.water) .stage-block,
+.ra-lane__cell:has(.ports-block) .stage-block,
+.ra-lane__cell:has(.import-block) .stage-block {
+  overflow: hidden;
 }
 
 .ra-map-pane {

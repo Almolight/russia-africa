@@ -15,6 +15,7 @@ export type UiStrings = {
   sec: string
   stay: string
   themeCaption: string
+  logoAlt: string
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -33,6 +34,7 @@ export const UI: Record<Lang, UiStrings> = {
     sec: 'с',
     stay: 'Остаться',
     themeCaption: 'Поясняющий слайд направления',
+    logoAlt: 'Россия — Африка. Москва 2026',
   },
   en: {
     choose: 'Select a country',
@@ -49,6 +51,7 @@ export const UI: Record<Lang, UiStrings> = {
     sec: 's',
     stay: 'Stay',
     themeCaption: 'Thematic brief',
+    logoAlt: 'Russia — Africa. Moscow 2026',
   },
   fr: {
     choose: 'Choisissez un pays',
@@ -65,5 +68,13 @@ export const UI: Record<Lang, UiStrings> = {
     sec: 's',
     stay: 'Rester',
     themeCaption: 'Fiche thématique',
+    logoAlt: 'Russie — Afrique. Moscou 2026',
   },
+}
+
+/** EN и FR — один знак. Холст подогнан под RU: та же высота в CSS даёт тот же размер рисунка. */
+export function brandLogoSrc(lang: Lang) {
+  return lang === 'ru'
+    ? '/brand/logo_russia_africa_white.png'
+    : '/brand/logo_russia_africa_en_white.png'
 }

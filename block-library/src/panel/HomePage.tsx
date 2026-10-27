@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { TextSwap } from '../motion/TextSwap'
 import { catalogName, catalogSorted } from './countryCatalog'
 import type { Lang } from './types'
-import { UI } from './ui'
+import { brandLogoSrc, UI } from './ui'
 
 export function HomePage({ lang, onOpen }: { lang: Lang; onOpen: (id: string) => void }) {
   const ui = UI[lang]
@@ -12,8 +12,8 @@ export function HomePage({ lang, onOpen }: { lang: Lang; onOpen: (id: string) =>
       <img className="ra-shardbot" src="/brand/corner_shards.png" alt="" aria-hidden="true" />
       <img
         className="ra-home-logo"
-        src="/brand/logo_russia_africa_white.png"
-        alt="Россия — Африка. Москва 2026"
+        src={brandLogoSrc(lang)}
+        alt={ui.logoAlt}
       />
       <h1 className="ra-sr"><TextSwap text={ui.choose} /></h1>
       {/* key=lang — полный remount сетки, все плитки заново raUp в новом A–Z */}

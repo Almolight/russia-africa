@@ -60,8 +60,16 @@
 /* foreignObject подписи recharts */
 .chart-num-fo {
   font-family: Arial, Helvetica, sans-serif;
-  color: inherit;
   overflow: visible;
+}
+
+.axis-tick-pop,
+.axis-tick-pop .t-digit,
+.food__axis-tick,
+.food__axis-tick .t-digit,
+.water__axis-tick,
+.water__axis-tick .t-digit {
+  color: #000;
 }
 
 @media (prefers-reduced-motion: reduce) {

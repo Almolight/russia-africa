@@ -35,6 +35,16 @@ export type ImportBlockProps = {
 
 const AXIS = [0, 20, 40, 60, 80, 100]
 
+/** «Главная группа импорта – …» — тире остаётся на первой строке, как в PPT. */
+function splitImportTitle(title: string): string[] {
+  if (title.includes('\n')) return title.split('\n')
+  const dash = title.indexOf(' – ')
+  if (dash > 0) return [title.slice(0, dash + 2), title.slice(dash + 3)]
+  const ascii = title.indexOf(' - ')
+  if (ascii > 0) return [title.slice(0, ascii + 2), title.slice(ascii + 3)]
+  return [title]
+}
+
 /** Доли колонок графика как в PPTX plot (имена / бары / засечки / итоги). */
 const COL_NAMES = 0.327
 const COL_BARS = 0.533
@@ -69,7 +79,7 @@ export function ImportBlock({
     >
       <div className={`import ${chartClass}`} style={{ width: boxW, height: boxH }} ref={chartRef}>
         <h3 className="import__title">
-          {title.split('\n').map((line, i) => (
+          {splitImportTitle(title).map((line, i) => (
             <span key={i}>
               {i > 0 ? <br /> : null}
               <TextSwap text={line} />
@@ -77,8 +87,8 @@ export function ImportBlock({
           ))}
         </h3>
 
+        <p className="import__info"><TextSwap text={info} /></p>
         <div className="import__mid">
-          <p className="import__info"><TextSwap text={info} /></p>
           <ul className="import__legend">
             {series.map((s) => (
               <li key={s.key}>

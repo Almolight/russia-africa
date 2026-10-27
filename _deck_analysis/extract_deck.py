@@ -2326,7 +2326,9 @@ def map_digit(shapes, group, social_groups, warnings):
                     "y": ry,
                     "w": rnd(s["w"], 4),
                     "h": rnd(s["h"], 4),
-                    "color": s["fill"] or stroke or "#000000",
+                    "color": s["fill"] or "#FF0000",
+                    "stroke": stroke or "#000000",
+                    "strokeW": rnd(stroke_w or 0.0104, 4),
                 }
             )
     # Сейшелы: маркер «столица» — овал рядом с digit, не внутри группы.
@@ -2343,7 +2345,7 @@ def map_digit(shapes, group, social_groups, warnings):
         if key in seen_leg:
             continue
         seen_leg.add(key)
-        stroke, _ = stroke_of(s["el"])
+        stroke, stroke_w = stroke_of(s["el"])
         legends.append(
             {
                 "kind": "dot",
@@ -2351,7 +2353,9 @@ def map_digit(shapes, group, social_groups, warnings):
                 "y": ry,
                 "w": rnd(s["w"], 4),
                 "h": rnd(s["h"], 4),
-                "color": s["fill"] or stroke or "#000000",
+                "color": s["fill"] or "#FF0000",
+                "stroke": stroke or "#000000",
+                "strokeW": rnd(stroke_w or 0.0104, 4),
             }
         )
     title_s = next((s for s in tx_shapes if s["name"] == "digital_title" and s["text"]), None)
