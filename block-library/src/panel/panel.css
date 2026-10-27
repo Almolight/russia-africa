@@ -662,14 +662,13 @@ body,
   margin-top: 6px;
 }
 
-/* Слот = полоса SEPY; карточка сверху, как инфо-блоки в .ra-lane. */
+/* Слот = полоса SEPY; карточка по вертикали между разделителями. */
 .ra-dir-slot {
   position: absolute;
   left: 28px;
   right: 28px;
   display: flex;
-  align-items: flex-start;
-  padding-top: 12px;
+  align-items: center;
   box-sizing: border-box;
   z-index: 1;
 }
