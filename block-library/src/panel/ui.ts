@@ -72,9 +72,9 @@ export const UI: Record<Lang, UiStrings> = {
   },
 }
 
-/** EN и FR — один знак. Холст подогнан под RU: та же высота в CSS даёт тот же размер рисунка. */
+/** Холст EN/FR подогнан под RU: та же высота в CSS даёт тот же размер рисунка. */
 export function brandLogoSrc(lang: Lang) {
-  return lang === 'ru'
-    ? '/brand/logo_russia_africa_white.png'
-    : '/brand/logo_russia_africa_en_white.png'
+  if (lang === 'en') return '/brand/logo_russia_africa_en_white.png'
+  if (lang === 'fr') return '/brand/logo_russia_africa_fr_white.png'
+  return '/brand/logo_russia_africa_white.png'
 }
